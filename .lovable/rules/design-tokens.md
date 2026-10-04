@@ -29,6 +29,7 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `palette-emerald` | `--palette-emerald` |
 | `palette-amber` | `--palette-amber` |
 | `palette-violet` | `--palette-violet` |
+| `palette-porter` | `--palette-porter` |
 
 ## Typography
 
