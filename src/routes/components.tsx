@@ -1,4 +1,4 @@
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { useState } from 'react';
 import { Check, ChevronDown, Copy, Search, ExternalLink, MoreHorizontal } from 'lucide-react';
 import { ShowcaseLayout, PageHeading } from '../showcase/layout';
