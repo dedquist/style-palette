@@ -8,7 +8,7 @@ Build interfaces that are precise, calm, and useful. The visual identity is shar
 - Use the balanced corner scale from the theme: compact controls use `rounded-md`, framed surfaces use `rounded-lg`, and small labels use `rounded-sm`.
 - Use semantic color roles, not raw color values. `bg-primary text-primary-foreground` expresses an action; `bg-card text-card-foreground` expresses a raised surface. See the generated design-tokens reference for the full set.
 - Keep surfaces restrained: fine borders, quiet shadows, and generous breathing room. Avoid decorative gradients, glowing ornaments, or gratuitous blur.
-- Accent colors are the only project-level variation. Select a palette by putting `data-palette="cobalt"`, `emerald`, `amber`, or `violet` on a parent element. Toggle `.dark` on that same element for dark mode. The default palette is cobalt.
+- Accent colors are the only project-level variation. Select a palette by putting `data-palette="cobalt"`, `emerald`, `amber`, `violet`, or `porter` on a parent element. Toggle `.dark` on that same element for dark mode. The default palette is cobalt.
 
 ## Using the library
 
