@@ -1,10 +1,11 @@
 import themeCss from '../design-system/styles/theme.css?raw';
-export type Palette = 'cobalt' | 'emerald' | 'amber' | 'violet';
+export type Palette = 'cobalt' | 'emerald' | 'amber' | 'violet' | 'porter';
 export const palettes: { id: Palette; name: string; description: string }[] = [
   { id: 'cobalt', name: 'Tech Cobalt', description: 'Clear, confident, connected' },
   { id: 'emerald', name: 'Emerald Node', description: 'Grounded, fresh, assured' },
   { id: 'amber', name: 'Obsidian Amber', description: 'Warm, considered, precise' },
   { id: 'violet', name: 'Electric Violet', description: 'Expressive, intelligent, bold' },
+  { id: 'porter', name: 'Porter Brown', description: 'Earthy, composed, enduring' },
 ];
 export const colorTokens = [
   ['background', 'Canvas'], ['foreground', 'Primary text'], ['card', 'Raised surface'], ['card-foreground', 'Text on surfaces'],

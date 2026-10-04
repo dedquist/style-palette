@@ -4,6 +4,7 @@
 <!-- LOVABLE:END -->
 
 - Keep consumer primitives, shared helpers, and the canonical Tailwind v4 theme under `src/design-system/`; attach copies this self-contained source tree.
+- Keep document base styles and the dark variant in the canonical theme so attached projects inherit the complete visual foundation with one import.
 - Keep preview-only routes and their data outside the consumer barrel; they demonstrate the library without shipping showcase chrome to attached projects.
 - Share Button's CVA styles with ButtonLink so navigation and actions retain identical variants across consumer projects.
 - Use the motion tokens and utilities from the canonical theme; never introduce local durations or easing curves in consumer components.

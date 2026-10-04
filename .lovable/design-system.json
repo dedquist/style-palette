@@ -204,6 +204,11 @@
         "name": "--palette-violet",
         "raw": "oklch(0.56 0.15 298)",
         "source": "src/design-system/styles/theme.css"
+      },
+      {
+        "name": "--palette-porter",
+        "raw": "#7d5a3c",
+        "source": "src/design-system/styles/theme.css"
       }
     ],
     "typography": [
