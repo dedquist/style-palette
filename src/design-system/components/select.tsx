@@ -5,7 +5,7 @@ import { Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { cn } from '../lib';
 
 const triggerStyles = cva('motion-content inline-flex w-full items-center justify-between gap-2 whitespace-nowrap rounded-md border border-input bg-card px-3 text-left text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40 data-[placeholder]:text-muted-foreground', {
-  variants: { size: { sm: 'h-8 px-2.5 text-xs', md: 'h-10 px-3 text-sm', lg: 'h-12 px-4 text-base' } },
+  variants: { size: { sm: 'h-8 px-2.5 text-xs', md: 'h-10 px-3 text-base md:text-sm', lg: 'h-12 px-4 text-base' } },
   defaultVariants: { size: 'md' },
 });
 

@@ -18,7 +18,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
   useEffect(() => { document.documentElement.dataset['palette'] = palette; document.documentElement.classList.toggle('dark', dark); }, [palette, dark]);
   useEffect(() => { document.documentElement.dataset['motion'] = motion; document.documentElement.dataset['motionSpeed'] = motionSpeed; }, [motion, motionSpeed]);
   useEffect(() => { setMenu(false); }, [pathname]);
-  return <div className="min-h-screen bg-background text-foreground">
+  return <div className="min-h-dvh bg-background text-foreground">
     <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xl">
       <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-5 px-5 md:px-10">
         <Link to="/" className="flex shrink-0 items-center gap-3 font-display text-lg font-semibold text-foreground"><span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground text-base font-bold">R</span><span className="hidden sm:inline">Refined<span className="font-normal text-muted-foreground"> / System</span></span></Link>

@@ -19,7 +19,7 @@ export const DropdownMenuContent = forwardRef<ComponentRef<typeof DropdownPrimit
 
 export interface DropdownMenuItemProps extends ComponentPropsWithoutRef<typeof DropdownPrimitive.Item> { destructive?: boolean }
 export const DropdownMenuItem = forwardRef<ComponentRef<typeof DropdownPrimitive.Item>, DropdownMenuItemProps>(function DropdownMenuItem({ className, destructive = false, ...props }, ref) {
-  return <DropdownPrimitive.Item ref={ref} className={cn('motion-content relative flex min-h-9 cursor-default select-none items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40', destructive && 'text-destructive focus:bg-destructive/10 focus:text-destructive', className)} {...props} />;
+  return <DropdownPrimitive.Item ref={ref} className={cn('motion-content relative flex min-h-9 min-w-0 cursor-default select-none items-center gap-2 break-words rounded-sm px-2.5 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40', destructive && 'text-destructive focus:bg-destructive/10 focus:text-destructive', className)} {...props} />;
 });
 
 export interface DropdownMenuCheckboxItemProps extends ComponentPropsWithoutRef<typeof DropdownPrimitive.CheckboxItem> {}
@@ -42,7 +42,7 @@ export function DropdownMenuSub(props: DropdownMenuSubProps) { return <DropdownP
 
 export interface DropdownMenuSubTriggerProps extends ComponentPropsWithoutRef<typeof DropdownPrimitive.SubTrigger> {}
 export const DropdownMenuSubTrigger = forwardRef<ComponentRef<typeof DropdownPrimitive.SubTrigger>, DropdownMenuSubTriggerProps>(function DropdownMenuSubTrigger({ className, children, ...props }, ref) {
-  return <DropdownPrimitive.SubTrigger ref={ref} className={cn('motion-content flex min-h-9 cursor-default select-none items-center gap-2 rounded-sm px-2.5 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40 [&[data-state=open]>svg]:translate-x-0.5', className)} {...props}>{children}<ChevronRight className="ml-auto size-4 transition-transform duration-motion-normal ease-motion-standard" /></DropdownPrimitive.SubTrigger>;
+  return <DropdownPrimitive.SubTrigger ref={ref} className={cn('motion-content flex min-h-9 min-w-0 cursor-default select-none items-center gap-2 break-words rounded-sm px-2.5 py-1.5 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-40 [&[data-state=open]>svg]:translate-x-0.5', className)} {...props}>{children}<ChevronRight className="ml-auto size-4 transition-transform duration-motion-normal ease-motion-standard" /></DropdownPrimitive.SubTrigger>;
 });
 
 export interface DropdownMenuSubContentProps extends ComponentPropsWithoutRef<typeof DropdownPrimitive.SubContent> {}

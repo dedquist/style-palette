@@ -70,7 +70,7 @@ export function MultiSelect({ options, value, onValueChange, placeholder = 'Sele
       <Command shouldFilter={query.trim().length > 0} className="flex max-h-[min(24rem,calc(100vh-8rem))] flex-col overflow-hidden text-sm">
         <div className="relative flex items-center border-b border-border">
           <Search className="pointer-events-none absolute left-3 size-3.5 text-muted-foreground" aria-hidden="true" />
-          <CommandInput placeholder={searchPlaceholder} value={query} onValueChange={setQuery} className="motion-fast h-9 w-full bg-transparent pl-9 pr-3 text-sm outline-none focus-visible:outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/60" />
+          <CommandInput placeholder={searchPlaceholder} value={query} onValueChange={setQuery} className="motion-fast h-9 w-full bg-transparent pl-9 pr-3 text-base outline-none md:text-sm focus-visible:outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/60" />
         </div>
         <CommandList className="min-h-0 flex-1 overflow-y-auto p-1">
           <CommandEmpty className="py-6 text-center text-sm text-muted-foreground">{loading ? '' : emptyMessage}</CommandEmpty>
