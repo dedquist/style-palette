@@ -2,7 +2,7 @@
   "meta": {
     "name": "Style Palette",
     "package": "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1",
-    "version": "2.2.0",
+    "version": "3.0.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system",
@@ -71,7 +71,7 @@
       "src/design-system/components/toggle-group.tsx": "0145a107418fa2cd945159ea9559ca8a",
       "src/design-system/components/tooltip.tsx": "ad2603b70ad17eddb72bb8e5f3cb52b1",
       "src/design-system/lib.ts": "68b1b903329d1d880bf000551a84bc6f",
-      "src/design-system/styles/theme.css": "f260606f0221177bc75343a11e7e33a9",
+      "src/design-system/styles/theme.css": "de836e484258dc3b0f706322c720ba55",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
       "src/index.ts": "2fe907d46b316bb369e7ca1a2020b119",
       "src/lib/error-capture.ts": "f630d9686a9a989170f22eff4de7b30d",
@@ -82,12 +82,12 @@
       "src/router.tsx": "8f905e713b0eba7fa8148b7995a708c9",
       "src/routes/README.md": "b3a2f259b66fd1a11f54b6d5ac83bf57",
       "src/routes/__root.tsx": "03156086f11b7799d2d0dda21b073d21",
-      "src/routes/colors.tsx": "07c4b45a4736b2b897c306d4374de4d8",
-      "src/routes/components.tsx": "a38e0f9fb3f011541a52fab7f3ccb6f0",
-      "src/routes/index.tsx": "4d9dc648e5a2bedee608781ccf61d2d4",
-      "src/routes/typography.tsx": "d4065f467dee05ab5c124d515787a8eb",
+      "src/routes/colors.tsx": "08289f8176878cea7f09c86837287289",
+      "src/routes/components.tsx": "1420297ddf9647a17bfe3d6b2e7619c7",
+      "src/routes/index.tsx": "67172e6a233d43b3a2030022c7d468e6",
+      "src/routes/typography.tsx": "3ff828d16b5b19183d45a89cf6a33b29",
       "src/server.ts": "c7bbc49bb70e318af618d92775ee0f27",
-      "src/showcase/layout.tsx": "15246c6e5535a54a856e12d9053e8a2a",
+      "src/showcase/layout.tsx": "c4905db3298cc18023218601c9a5f2e3",
       "src/showcase/menu-components.tsx": "bbf30ddaa2fe4263fff4a6a580497665",
       "src/showcase/motion-components.tsx": "4f2e69d64bbc4fa032e78c2c64e35bf1",
       "src/showcase/palettes.ts": "7aa5e9bd33c4fb88495804733b6eed58",
@@ -292,12 +292,12 @@
       },
       {
         "name": "--motion-ease-enter",
-        "raw": "cubic-bezier(0, 0, 0.2, 1)",
+        "raw": "cubic-bezier(0.16, 1, 0.3, 1)",
         "source": "src/design-system/styles/theme.css"
       },
       {
         "name": "--motion-ease-exit",
-        "raw": "cubic-bezier(0.4, 0, 1, 1)",
+        "raw": "cubic-bezier(0.7, 0, 0.84, 0)",
         "source": "src/design-system/styles/theme.css"
       },
       {
