@@ -86,8 +86,8 @@
   --motion-duration-progress: 2000ms;
   --motion-duration-skeleton: 680ms;
   --motion-ease-standard: cubic-bezier(0.2, 0, 0, 1);
-  --motion-ease-enter: cubic-bezier(0, 0, 0.2, 1);
-  --motion-ease-exit: cubic-bezier(0.4, 0, 1, 1);
+  --motion-ease-enter: cubic-bezier(0.16, 1, 0.3, 1);
+  --motion-ease-exit: cubic-bezier(0.7, 0, 0.84, 0);
   --motion-distance: 0.5rem;
   --motion-scale-start: 0.97;
   --motion-press-y: 1px;
