@@ -1,11 +1,17 @@
 import themeCss from '../design-system/styles/theme.css?raw';
-export type Palette = 'cobalt' | 'emerald' | 'amber' | 'violet' | 'porter';
+export type Palette = 'cobalt' | 'emerald' | 'amber' | 'violet' | 'porter' | 'fjord' | 'mulberry' | 'kiln' | 'olive' | 'graphite' | 'rose';
 export const palettes: { id: Palette; name: string; description: string }[] = [
   { id: 'cobalt', name: 'Tech Cobalt', description: 'Clear, confident, connected' },
   { id: 'emerald', name: 'Emerald Node', description: 'Grounded, fresh, assured' },
   { id: 'amber', name: 'Obsidian Amber', description: 'Warm, considered, precise' },
   { id: 'violet', name: 'Electric Violet', description: 'Expressive, intelligent, bold' },
   { id: 'porter', name: 'Porter Brown', description: 'Earthy, composed, enduring' },
+  { id: 'fjord', name: 'Fjord Petrol', description: 'Nordisk petrol med mjuk aprikos' },
+  { id: 'mulberry', name: 'Mulberry Wine', description: 'Elegant mullbär med blek salvia' },
+  { id: 'kiln', name: 'Kiln Brick', description: 'Varm tegelröd med sval dimblå' },
+  { id: 'olive', name: 'Olive Studio', description: 'Naturlig oliv med mjuk syren' },
+  { id: 'graphite', name: 'Graphite Ice', description: 'Stram grafit med isig mint' },
+  { id: 'rose', name: 'Dusty Rose', description: 'Dämpad askrosa med blågrå balans' },
 ];
 export const colorTokens = [
   ['background', 'Canvas'], ['foreground', 'Primary text'], ['card', 'Raised surface'], ['card-foreground', 'Text on surfaces'],

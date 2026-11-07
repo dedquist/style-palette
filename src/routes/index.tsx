@@ -12,7 +12,7 @@ export const Route = createFileRoute('/')({
   head: () => ({
     meta: [
       { title: 'Refined Modern Tech — gemensam design för alla dina appar' },
-      { name: 'description', content: 'Ett designsystem som ger alla dina Lovable-appar samma typsnitt, former och komponenter — med fem färgteman att välja mellan.' },
+      { name: 'description', content: 'Ett designsystem som ger alla dina Lovable-appar samma typsnitt, former och komponenter — med elva färgteman att välja mellan.' },
       { property: 'og:title', content: 'Refined Modern Tech — gemensam design för alla dina appar' },
       { property: 'og:description', content: 'Samma stabila grund i varje app, med valfritt färgtema. Koppla det till ett nytt projekt med ett klick.' },
       { property: 'og:type', content: 'website' },
@@ -25,7 +25,7 @@ export const Route = createFileRoute('/')({
 const steps = [
   { title: 'Koppla designsystemet', text: 'Öppna projektmenyn uppe till vänster i Lovable och välj "Use this design system" — eller koppla det till en befintlig app under projektinställningarna.' },
   { title: 'Använd färdiga delar', text: 'Knappar, formulär, tabeller, menyer och dialoger finns redan. Be Lovable bygga sidan så används de automatiskt.' },
-  { title: 'Välj färgtema', text: 'Varje app kan få sin egen färg — kobolt, smaragd, bärnsten, violett eller porterbrun — utan att formen ändras.' },
+  { title: 'Välj färgtema', text: 'Varje app kan få sin egen färg — välj bland elva färgteman utan att formen ändras.' },
 ];
 
 const foundations = [
@@ -41,7 +41,7 @@ function Index() {
         <div>
           <p className="mb-6 inline-flex items-center gap-2 text-xs font-semibold uppercase text-primary"><span className="size-1.5 rounded-full bg-primary" /> Designsystem för Lovable</p>
           <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.08] text-foreground sm:text-6xl lg:text-7xl">Samma design i alla dina appar. <span className="text-primary">Egen färg i varje.</span></h1>
-          <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">Refined Modern Tech ger varje projekt samma typsnitt, former och komponenter — så du slipper bygga om knappar och formulär från början. Välj bland fem färgteman.</p>
+          <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">Refined Modern Tech ger varje projekt samma typsnitt, former och komponenter — så du slipper bygga om knappar och formulär från början. Välj bland elva färgteman.</p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
             <ButtonLink asChild size="lg"><Link to="/components">Utforska komponenterna <ArrowRight className="size-4" /></Link></ButtonLink>
             <Link to="/colors" className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Se färgteman</Link>
@@ -85,13 +85,13 @@ function Index() {
 
       <section className="py-14 md:py-20" aria-labelledby="palette-heading">
         <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
-          <div><p className="text-xs font-semibold uppercase text-primary">Färgteman</p><h2 id="palette-heading" className="mt-3 font-display text-3xl font-semibold">Ett system, fem uttryck.</h2></div>
+          <div><p className="text-xs font-semibold uppercase text-primary">Färgteman</p><h2 id="palette-heading" className="mt-3 font-display text-3xl font-semibold">Ett system, elva uttryck.</h2></div>
           <p className="max-w-md text-sm leading-relaxed text-muted-foreground">Byt tema i menyn högst upp och se hur allt följer med utan att tappa sin karaktär.</p>
         </div>
         <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
           {palettes.map(p => (
-            <div key={p.id} className="bg-card p-6">
-              <div className="mb-8 flex gap-1.5"><span className="size-8 rounded-sm" style={{ background: `var(--palette-${p.id})` }} /><span className="size-8 rounded-sm bg-secondary" /><span className="size-8 rounded-sm border border-border bg-background" /></div>
+            <div key={p.id} data-palette={p.id} className="bg-card p-6">
+              <div className="mb-8 flex gap-1.5"><span className="size-8 rounded-sm" style={{ background: `var(--palette-${p.id})` }} /><span className="size-8 rounded-sm bg-accent" /><span className="size-8 rounded-sm border border-border bg-background" /></div>
               <h3 className="font-display text-lg font-semibold">{p.name}</h3>
               <p className="mt-1 text-sm text-muted-foreground">{p.description}</p>
             </div>
