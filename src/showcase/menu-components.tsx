@@ -25,8 +25,7 @@ function NavIconsDemo() {
   const [picked, setPicked] = useState<NavIconName>('screen');
   return <div className="grid min-w-0 gap-4">
     <ToggleGroup type="single" value={size} onValueChange={v => v && setSize(v as NavBarSize)} aria-label="Bar size"><ToggleGroupItem value="sm">Small</ToggleGroupItem><ToggleGroupItem value="md">Medium</ToggleGroupItem><ToggleGroupItem value="lg">Large</ToggleGroupItem></ToggleGroup>
-    <NavBar size={size} className="rounded-lg border"><NavIconGroup aria-label="Tools demo" className="ml-auto">{([['search','Search'],['screen','Screen'],['message','Feedback'],['logIn','Log in']] as [NavIconName,string][]).map(([n,l]) => <NavIconButton key={n} label={l} icon={n} active={picked === n} onClick={() => setPicked(n)} />)}</NavIconGroup></NavBar>
-    <Specimen label="full standard set"><NavIconGroup aria-label="All icons" className="flex-wrap">{(Object.keys(NavIcons) as NavIconName[]).map(name => <NavIconButton key={name} label={name} icon={name} badge={name === 'notifications'} />)}</NavIconGroup></Specimen>
+    <NavBar size={size} className="h-auto min-h-[var(--nav-bar-height)] rounded-lg border"><NavIconGroup aria-label="All icons" className="ml-auto flex-wrap">{(Object.keys(NavIcons) as NavIconName[]).map(name => <NavIconButton key={name} label={name} icon={name} active={picked === name} badge={name === 'notifications'} onClick={() => setPicked(name)} />)}</NavIconGroup></NavBar>
     <Specimen label="notifications: with and without the red dot"><div className="flex flex-wrap items-center gap-8"><div className="flex items-center gap-3"><NavIconButton label="Notifications, unread" icon="notifications" badge /><span className="text-xs text-muted-foreground">badge — something new</span></div><div className="flex items-center gap-3"><NavIconButton label="Notifications" icon="notifications" /><span className="text-xs text-muted-foreground">no badge — nothing new</span></div></div></Specimen>
   </div>;
 }
@@ -47,7 +46,7 @@ function Section({ name, description, children, code }: { name: string; descript
 }
 
 function Specimen({ label, children }: { label: string; children: React.ReactNode }) {
-  return <div className="flex min-h-24 flex-col justify-between gap-4 rounded-md border border-border bg-card p-4"><p className="text-xs text-muted-foreground">{label}</p><div className="flex min-h-10 min-w-0 flex-wrap items-center gap-y-2 [&>*]:min-w-0">{children}</div></div>;
+  return <div className="flex min-h-24 min-w-0 flex-col justify-between gap-4 rounded-md border border-border bg-card p-4"><p className="text-xs text-muted-foreground">{label}</p><div className="flex min-h-10 min-w-0 flex-wrap items-center gap-y-2 [&>*]:min-w-0">{children}</div></div>;
 }
 
 const areas: MultiSelectOption[] = [
