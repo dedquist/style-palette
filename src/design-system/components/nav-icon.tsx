@@ -37,7 +37,7 @@ const ownSizes: Record<NavBarSize, CSSProperties> = { sm: barSizes.sm, md: barSi
 export interface NavIconButtonProps extends ButtonHTMLAttributes<HTMLButtonElement> { label: string; icon?: NavIconName; active?: boolean; size?: NavBarSize; badge?: boolean; asChild?: boolean }
 export const NavIconButton = forwardRef<HTMLButtonElement, NavIconButtonProps>(function NavIconButton({ label, icon, active, size, badge, asChild, className, style, children, type, ...props }, ref) {
   const Icon = icon ? NavIcons[icon] : null;
-  const dot = badge ? <span aria-hidden="true" className="absolute right-[22%] top-[22%] size-2 rounded-full bg-destructive ring-2 ring-background" /> : null;
+  const dot = badge ? <span data-nav-badge="true" aria-hidden="true" className="absolute right-[22%] top-[22%] size-2 rounded-full bg-destructive ring-2 ring-background" /> : null;
   const content = <>{Icon ? <Icon aria-hidden="true" /> : null}{children}{dot}</>;
   const shared = { 'aria-label': label, title: label, 'aria-current': active ? ('page' as const) : undefined, 'data-active': active ? '' : undefined, className: cn(iconStyles({ active }), className), style: { ...(size ? ownSizes[size] : {}), ...style } };
   if (asChild) return <Slot ref={ref} {...shared} {...props}>{Icon ? <Icon aria-hidden="true" /> : null}<Slottable>{children}</Slottable>{dot}</Slot>;
