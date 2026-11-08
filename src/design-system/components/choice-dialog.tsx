@@ -52,7 +52,7 @@ export function ChoiceDialog({ trigger, open: openProp, onOpenChange, title, des
     {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
     <DialogContent className={cn(layout === 'grid' && 'max-w-2xl', className)}>
       <DialogHeader><DialogTitle>{title}</DialogTitle>{description && <DialogDescription>{description}</DialogDescription>}</DialogHeader>
-      <form onSubmit={(event) => { event.preventDefault(); if (!canConfirm) return; onConfirm(selected); setOpen(false); }} className="grid gap-5">
+      <form onSubmit={(event) => { event.preventDefault(); if (!canConfirm) return; onConfirm(selected); setOpen(false); }} className="grid gap-4">
         <fieldset className={cn('grid max-h-[60vh] gap-2 overflow-y-auto', layout === 'grid' && 'sm:grid-cols-2')}>
           <legend className="sr-only">{title}</legend>
           {options.map((option) => {

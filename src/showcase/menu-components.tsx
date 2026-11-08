@@ -47,7 +47,7 @@ function Section({ name, description, children, code }: { name: string; descript
 }
 
 function Specimen({ label, children }: { label: string; children: React.ReactNode }) {
-  return <div className="flex min-h-24 min-w-0 flex-col justify-between gap-4 rounded-md border border-border bg-card p-4"><p className="text-xs text-muted-foreground">{label}</p><div className="flex min-h-10 min-w-0 flex-wrap items-center gap-y-2 [&>*]:min-w-0">{children}</div></div>;
+  return <div className="flex min-w-0 flex-col gap-2 rounded-md border border-border bg-card p-3"><p className="text-xs text-muted-foreground">{label}</p><div className="flex min-h-9 min-w-0 flex-wrap items-center gap-y-2 [&>*]:min-w-0">{children}</div></div>;
 }
 
 const areas: MultiSelectOption[] = [

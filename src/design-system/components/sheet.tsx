@@ -19,7 +19,7 @@ export const SheetOverlay = forwardRef<ComponentRef<typeof DialogPrimitive.Overl
   return <DialogPrimitive.Overlay ref={ref} className={cn('motion-overlay fixed inset-0 z-50 bg-foreground/40', className)} {...props} />;
 });
 
-const sheetStyles = cva('motion-sheet fixed z-50 flex flex-col gap-5 border-border bg-card p-6 text-card-foreground shadow-soft outline-none', {
+const sheetStyles = cva('motion-sheet fixed z-50 flex flex-col gap-4 border-border bg-card p-4 sm:p-6 text-card-foreground shadow-soft outline-none', {
   variants: {
     side: {
       top: 'inset-x-0 top-0 max-h-[85vh] border-b',

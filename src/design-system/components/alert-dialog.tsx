@@ -13,7 +13,7 @@ export const AlertDialogTrigger = forwardRef<ComponentRef<typeof AlertPrimitive.
 
 export interface AlertDialogContentProps extends ComponentPropsWithoutRef<typeof AlertPrimitive.Content> {}
 export const AlertDialogContent = forwardRef<ComponentRef<typeof AlertPrimitive.Content>, AlertDialogContentProps>(function AlertDialogContent({ className, ...props }, ref) {
-  return <AlertPrimitive.Portal><AlertPrimitive.Overlay className="motion-overlay fixed inset-0 z-50 bg-foreground/40" /><AlertPrimitive.Content ref={ref} className={cn('motion-dialog fixed left-1/2 top-1/2 z-50 grid w-[calc(100vw-2rem)] max-w-md gap-5 rounded-lg border border-border bg-card p-6 text-card-foreground shadow-soft outline-none', className)} {...props} /></AlertPrimitive.Portal>;
+  return <AlertPrimitive.Portal><AlertPrimitive.Overlay className="motion-overlay fixed inset-0 z-50 bg-foreground/40" /><AlertPrimitive.Content ref={ref} className={cn('motion-dialog fixed left-1/2 top-1/2 z-50 grid w-[calc(100vw-2rem)] max-w-md gap-4 rounded-lg border border-border bg-card p-4 sm:p-6 text-card-foreground shadow-soft outline-none', className)} {...props} /></AlertPrimitive.Portal>;
 });
 
 export interface AlertDialogHeaderProps extends HTMLAttributes<HTMLDivElement> {}
