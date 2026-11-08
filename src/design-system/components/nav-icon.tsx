@@ -15,16 +15,16 @@ const barSizes: Record<NavBarSize, CSSProperties> = {
   lg: { '--nav-bar-height': '4rem', '--nav-icon-box': '3.25rem', '--nav-icon-glyph': '1.5rem' } as CSSProperties,
 };
 
-/** The top bar. One `size` scales the bar height and every NavIconButton inside it. Example: <NavBar size="sm"><NavMenu>…</NavMenu><NavIconGroup>…</NavIconGroup></NavBar>. Do not set heights on the icons yourself. */
+/** The top bar. One `size` scales the bar height and every NavIconButton inside it. Example: <NavBar size="sm"><NavMenu>…</NavMenu><NavIconGroup>…</NavIconGroup></NavBar>. Do not set heights on the icons yourself. On narrow screens the bar grows taller instead of clipping its contents. */
 export interface NavBarProps extends HTMLAttributes<HTMLElement> { size?: NavBarSize }
 export const NavBar = forwardRef<HTMLElement, NavBarProps>(function NavBar({ size = 'md', className, style, ...props }, ref) {
-  return <header ref={ref} data-size={size} style={{ ...barSizes[size], ...style }} className={cn('flex h-[var(--nav-bar-height)] min-w-0 items-center gap-3 border-b border-border bg-background px-4', className)} {...props} />;
+  return <header ref={ref} data-size={size} style={{ ...barSizes[size], ...style }} className={cn('flex min-h-[var(--nav-bar-height)] min-w-0 flex-wrap items-center gap-3 border-b border-border bg-background px-4', className)} {...props} />;
 });
 
-/** A row of icon buttons with even spacing. Example: <NavIconGroup aria-label="Tools">…</NavIconGroup>. */
+/** A row of icon buttons with even spacing. Example: <NavIconGroup aria-label="Tools">…</NavIconGroup>. The row wraps onto new lines when it does not fit, so it never sticks out of its container. */
 export interface NavIconGroupProps extends HTMLAttributes<HTMLDivElement> {}
 export const NavIconGroup = forwardRef<HTMLDivElement, NavIconGroupProps>(function NavIconGroup({ className, ...props }, ref) {
-  return <div ref={ref} className={cn('flex shrink-0 items-center gap-1', className)} {...props} />;
+  return <div ref={ref} className={cn('flex min-w-0 flex-wrap items-center gap-1', className)} {...props} />;
 });
 
 const iconStyles = cva('motion-press relative transition-[border-color,background-color,color,transform] inline-flex aspect-square size-[var(--nav-icon-box,2.75rem)] shrink-0 select-none items-center justify-center rounded-md border-2 border-transparent outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-[var(--nav-icon-glyph,1.25rem)] [&_svg]:shrink-0 [&_svg]:stroke-[1.75]', {

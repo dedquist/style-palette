@@ -18,3 +18,4 @@
 - Wire every Checkbox to a real label or an accessible name, and use `indeterminate` for a group where only some members are selected.
 - Use ChoiceDialog for a focused pick-and-confirm step (single or multiple); keep inline filters in Select, MultiSelect or ToggleGroup. Why: one confirm pattern across projects.
 - Keep the unread state on NavIconButton as the `badge` boolean — two variants, dot shown only when there is new activity; never a separate component or a hardcoded dot.
+- Let icon rows and specimen content wrap onto new lines instead of overflowing their container; NavBar grows taller via min-height rather than clipping. Why: narrow phone screens must never clip the top bar.

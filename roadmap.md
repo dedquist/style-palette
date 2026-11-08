@@ -13,3 +13,4 @@
 - [x] Give notifications two variants in the top bar: with and without the red dot, shown and documented.
 - [x] Nav icons: clicked icon gets primary-accent border, hover gets secondary-accent border; demo clickable
 - [x] Floating panels (Popover, DropdownMenu, Tooltip, Select) stay inside screen edges and hide when trigger scrolls away
+- [x] Icon rows wrap on narrow screens instead of sticking out; NavBar grows taller.
