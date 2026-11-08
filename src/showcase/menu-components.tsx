@@ -8,6 +8,7 @@ import { Lightbox, type LightboxImage } from '../design-system/components/lightb
 import { Checkbox } from '../design-system/components/checkbox';
 import { MultiSelect, type MultiSelectOption } from '../design-system/components/multi-select';
 import { NavItem, NavMenu } from '../design-system/components/nav-menu';
+import { NavBar, NavIconButton, NavIconGroup, NavIcons, type NavBarSize, type NavIconName } from '../design-system/components/nav-icon';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from '../design-system/components/select';
 import { Table, TableBody, TableCaption, TableCell, TableEmptyState, TableHead, TableHeader, TableRow } from '../design-system/components/table';
 import { ToggleGroup, ToggleGroupItem } from '../design-system/components/toggle-group';
@@ -19,6 +20,15 @@ const lightboxImages: LightboxImage[] = [
   { src: 'https://picsum.photos/id/1043/2400/600', alt: 'Very wide panorama', caption: 'Panorama, 4:1', action: <a href="https://picsum.photos/id/1043/2400/600" target="_blank" rel="noreferrer" className="text-primary underline-offset-4 hover:underline">Open original</a> },
   { src: 'https://picsum.photos/id/1039/600/1600', alt: 'Tall narrow image', caption: 'Tall, 3:8' },
 ];
+function NavIconsDemo() {
+  const [size, setSize] = useState<NavBarSize>('md');
+  return <div className="grid gap-4">
+    <ToggleGroup type="single" value={size} onValueChange={v => v && setSize(v as NavBarSize)} aria-label="Bar size"><ToggleGroupItem value="sm">Small</ToggleGroupItem><ToggleGroupItem value="md">Medium</ToggleGroupItem><ToggleGroupItem value="lg">Large</ToggleGroupItem></ToggleGroup>
+    <NavBar size={size} className="rounded-lg border"><NavIconGroup aria-label="Tools demo" className="ml-auto"><NavIconButton label="Search" icon="search" /><NavIconButton label="Screen" icon="screen" active /><NavIconButton label="Feedback" icon="message" /><NavIconButton label="Log in" icon="logIn" /></NavIconGroup></NavBar>
+    <Specimen label="full standard set"><NavIconGroup aria-label="All icons">{(Object.keys(NavIcons) as NavIconName[]).map(name => <NavIconButton key={name} label={name} icon={name} badge={name === 'notifications'} />)}</NavIconGroup></Specimen>
+  </div>;
+}
+
 function LightboxDemo() {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
@@ -162,6 +172,9 @@ export function MenuComponents() {
         <Specimen label="scrolls when space is tight"><div className="w-full max-w-56"><NavMenu aria-label="Scrolling demo">{['Overview', 'Activity', 'Members', 'Settings', 'Billing', 'History'].map((label, index) => <NavItem key={label} size="sm" active={index === 0} href="#">{label}</NavItem>)}</NavMenu></div></Specimen>
         <Specimen label="search field beside the menu"><div className="flex w-full items-center gap-3"><NavMenu aria-label="Pages demo"><NavItem size="sm" active href="#">Pages</NavItem><NavItem size="sm" href="#">Files</NavItem></NavMenu><div className="relative ml-auto min-w-0 flex-1"><Search className="pointer-events-none absolute left-2.5 top-2 size-3.5 text-muted-foreground" aria-hidden="true" /><input aria-label="Find in project" placeholder="Find" className="motion-content h-8 w-full rounded-md border border-input bg-card pl-8 pr-3 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring" /></div></div></Specimen>
       </div>
+    </Section>
+    <Section name="Nav icons" description="Standard square icon buttons for the top bar. One size on NavBar scales the bar and every icon together; each icon can also take its own size." code={'<NavBar size="md">\n  <NavMenu aria-label="Main">…</NavMenu>\n  <NavIconGroup className="ml-auto" aria-label="Tools">\n    <NavIconButton label="Search" icon="search" />\n    <NavIconButton label="Notifications" icon="notifications" badge />\n    <NavIconButton label="Settings" icon="settings" asChild><Link to="/settings" /></NavIconButton>\n  </NavIconGroup>\n</NavBar>'}>
+      <NavIconsDemo />
     </Section>
     <Section name="Choice dialog" description="A focused dialog for choosing one or several options and confirming. All copy is passed in as props." code={`<ChoiceDialog\n  title="Choose a view"\n  options={[{ value: 'list', label: 'List' }, { value: 'board', label: 'Board' }]}\n  defaultValue={[view]}\n  onConfirm={([next]) => setView(next)}\n  trigger={<Button variant="outline">Change view</Button>}\n/>`}>
       <ChoiceDialogDemo />
