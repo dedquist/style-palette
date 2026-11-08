@@ -14,5 +14,5 @@ export const PopoverAnchor = forwardRef<ComponentRef<typeof PopoverPrimitive.Anc
 
 export interface PopoverContentProps extends ComponentPropsWithoutRef<typeof PopoverPrimitive.Content> {}
 export const PopoverContent = forwardRef<ComponentRef<typeof PopoverPrimitive.Content>, PopoverContentProps>(function PopoverContent({ className, align = 'center', sideOffset = 8, ...props }, ref) {
-  return <PopoverPrimitive.Portal><PopoverPrimitive.Content ref={ref} align={align} sideOffset={sideOffset} className={cn('motion-popover z-50 w-72 rounded-md border border-border bg-card p-4 text-card-foreground shadow-soft outline-none', className)} {...props} /></PopoverPrimitive.Portal>;
+  return <PopoverPrimitive.Portal><PopoverPrimitive.Content ref={ref} collisionPadding={8} hideWhenDetached align={align} sideOffset={sideOffset} className={cn('motion-popover z-50 w-72 max-w-[var(--radix-popover-content-available-width)] rounded-md border border-border bg-card p-4 text-card-foreground shadow-soft outline-none', className)} {...props} /></PopoverPrimitive.Portal>;
 });

@@ -22,10 +22,11 @@ const lightboxImages: LightboxImage[] = [
 ];
 function NavIconsDemo() {
   const [size, setSize] = useState<NavBarSize>('md');
-  return <div className="grid gap-4">
+  const [picked, setPicked] = useState<NavIconName>('screen');
+  return <div className="grid min-w-0 gap-4">
     <ToggleGroup type="single" value={size} onValueChange={v => v && setSize(v as NavBarSize)} aria-label="Bar size"><ToggleGroupItem value="sm">Small</ToggleGroupItem><ToggleGroupItem value="md">Medium</ToggleGroupItem><ToggleGroupItem value="lg">Large</ToggleGroupItem></ToggleGroup>
-    <NavBar size={size} className="rounded-lg border"><NavIconGroup aria-label="Tools demo" className="ml-auto"><NavIconButton label="Search" icon="search" /><NavIconButton label="Screen" icon="screen" active /><NavIconButton label="Feedback" icon="message" /><NavIconButton label="Log in" icon="logIn" /></NavIconGroup></NavBar>
-    <Specimen label="full standard set"><NavIconGroup aria-label="All icons">{(Object.keys(NavIcons) as NavIconName[]).map(name => <NavIconButton key={name} label={name} icon={name} badge={name === 'notifications'} />)}</NavIconGroup></Specimen>
+    <NavBar size={size} className="rounded-lg border"><NavIconGroup aria-label="Tools demo" className="ml-auto">{([['search','Search'],['screen','Screen'],['message','Feedback'],['logIn','Log in']] as [NavIconName,string][]).map(([n,l]) => <NavIconButton key={n} label={l} icon={n} active={picked === n} onClick={() => setPicked(n)} />)}</NavIconGroup></NavBar>
+    <Specimen label="full standard set"><NavIconGroup aria-label="All icons" className="flex-wrap">{(Object.keys(NavIcons) as NavIconName[]).map(name => <NavIconButton key={name} label={name} icon={name} badge={name === 'notifications'} />)}</NavIconGroup></Specimen>
     <Specimen label="notifications: with and without the red dot"><div className="flex flex-wrap items-center gap-8"><div className="flex items-center gap-3"><NavIconButton label="Notifications, unread" icon="notifications" badge /><span className="text-xs text-muted-foreground">badge — something new</span></div><div className="flex items-center gap-3"><NavIconButton label="Notifications" icon="notifications" /><span className="text-xs text-muted-foreground">no badge — nothing new</span></div></div></Specimen>
   </div>;
 }

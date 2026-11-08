@@ -14,7 +14,7 @@ export const DropdownMenuTrigger = forwardRef<ComponentRef<typeof DropdownPrimit
 
 export interface DropdownMenuContentProps extends ComponentPropsWithoutRef<typeof DropdownPrimitive.Content> {}
 export const DropdownMenuContent = forwardRef<ComponentRef<typeof DropdownPrimitive.Content>, DropdownMenuContentProps>(function DropdownMenuContent({ className, sideOffset = 6, ...props }, ref) {
-  return <DropdownPrimitive.Portal><DropdownPrimitive.Content ref={ref} sideOffset={sideOffset} className={cn('motion-popover z-50 min-w-44 rounded-md border border-border bg-card p-1 text-card-foreground shadow-soft outline-none', className)} {...props} /></DropdownPrimitive.Portal>;
+  return <DropdownPrimitive.Portal><DropdownPrimitive.Content ref={ref} collisionPadding={8} hideWhenDetached sideOffset={sideOffset} className={cn('motion-popover z-50 min-w-44 max-h-[var(--radix-dropdown-menu-content-available-height)] max-w-[var(--radix-dropdown-menu-content-available-width)] overflow-y-auto rounded-md border border-border bg-card p-1 text-card-foreground shadow-soft outline-none', className)} {...props} /></DropdownPrimitive.Portal>;
 });
 
 export interface DropdownMenuItemProps extends ComponentPropsWithoutRef<typeof DropdownPrimitive.Item> { destructive?: boolean }
@@ -47,5 +47,5 @@ export const DropdownMenuSubTrigger = forwardRef<ComponentRef<typeof DropdownPri
 
 export interface DropdownMenuSubContentProps extends ComponentPropsWithoutRef<typeof DropdownPrimitive.SubContent> {}
 export const DropdownMenuSubContent = forwardRef<ComponentRef<typeof DropdownPrimitive.SubContent>, DropdownMenuSubContentProps>(function DropdownMenuSubContent({ className, sideOffset = 6, ...props }, ref) {
-  return <DropdownPrimitive.SubContent ref={ref} sideOffset={sideOffset} className={cn('motion-popover z-50 min-w-44 rounded-md border border-border bg-card p-1 text-card-foreground shadow-soft outline-none', className)} {...props} />;
+  return <DropdownPrimitive.SubContent ref={ref} collisionPadding={8} hideWhenDetached sideOffset={sideOffset} className={cn('motion-popover z-50 min-w-44 rounded-md border border-border bg-card p-1 text-card-foreground shadow-soft outline-none', className)} {...props} />;
 });

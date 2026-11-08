@@ -11,3 +11,5 @@
 - [x] Add Porter Brown as a light/dark palette and include it in the selector, examples, export, and contrast matrix.
 - [x] Add six approved complementary palettes and verify selection, light/dark colors, and export.
 - [x] Give notifications two variants in the top bar: with and without the red dot, shown and documented.
+- [x] Nav icons: clicked icon gets primary-accent border, hover gets secondary-accent border; demo clickable
+- [x] Floating panels (Popover, DropdownMenu, Tooltip, Select) stay inside screen edges and hide when trigger scrolls away

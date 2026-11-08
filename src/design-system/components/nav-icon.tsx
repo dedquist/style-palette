@@ -27,8 +27,8 @@ export const NavIconGroup = forwardRef<HTMLDivElement, NavIconGroupProps>(functi
   return <div ref={ref} className={cn('flex shrink-0 items-center gap-1', className)} {...props} />;
 });
 
-const iconStyles = cva('motion-press relative inline-flex aspect-square size-[var(--nav-icon-box,2.75rem)] shrink-0 select-none items-center justify-center rounded-md outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-[var(--nav-icon-glyph,1.25rem)] [&_svg]:shrink-0 [&_svg]:stroke-[1.75]', {
-  variants: { active: { true: 'bg-secondary text-foreground', false: 'text-muted-foreground hover:bg-muted hover:text-foreground' } },
+const iconStyles = cva('motion-press relative transition-[border-color,background-color,color,transform] inline-flex aspect-square size-[var(--nav-icon-box,2.75rem)] shrink-0 select-none items-center justify-center rounded-md border-2 border-transparent outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:pointer-events-none disabled:opacity-40 [&_svg]:size-[var(--nav-icon-glyph,1.25rem)] [&_svg]:shrink-0 [&_svg]:stroke-[1.75]', {
+  variants: { active: { true: 'border-primary bg-secondary text-foreground', false: 'text-muted-foreground hover:border-accent hover:bg-muted hover:text-foreground' } },
   defaultVariants: { active: false },
 });
 const ownSizes: Record<NavBarSize, CSSProperties> = { sm: barSizes.sm, md: barSizes.md, lg: barSizes.lg };
