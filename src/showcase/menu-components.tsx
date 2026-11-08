@@ -12,6 +12,7 @@ import { NavBar, NavIconButton, NavIconGroup, NavIcons, type NavBarSize, type Na
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from '../design-system/components/select';
 import { Table, TableBody, TableCaption, TableCell, TableEmptyState, TableHead, TableHeader, TableRow } from '../design-system/components/table';
 import { ToggleGroup, ToggleGroupItem } from '../design-system/components/toggle-group';
+import { ExtraComponents } from './extra-components';
 
 const lightboxImages: LightboxImage[] = [
   { src: 'https://picsum.photos/id/1018/1600/900', alt: 'Wide mountain landscape', caption: 'Landscape, 16:9' },
@@ -108,7 +109,7 @@ export function MenuComponents() {
   const toggleSort = (key: SortKey) => { if (sortKey === key) setSortDir(sortDir === 'asc' ? 'desc' : 'asc'); else { setSortKey(key); setSortDir('asc'); } };
   const headDirection = (key: SortKey) => (sortKey === key ? sortDir : 'none');
 
-  return <>
+  return <><ExtraComponents />
     <Section name="Select" description="One value out of a list, with keyboard search, grouping, and the same sizes as a text field." code={'import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/design-system/refined-modern-tech";\n<Select value={sort} onValueChange={setSort}>\n  <SelectTrigger aria-label="Sort by"><SelectValue placeholder="Sort" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value="recent">Most recent</SelectItem>\n  </SelectContent>\n</Select>'}>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <Specimen label="with a placeholder"><Select onValueChange={value => setSort(value)}><SelectTrigger aria-label="Sort items" className="w-full"><SelectValue placeholder="Sort by" /></SelectTrigger><SelectContent><SelectItem value="name">Name</SelectItem><SelectItem value="recent">Most recent</SelectItem><SelectItem value="a-z">Title A–Z</SelectItem></SelectContent></Select></Specimen>
