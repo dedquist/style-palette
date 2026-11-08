@@ -1,8 +1,8 @@
 {
   "meta": {
     "name": "Style Palette",
-    "package": "@ws-630ca587982e6ac79d0b/808b6dd1-c31e-4eb1-acb2-ee755afb07f1",
-    "version": "3.2.0",
+    "package": "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1",
+    "version": "3.3.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system",
@@ -11,7 +11,7 @@
     ],
     "source_type": "local",
     "source_manifest": {
-      "#enrichment": "65a7299657454146e166b15fbecd6f834b8a9aabc29d8638fa530604fb89c7a3",
+      "#enrichment": "cc6f3e08b8ba2ffbddbb583720369ec990859b70f92dab429ed079115034a9b1",
       ".dsignore": "2c7d76468c15bc0f1499420154f01ae3",
       ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
       ".lovable/meta.yaml": "8794970d6049858cc148d2b86f7a2b22",
@@ -33,7 +33,7 @@
       "package.json": "412b2ecbf4b860ef213fa22ddb6c075a",
       "public/favicon.ico": "9f504444f85a5af2eef9264b02ae40be",
       "public/robots.txt": "f9dff89adf98833e676de2205921996a",
-      "roadmap.md": "e5b2e808228420c67e5bae92119a3b3c",
+      "roadmap.md": "dc68d7534f850dcd10830f44aab8e564",
       "src/design-system/assets/fonts/figtree-400.ttf": "6cd7caa972f68304833cd966b9a6e09e",
       "src/design-system/assets/fonts/figtree-500.ttf": "9ea5c3347152a5e77a47c2099174d340",
       "src/design-system/assets/fonts/figtree-600.ttf": "92a7ce5893918522b927b670dc368120",
@@ -42,18 +42,20 @@
       "src/design-system/assets/fonts/outfit-600.ttf": "5d10e86057713398adb241ac22568b12",
       "src/design-system/assets/fonts/outfit-700.ttf": "4fa2a7180a009d0a93eaa11d736aed50",
       "src/design-system/components/accordion.tsx": "6d28df0b36c068056893a9ce17819b55",
+      "src/design-system/components/alert-dialog.tsx": "e3dd8205bfc90842dd11172c6cdc69bf",
       "src/design-system/components/badge.tsx": "1108d74fe0b57ea334d063c2b02deef3",
       "src/design-system/components/button-link.tsx": "16ecb631d9d8f227cc0b9bef52ceafcd",
       "src/design-system/components/button.test.tsx": "7fa21931a7d635a937a9fac2ae77ad45",
-      "src/design-system/components/button.tsx": "ca6b0707e5edc52aa06d3c254ebe98f2",
-      "src/design-system/components/card.tsx": "4ddd881bd0d0970741dc612ba8297d5e",
+      "src/design-system/components/button.tsx": "d8789d1e8b327d1d8eedddc6f85423c0",
+      "src/design-system/components/card.tsx": "5c46947870419e6141ec4e4bf304d46a",
       "src/design-system/components/checkbox.tsx": "4ff6b9b96e5abd50f93c17cec78230e7",
       "src/design-system/components/choice-dialog.test.tsx": "86a35bd1faa9fb50c428e5bb08beffb0",
-      "src/design-system/components/choice-dialog.tsx": "8abf6c967f200e5084ecb242688aa543",
+      "src/design-system/components/choice-dialog.tsx": "1b8df25cc0ccf9177270d212cc29a98c",
       "src/design-system/components/collapsible.tsx": "3044e7ea91d963490c34634914214f6f",
+      "src/design-system/components/command.tsx": "c54cf7fddc4d0f2f081e50525ebd1ad2",
       "src/design-system/components/dialog.test.tsx": "e08943c22fea078d1f4209a7a4c6d6f5",
-      "src/design-system/components/dialog.tsx": "a5e60ce824375b5b42bf1db0ae21b640",
-      "src/design-system/components/dropdown-menu.tsx": "3462ff3b92ce4ca573a8deba03208bea",
+      "src/design-system/components/dialog.tsx": "398d9139814a3bd1b7995cc9606741d1",
+      "src/design-system/components/dropdown-menu.tsx": "fabfd86189e1c71b628a3dddbbba4076",
       "src/design-system/components/input.tsx": "4935876ce837074d4cabbd394c2833dc",
       "src/design-system/components/lightbox.tsx": "a20d26cbf67b0aa2068580c682a60741",
       "src/design-system/components/multi-select.tsx": "e2082bef6839b99466fca62a0f1aaf31",
@@ -63,7 +65,7 @@
       "src/design-system/components/popover.tsx": "1f1c506478d9e8b67d14037effc2d589",
       "src/design-system/components/progress.tsx": "a35180316abe999fe513bcebfda5515f",
       "src/design-system/components/select.tsx": "73ba7c15b51c9088a0a569798f6a5f47",
-      "src/design-system/components/sheet.tsx": "1e0984748b1a8492cf6393867f4c8e4a",
+      "src/design-system/components/sheet.tsx": "14809f352c96a20ddbf3bba4f7a7232f",
       "src/design-system/components/skeleton.tsx": "6adc5949d9b8020fe5cc57a7177fddf5",
       "src/design-system/components/switch.tsx": "47a834252ffa7aacb7be873756b7d47d",
       "src/design-system/components/table.tsx": "6632bbe38304865e97303b4ddb7053e8",
@@ -75,7 +77,7 @@
       "src/design-system/lib.ts": "68b1b903329d1d880bf000551a84bc6f",
       "src/design-system/styles/theme.css": "3fdfdeaf013b371d560577485d8bde77",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
-      "src/index.ts": "e298e084423ea283c5a56827f0b99566",
+      "src/index.ts": "57575847c6497302d03544e84ac30426",
       "src/lib/error-capture.ts": "f630d9686a9a989170f22eff4de7b30d",
       "src/lib/error-page.ts": "8da0ddd7569bac2676b9a5c8edff8a36",
       "src/lib/lovable-error-reporting.ts": "0367e03b7d71917510e4dc1cdae172ec",
@@ -85,12 +87,13 @@
       "src/routes/README.md": "b3a2f259b66fd1a11f54b6d5ac83bf57",
       "src/routes/__root.tsx": "03156086f11b7799d2d0dda21b073d21",
       "src/routes/colors.tsx": "08289f8176878cea7f09c86837287289",
-      "src/routes/components.tsx": "ab1cabaed012ee973d9c6e72efc05479",
+      "src/routes/components.tsx": "fdf6ed3e9478061f49025b36d847c619",
       "src/routes/index.tsx": "3f75b3b6a3ec9c86e05d94ff52efd5bb",
       "src/routes/typography.tsx": "3ff828d16b5b19183d45a89cf6a33b29",
       "src/server.ts": "c7bbc49bb70e318af618d92775ee0f27",
+      "src/showcase/extra-components.tsx": "f834222c9de04b348cc119f4fedb4767",
       "src/showcase/layout.tsx": "c4905db3298cc18023218601c9a5f2e3",
-      "src/showcase/menu-components.tsx": "fed858821a5a713b8c5c668f8c1349ce",
+      "src/showcase/menu-components.tsx": "258fab21313a22ebda729779efe3180f",
       "src/showcase/motion-components.tsx": "4f2e69d64bbc4fa032e78c2c64e35bf1",
       "src/showcase/palettes.ts": "c6fbc76b568d6aba939b4ff648ced190",
       "src/start.ts": "0502f82c58afce5012b4c102e6fe2437",
@@ -384,7 +387,9 @@
             "sm",
             "md",
             "lg",
-            "icon"
+            "icon",
+            "touch",
+            "icon-touch"
           ],
           "default": "md"
         },
@@ -894,6 +899,21 @@
       "antipatterns": [
         "Do not remove semantic behavior, keyboard access, or visible focus."
       ]
+    },
+    {
+      "name": "DropdownMenuRadioGroup",
+      "file": "src/design-system/components/dropdown-menu",
+      "import_path": ""
+    },
+    {
+      "name": "DropdownMenuRadioItem",
+      "file": "src/design-system/components/dropdown-menu",
+      "import_path": ""
+    },
+    {
+      "name": "DropdownMenuItemIndicator",
+      "file": "src/design-system/components/dropdown-menu",
+      "import_path": ""
     },
     {
       "name": "DropdownMenuLabel",
@@ -1974,7 +1994,7 @@
         {
           "name": "className",
           "type": "string",
-          "default": "grid gap-5"
+          "default": "grid gap-4"
         }
       ]
     },
@@ -2068,6 +2088,200 @@
         "Do not use for a single decorative image.",
         "Do not add borders or frames around the image.",
         "Do not use as an inline carousel on the page."
+      ]
+    },
+    {
+      "name": "AlertDialog",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogTrigger",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogContent",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogHeader",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogFooter",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogTitle",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogDescription",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogAction",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "primary",
+            "destructive"
+          ],
+          "default": "destructive"
+        }
+      ]
+    },
+    {
+      "name": "AlertDialogCancel",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "ConfirmDialog",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": "",
+      "props": [
+        {
+          "name": "trigger",
+          "type": "any"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "function"
+        },
+        {
+          "name": "title",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "any"
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "default": "Confirm"
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "default": "Cancel"
+        },
+        {
+          "name": "confirmWord",
+          "type": "string"
+        },
+        {
+          "name": "confirmWordLabel",
+          "type": "function"
+        },
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "primary",
+            "destructive"
+          ],
+          "default": "destructive"
+        },
+        {
+          "name": "onConfirm",
+          "type": "function",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Command",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandInput",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandList",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandEmpty",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandGroup",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandItem",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandSeparator",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandShortcut",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandDialog",
+      "file": "src/design-system/components/command",
+      "import_path": "",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "function",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Search commands"
+        },
+        {
+          "name": "shortcut",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "children",
+          "type": "any",
+          "default": "No results.",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "flex items-center gap-2 border-b border-border px-3"
+        }
       ]
     }
   ]
