@@ -60,5 +60,5 @@ export const DropdownMenuSubTrigger = forwardRef<ComponentRef<typeof DropdownPri
 
 export interface DropdownMenuSubContentProps extends ComponentPropsWithoutRef<typeof DropdownPrimitive.SubContent> {}
 export const DropdownMenuSubContent = forwardRef<ComponentRef<typeof DropdownPrimitive.SubContent>, DropdownMenuSubContentProps>(function DropdownMenuSubContent({ className, sideOffset = 6, ...props }, ref) {
-  return <DropdownPrimitive.SubContent ref={ref} collisionPadding={8} hideWhenDetached sideOffset={sideOffset} className={cn('motion-popover z-50 min-w-44 rounded-md border border-border bg-card p-1 text-card-foreground shadow-soft outline-none', className)} {...props} />;
+  return <DropdownPrimitive.Portal><DropdownPrimitive.SubContent ref={ref} collisionPadding={8} hideWhenDetached sideOffset={sideOffset} className={cn('motion-popover z-50 min-w-44 rounded-md border border-border bg-card p-1 text-card-foreground shadow-soft outline-none', className)} {...props} /></DropdownPrimitive.Portal>;
 });
