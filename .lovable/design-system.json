@@ -1,8 +1,8 @@
 {
   "meta": {
     "name": "Style Palette",
-    "package": "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1",
-    "version": "3.3.1",
+    "package": "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1",
+    "version": "3.3.2",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system",
@@ -55,7 +55,7 @@
       "src/design-system/components/command.tsx": "c54cf7fddc4d0f2f081e50525ebd1ad2",
       "src/design-system/components/dialog.test.tsx": "e08943c22fea078d1f4209a7a4c6d6f5",
       "src/design-system/components/dialog.tsx": "398d9139814a3bd1b7995cc9606741d1",
-      "src/design-system/components/dropdown-menu.tsx": "fabfd86189e1c71b628a3dddbbba4076",
+      "src/design-system/components/dropdown-menu.tsx": "14ad0ac70db2be887518ade3cd210baa",
       "src/design-system/components/input.tsx": "4935876ce837074d4cabbd394c2833dc",
       "src/design-system/components/lightbox.tsx": "a20d26cbf67b0aa2068580c682a60741",
       "src/design-system/components/multi-select.tsx": "e2082bef6839b99466fca62a0f1aaf31",

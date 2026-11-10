@@ -1,11 +1,11 @@
 # Components
 
-Component catalog for **Style Palette**. Import all components from `@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1`.
+Component catalog for **Style Palette**. Import all components from `@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1`.
 
 ### Accordion
 
 ```ts
-import { Accordion } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Accordion } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for grouped disclosures with visible headings.
@@ -24,7 +24,7 @@ _Default_
 ### AccordionContent
 
 ```ts
-import { AccordionContent } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { AccordionContent } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for grouped disclosures with visible headings.
@@ -43,7 +43,7 @@ _Default_
 ### AccordionItem
 
 ```ts
-import { AccordionItem } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { AccordionItem } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for grouped disclosures with visible headings.
@@ -62,7 +62,7 @@ _Default_
 ### AccordionTrigger
 
 ```ts
-import { AccordionTrigger } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { AccordionTrigger } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for grouped disclosures with visible headings.
@@ -81,13 +81,13 @@ _Default_
 ### AlertDialog
 
 ```ts
-import { AlertDialog } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { AlertDialog } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### AlertDialogAction
 
 ```ts
-import { AlertDialogAction } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { AlertDialogAction } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 **Props:**
@@ -99,49 +99,49 @@ import { AlertDialogAction } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-a
 ### AlertDialogCancel
 
 ```ts
-import { AlertDialogCancel } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { AlertDialogCancel } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### AlertDialogContent
 
 ```ts
-import { AlertDialogContent } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { AlertDialogContent } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### AlertDialogDescription
 
 ```ts
-import { AlertDialogDescription } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { AlertDialogDescription } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### AlertDialogFooter
 
 ```ts
-import { AlertDialogFooter } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { AlertDialogFooter } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### AlertDialogHeader
 
 ```ts
-import { AlertDialogHeader } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { AlertDialogHeader } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### AlertDialogTitle
 
 ```ts
-import { AlertDialogTitle } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { AlertDialogTitle } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### AlertDialogTrigger
 
 ```ts
-import { AlertDialogTrigger } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { AlertDialogTrigger } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### Badge
 
 ```ts
-import { Badge } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Badge } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for compact status or category labels.
@@ -166,7 +166,7 @@ _Default_
 ### Button
 
 ```ts
-import { Button } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Button } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for an immediate action in the current view.
@@ -194,7 +194,7 @@ _Default_
 ### ButtonLink
 
 ```ts
-import { ButtonLink } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { ButtonLink } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for navigation that needs button emphasis.
@@ -219,7 +219,7 @@ _Default_
 ### Card
 
 ```ts
-import { Card } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Card } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use to group related content on one framed surface.
@@ -245,7 +245,7 @@ _Default_
 ### Checkbox
 
 ```ts
-import { Checkbox } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Checkbox } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use to turn one option on or off, or to select rows in a list.
@@ -273,7 +273,7 @@ _Row selection_
 ### ChoiceDialog
 
 ```ts
-import { ChoiceDialog } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { ChoiceDialog } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 **Props:**
@@ -298,7 +298,7 @@ import { ChoiceDialog } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-e
 ### Collapsible
 
 ```ts
-import { Collapsible } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Collapsible } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use to reveal one related block inline.
@@ -317,7 +317,7 @@ _Default_
 ### CollapsibleContent
 
 ```ts
-import { CollapsibleContent } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { CollapsibleContent } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use to reveal one related block inline.
@@ -336,7 +336,7 @@ _Default_
 ### CollapsibleTrigger
 
 ```ts
-import { CollapsibleTrigger } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { CollapsibleTrigger } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use to reveal one related block inline.
@@ -355,13 +355,13 @@ _Default_
 ### Command
 
 ```ts
-import { Command } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Command } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### CommandDialog
 
 ```ts
-import { CommandDialog } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { CommandDialog } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 **Props:**
@@ -378,49 +378,49 @@ import { CommandDialog } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-
 ### CommandEmpty
 
 ```ts
-import { CommandEmpty } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { CommandEmpty } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### CommandGroup
 
 ```ts
-import { CommandGroup } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { CommandGroup } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### CommandInput
 
 ```ts
-import { CommandInput } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { CommandInput } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### CommandItem
 
 ```ts
-import { CommandItem } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { CommandItem } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### CommandList
 
 ```ts
-import { CommandList } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { CommandList } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### CommandSeparator
 
 ```ts
-import { CommandSeparator } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { CommandSeparator } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### CommandShortcut
 
 ```ts
-import { CommandShortcut } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { CommandShortcut } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### ConfirmDialog
 
 ```ts
-import { ConfirmDialog } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { ConfirmDialog } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 **Props:**
@@ -442,7 +442,7 @@ import { ConfirmDialog } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-
 ### Dialog
 
 ```ts
-import { Dialog } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Dialog } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for focused decisions or short modal forms.
@@ -461,7 +461,7 @@ _Default_
 ### DialogClose
 
 ```ts
-import { DialogClose } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DialogClose } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for focused decisions or short modal forms.
@@ -480,7 +480,7 @@ _Default_
 ### DialogContent
 
 ```ts
-import { DialogContent } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DialogContent } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for focused decisions or short modal forms.
@@ -505,7 +505,7 @@ _Default_
 ### DialogDescription
 
 ```ts
-import { DialogDescription } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DialogDescription } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for focused decisions or short modal forms.
@@ -524,7 +524,7 @@ _Default_
 ### DialogFooter
 
 ```ts
-import { DialogFooter } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DialogFooter } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for focused decisions or short modal forms.
@@ -543,7 +543,7 @@ _Default_
 ### DialogHeader
 
 ```ts
-import { DialogHeader } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DialogHeader } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for focused decisions or short modal forms.
@@ -562,7 +562,7 @@ _Default_
 ### DialogOverlay
 
 ```ts
-import { DialogOverlay } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DialogOverlay } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for focused decisions or short modal forms.
@@ -581,7 +581,7 @@ _Default_
 ### DialogTitle
 
 ```ts
-import { DialogTitle } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DialogTitle } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for focused decisions or short modal forms.
@@ -600,7 +600,7 @@ _Default_
 ### DialogTrigger
 
 ```ts
-import { DialogTrigger } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DialogTrigger } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for focused decisions or short modal forms.
@@ -619,7 +619,7 @@ _Default_
 ### DropdownMenu
 
 ```ts
-import { DropdownMenu } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenu } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for a compact set of contextual actions.
@@ -638,7 +638,7 @@ _Default_
 ### DropdownMenuCheckboxItem
 
 ```ts
-import { DropdownMenuCheckboxItem } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenuCheckboxItem } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use DropdownMenuCheckboxItem as documented by its parent component pattern.
@@ -657,7 +657,7 @@ _Default_
 ### DropdownMenuContent
 
 ```ts
-import { DropdownMenuContent } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenuContent } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use DropdownMenuContent as documented by its parent component pattern.
@@ -676,7 +676,7 @@ _Default_
 ### DropdownMenuItem
 
 ```ts
-import { DropdownMenuItem } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenuItem } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use DropdownMenuItem as documented by its parent component pattern.
@@ -701,13 +701,13 @@ _Default_
 ### DropdownMenuItemIndicator
 
 ```ts
-import { DropdownMenuItemIndicator } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenuItemIndicator } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### DropdownMenuLabel
 
 ```ts
-import { DropdownMenuLabel } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenuLabel } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use DropdownMenuLabel as documented by its parent component pattern.
@@ -726,19 +726,19 @@ _Default_
 ### DropdownMenuRadioGroup
 
 ```ts
-import { DropdownMenuRadioGroup } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenuRadioGroup } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### DropdownMenuRadioItem
 
 ```ts
-import { DropdownMenuRadioItem } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenuRadioItem } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### DropdownMenuSeparator
 
 ```ts
-import { DropdownMenuSeparator } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenuSeparator } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use DropdownMenuSeparator as documented by its parent component pattern.
@@ -757,7 +757,7 @@ _Default_
 ### DropdownMenuSub
 
 ```ts
-import { DropdownMenuSub } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenuSub } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use DropdownMenuSub as documented by its parent component pattern.
@@ -776,7 +776,7 @@ _Default_
 ### DropdownMenuSubContent
 
 ```ts
-import { DropdownMenuSubContent } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenuSubContent } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use DropdownMenuSubContent as documented by its parent component pattern.
@@ -795,7 +795,7 @@ _Default_
 ### DropdownMenuSubTrigger
 
 ```ts
-import { DropdownMenuSubTrigger } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenuSubTrigger } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use DropdownMenuSubTrigger as documented by its parent component pattern.
@@ -814,7 +814,7 @@ _Default_
 ### DropdownMenuTrigger
 
 ```ts
-import { DropdownMenuTrigger } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { DropdownMenuTrigger } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use DropdownMenuTrigger as documented by its parent component pattern.
@@ -833,7 +833,7 @@ _Default_
 ### Input
 
 ```ts
-import { Input } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Input } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for labeled single-line text entry.
@@ -858,7 +858,7 @@ _Default_
 ### Lightbox
 
 ```ts
-import { Lightbox } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Lightbox } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use to view a set of images large and page through them. Controls, counter and close button stay in fixed positions regardless of image shape.
@@ -900,7 +900,7 @@ _Gallery_
 ### MultiSelect
 
 ```ts
-import { MultiSelect } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { MultiSelect } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use when several values must be picked from a long list and the list is not known, such as universities, areas or queues.
@@ -947,7 +947,7 @@ _Pick teams_
 ### NavBar
 
 ```ts
-import { NavBar } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { NavBar } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 The top bar itself. One size sets the bar height and the icon box for every NavIconButton inside it.
@@ -979,7 +979,7 @@ _Top bar with links and icons_
 ### NavIconButton
 
 ```ts
-import { NavIconButton } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { NavIconButton } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 A square icon-only control for the top bar. Notifications have two variants: badge for new activity, no badge when there is nothing new.
@@ -1019,7 +1019,7 @@ _As a link_
 ### NavIconGroup
 
 ```ts
-import { NavIconGroup } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { NavIconGroup } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 A row of icon buttons with even spacing, usually pushed to the right of the bar.
@@ -1041,13 +1041,13 @@ _Tools on the right_
 ### NavIcons
 
 ```ts
-import { NavIcons } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { NavIcons } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### NavItem
 
 ```ts
-import { NavItem } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { NavItem } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 A top-level link. Sets aria-current="page" when active and shows a tinted background.
@@ -1077,7 +1077,7 @@ _Active link_
 ### NavMenu
 
 ```ts
-import { NavMenu } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { NavMenu } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 The row of top-level links at the top of a page; it scrolls sideways on narrow screens.
@@ -1107,7 +1107,7 @@ _Top navigation_
 ### Popover
 
 ```ts
-import { Popover } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Popover } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for compact interactive content tied to one trigger.
@@ -1126,7 +1126,7 @@ _Default_
 ### PopoverAnchor
 
 ```ts
-import { PopoverAnchor } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { PopoverAnchor } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for compact interactive content tied to one trigger.
@@ -1145,7 +1145,7 @@ _Default_
 ### PopoverContent
 
 ```ts
-import { PopoverContent } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { PopoverContent } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for compact interactive content tied to one trigger.
@@ -1164,7 +1164,7 @@ _Default_
 ### PopoverTrigger
 
 ```ts
-import { PopoverTrigger } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { PopoverTrigger } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for compact interactive content tied to one trigger.
@@ -1183,7 +1183,7 @@ _Default_
 ### Progress
 
 ```ts
-import { Progress } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Progress } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for known completion or indeterminate activity.
@@ -1208,7 +1208,7 @@ _Default_
 ### Select
 
 ```ts
-import { Select } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Select } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for one value chosen out of a known list, such as a sort order or a theme setting.
@@ -1242,7 +1242,7 @@ _Sort menu_
 ### SelectContent
 
 ```ts
-import { SelectContent } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SelectContent } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 The panel that holds the options. It animates with the shared motion tokens.
@@ -1254,7 +1254,7 @@ The panel that holds the options. It animates with the shared motion tokens.
 ### SelectGroup
 
 ```ts
-import { SelectGroup } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SelectGroup } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Groups related options together with a label.
@@ -1266,7 +1266,7 @@ Groups related options together with a label.
 ### SelectItem
 
 ```ts
-import { SelectItem } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SelectItem } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 One option in a choose-one menu.
@@ -1278,7 +1278,7 @@ One option in a choose-one menu.
 ### SelectLabel
 
 ```ts
-import { SelectLabel } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SelectLabel } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 The heading above a group of options.
@@ -1286,7 +1286,7 @@ The heading above a group of options.
 ### SelectSeparator
 
 ```ts
-import { SelectSeparator } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SelectSeparator } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 A thin line that separates option groups.
@@ -1298,7 +1298,7 @@ A thin line that separates option groups.
 ### SelectTrigger
 
 ```ts
-import { SelectTrigger } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SelectTrigger } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 The button-like field that opens the choose-one menu. Give it an accessible name.
@@ -1310,7 +1310,7 @@ The button-like field that opens the choose-one menu. Give it an accessible name
 ### SelectValue
 
 ```ts
-import { SelectValue } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SelectValue } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Shows the current value inside the trigger and a placeholder while nothing is chosen.
@@ -1322,7 +1322,7 @@ Shows the current value inside the trigger and a placeholder while nothing is ch
 ### Sheet
 
 ```ts
-import { Sheet } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Sheet } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for supporting work that slides from a page edge.
@@ -1347,7 +1347,7 @@ _Default_
 ### SheetClose
 
 ```ts
-import { SheetClose } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SheetClose } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for supporting work that slides from a page edge.
@@ -1366,7 +1366,7 @@ _Default_
 ### SheetContent
 
 ```ts
-import { SheetContent } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SheetContent } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for supporting work that slides from a page edge.
@@ -1391,7 +1391,7 @@ _Default_
 ### SheetDescription
 
 ```ts
-import { SheetDescription } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SheetDescription } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for supporting work that slides from a page edge.
@@ -1410,7 +1410,7 @@ _Default_
 ### SheetFooter
 
 ```ts
-import { SheetFooter } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SheetFooter } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for supporting work that slides from a page edge.
@@ -1429,7 +1429,7 @@ _Default_
 ### SheetHeader
 
 ```ts
-import { SheetHeader } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SheetHeader } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for supporting work that slides from a page edge.
@@ -1448,7 +1448,7 @@ _Default_
 ### SheetOverlay
 
 ```ts
-import { SheetOverlay } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SheetOverlay } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for supporting work that slides from a page edge.
@@ -1467,7 +1467,7 @@ _Default_
 ### SheetTitle
 
 ```ts
-import { SheetTitle } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SheetTitle } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for supporting work that slides from a page edge.
@@ -1486,7 +1486,7 @@ _Default_
 ### SheetTrigger
 
 ```ts
-import { SheetTrigger } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { SheetTrigger } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for supporting work that slides from a page edge.
@@ -1505,7 +1505,7 @@ _Default_
 ### Skeleton
 
 ```ts
-import { Skeleton } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Skeleton } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use as a temporary loading placeholder.
@@ -1524,7 +1524,7 @@ _Default_
 ### Switch
 
 ```ts
-import { Switch } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Switch } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for a binary setting that takes effect immediately.
@@ -1549,7 +1549,7 @@ _Default_
 ### Table
 
 ```ts
-import { Table } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Table } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for structured rows of comparable values, such as statistics or admin listings.
@@ -1585,19 +1585,19 @@ _Sortable table_
 ### TableBody
 
 ```ts
-import { TableBody } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TableBody } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### TableCaption
 
 ```ts
-import { TableCaption } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TableCaption } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### TableCell
 
 ```ts
-import { TableCell } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TableCell } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 One value in a row. Use align end for numbers so they line up.
@@ -1605,7 +1605,7 @@ One value in a row. Use align end for numbers so they line up.
 ### TableEmptyState
 
 ```ts
-import { TableEmptyState } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TableEmptyState } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Shown below the header when no rows match, so the header stays visible.
@@ -1617,13 +1617,13 @@ Shown below the header when no rows match, so the header stays visible.
 ### TableFooter
 
 ```ts
-import { TableFooter } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TableFooter } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### TableHead
 
 ```ts
-import { TableHead } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TableHead } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 A column header. When sortable it renders a button and sets aria-sort.
@@ -1643,19 +1643,19 @@ A column header. When sortable it renders a button and sets aria-sort.
 ### TableHeader
 
 ```ts
-import { TableHeader } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TableHeader } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### TableRow
 
 ```ts
-import { TableRow } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TableRow } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 ### Tabs
 
 ```ts
-import { Tabs } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Tabs } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for sibling views at the same hierarchy.
@@ -1674,7 +1674,7 @@ _Default_
 ### TabsContent
 
 ```ts
-import { TabsContent } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TabsContent } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for sibling views at the same hierarchy.
@@ -1693,7 +1693,7 @@ _Default_
 ### TabsList
 
 ```ts
-import { TabsList } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TabsList } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for sibling views at the same hierarchy.
@@ -1712,7 +1712,7 @@ _Default_
 ### TabsTrigger
 
 ```ts
-import { TabsTrigger } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TabsTrigger } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for sibling views at the same hierarchy.
@@ -1731,7 +1731,7 @@ _Default_
 ### Textarea
 
 ```ts
-import { Textarea } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Textarea } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for labeled multi-line writing and notes.
@@ -1756,7 +1756,7 @@ _Default_
 ### Toaster
 
 ```ts
-import { Toaster } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Toaster } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Mount once for short non-blocking feedback.
@@ -1775,7 +1775,7 @@ _Default_
 ### ToggleGroup
 
 ```ts
-import { ToggleGroup } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { ToggleGroup } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for two to five mutually exclusive options that should be compared at a glance, such as Off / Preferred / Required.
@@ -1806,7 +1806,7 @@ _Requirement level_
 ### ToggleGroupItem
 
 ```ts
-import { ToggleGroupItem } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { ToggleGroupItem } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 One segment in a toggle group.
@@ -1824,7 +1824,7 @@ One segment in a toggle group.
 ### Tooltip
 
 ```ts
-import { Tooltip } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { Tooltip } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for short nonessential helper text.
@@ -1843,7 +1843,7 @@ _Default_
 ### TooltipContent
 
 ```ts
-import { TooltipContent } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TooltipContent } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for short nonessential helper text.
@@ -1862,7 +1862,7 @@ _Default_
 ### TooltipProvider
 
 ```ts
-import { TooltipProvider } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TooltipProvider } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for short nonessential helper text.
@@ -1881,7 +1881,7 @@ _Default_
 ### TooltipTrigger
 
 ```ts
-import { TooltipTrigger } from "@ws-812acc30715dfc5562c6/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
+import { TooltipTrigger } from "@ws-f807b3282f869c288b01/808b6dd1-c31e-4eb1-acb2-ee755afb07f1"
 ```
 
 Use for short nonessential helper text.
