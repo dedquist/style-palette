@@ -40,10 +40,10 @@ function Index() {
       <section className="grid items-end gap-12 border-b border-border pb-16 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20 lg:pb-24">
         <div>
           <p className="mb-6 inline-flex items-center gap-2 text-xs font-semibold uppercase text-primary"><span className="size-1.5 rounded-full bg-primary" /> Designsystem för Lovable</p>
-          <h1 className="max-w-3xl font-display text-5xl font-semibold leading-[1.08] text-foreground sm:text-6xl lg:text-7xl">Samma design i alla dina appar. <span className="text-primary">Egen färg i varje.</span></h1>
+          <h1 className="max-w-3xl text-balance font-display text-4xl font-semibold leading-[1.08] text-foreground sm:text-6xl lg:text-7xl">Samma design i alla dina appar <span className="text-primary">– egen färg i varje</span></h1>
           <p className="mt-7 max-w-xl text-lg leading-relaxed text-muted-foreground">Refined Modern Tech ger varje projekt samma typsnitt, former och komponenter — så du slipper bygga om knappar och formulär från början. Välj bland elva färgteman.</p>
           <div className="mt-9 flex flex-wrap items-center gap-4">
-            <ButtonLink asChild size="lg"><Link to="/components">Utforska komponenterna <ArrowRight className="size-4" /></Link></ButtonLink>
+            <ButtonLink asChild size="lg" className="max-w-full whitespace-normal text-center"><Link to="/components">Utforska komponenterna <ArrowRight className="size-4" /></Link></ButtonLink>
             <Link to="/colors" className="text-sm font-medium text-muted-foreground underline-offset-4 hover:text-foreground hover:underline">Se färgteman</Link>
           </div>
         </div>
@@ -58,8 +58,8 @@ function Index() {
               <Badge variant="accent">Aktiv</Badge>
             </div>
             <div className="grid grid-cols-2 gap-4 py-4 sm:py-6">
-              <div><p className="text-xs text-muted-foreground">Projekt</p><p className="mt-1 font-display text-3xl font-semibold">24</p></div>
-              <div><p className="text-xs text-muted-foreground">Teammedlemmar</p><p className="mt-1 font-display text-3xl font-semibold">8</p></div>
+              <div><p className="text-xs text-muted-foreground">Projekt</p><p className="mt-1 font-display text-3xl font-semibold tabular-nums">24</p></div>
+              <div><p className="text-xs text-muted-foreground">Teammedlemmar</p><p className="mt-1 font-display text-3xl font-semibold tabular-nums">8</p></div>
             </div>
             <label htmlFor="overview-search" className="mb-2 block text-xs font-medium">Hitta ett projekt</label>
             <Input id="overview-search" placeholder="Sök…" />
@@ -71,7 +71,7 @@ function Index() {
 
       <section className="border-b border-border py-14 md:py-20" aria-labelledby="start-heading">
         <p className="text-xs font-semibold uppercase text-primary">Kom igång</p>
-        <h2 id="start-heading" className="mt-3 font-display text-3xl font-semibold">Från nytt projekt till färdig design på en minut.</h2>
+        <h2 id="start-heading" className="mt-3 text-balance font-display text-3xl font-semibold">Från nytt projekt till färdig design på en minut</h2>
         <ol className="mt-9 grid gap-6 md:grid-cols-3">
           {steps.map((s, i) => (
             <li key={s.title} className="rounded-lg border border-border bg-card p-4 sm:p-6">
@@ -85,7 +85,7 @@ function Index() {
 
       <section className="py-14 md:py-20" aria-labelledby="palette-heading">
         <div className="mb-9 flex flex-wrap items-end justify-between gap-4">
-          <div><p className="text-xs font-semibold uppercase text-primary">Färgteman</p><h2 id="palette-heading" className="mt-3 font-display text-3xl font-semibold">Ett system, elva uttryck.</h2></div>
+          <div><p className="text-xs font-semibold uppercase text-primary">Färgteman</p><h2 id="palette-heading" className="mt-3 text-balance font-display text-3xl font-semibold">Ett system, elva uttryck</h2></div>
           <p className="max-w-md text-sm leading-relaxed text-muted-foreground">Byt tema i menyn högst upp och se hur allt följer med utan att tappa sin karaktär.</p>
         </div>
         <div className="grid gap-px overflow-hidden rounded-lg border border-border bg-border sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-5">
@@ -109,11 +109,6 @@ function Index() {
         ))}
       </section>
 
-      <section className="mt-16 rounded-lg border border-border bg-card p-5 text-center sm:p-8 md:p-12">
-        <h2 className="font-display text-3xl font-semibold">Redo att ge nästa app samma känsla?</h2>
-        <p className="mx-auto mt-3 max-w-xl text-muted-foreground">Gå igenom komponenterna och se hur de fungerar — sedan kopplar du designsystemet till ditt projekt med ett klick.</p>
-        <div className="mt-7 flex justify-center"><ButtonLink asChild size="lg"><Link to="/components">Utforska komponenterna <ArrowRight className="size-4" /></Link></ButtonLink></div>
-      </section>
     </ShowcaseLayout>
   );
 }
