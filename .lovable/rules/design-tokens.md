@@ -25,6 +25,8 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `destructive-foreground` | `--destructive-foreground` |
 | `border` | `--border` |
 | `input` | `--input` |
+| `pro` | `--pro` |
+| `pro-foreground` | `--pro-foreground` |
 | `palette-cobalt` | `--palette-cobalt` |
 | `palette-emerald` | `--palette-emerald` |
 | `palette-amber` | `--palette-amber` |
