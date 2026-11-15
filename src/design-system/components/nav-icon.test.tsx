@@ -40,4 +40,12 @@ describe('NavIconButton notification variants', () => {
     expect(boxFor('md')).toBe('2.75rem');
     expect(boxFor('lg')).toBe('3.25rem');
   });
+
+  it('renders photo, initials and Pro ring without changing the name', () => {
+    const { container } = render(<><NavIconButton label="A" shape="circle" avatarUrl="/a.png" ring="pro" /><NavIconButton label="B" initials="anna" /></>);
+    expect(container.querySelector('[data-nav-avatar]')).not.toBeNull();
+    expect(container.querySelector('[data-nav-ring="pro"]')?.className).toContain('pointer-events-none');
+    expect(container.querySelector('[data-nav-initials]')?.textContent).toBe('AN');
+    expect(screen.getByRole('button', { name: 'A' }).className).toContain('rounded-full');
+  });
 });
