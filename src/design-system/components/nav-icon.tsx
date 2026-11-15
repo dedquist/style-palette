@@ -35,6 +35,8 @@ const ownSizes: Record<NavBarSize, CSSProperties> = { sm: barSizes.sm, md: barSi
 
 export type NavIconShape = 'square' | 'circle';
 export type NavIconRing = boolean | 'pro' | 'accent';
+/** Two-part Pro ring: one half in the shared amber accent, the other in the active theme color. The mask keeps the center fully transparent. */
+const proRingStyle: CSSProperties = { background: 'linear-gradient(135deg, var(--palette-amber) 0 50%, var(--primary) 50% 100%)', WebkitMask: 'linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0)', WebkitMaskComposite: 'xor', mask: 'linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0)' };
 const ringStyles: Record<'pro' | 'accent', string> = { pro: 'border-pro', accent: 'border-primary' };
 
 /** A square icon-only control for the top bar. Always the same square size; the icon is centered. `label` gives it an accessible name and a hover title. Example: <NavIconButton label="Search" icon="search" />. Account: <NavIconButton label="Account" shape="circle" avatarUrl={url} initials="AL" icon="user" ring="pro" />. `ring` draws a thin outline inside the fixed footprint and never changes the button size or click area. With a link: <NavIconButton label="Settings" icon="settings" asChild><Link to="/settings" /></NavIconButton>. Do not put text inside; use NavItem for text links. */
@@ -48,7 +50,9 @@ export const NavIconButton = forwardRef<HTMLButtonElement, NavIconButtonProps>(f
       ? <span data-nav-initials="true" aria-hidden="true" className={cn('inline-flex size-[72%] items-center justify-center bg-secondary text-[0.7em] font-semibold text-secondary-foreground', round)}>{initials.slice(0, 2).toUpperCase()}</span>
       : Icon ? <Icon aria-hidden="true" /> : null;
   const ringKind = ring === true ? 'accent' : ring || null;
-  const ringEl = ringKind ? <span data-nav-ring={ringKind} aria-hidden="true" className={cn('pointer-events-none absolute inset-[6%] border-2', round, ringStyles[ringKind])} /> : null;
+  const ringEl = ringKind === 'pro'
+    ? <span data-nav-ring="pro" aria-hidden="true" className={cn('pointer-events-none absolute inset-[6%] p-[2px]', round)} style={proRingStyle} />
+    : ringKind ? <span data-nav-ring={ringKind} aria-hidden="true" className={cn('pointer-events-none absolute inset-[6%] border-2', round, ringStyles[ringKind])} /> : null;
   const dot = badge ? <span data-nav-badge="true" aria-hidden="true" className="absolute right-[22%] top-[22%] size-2 rounded-full bg-destructive ring-2 ring-background" /> : null;
   const shared = { 'aria-label': label, title: label, 'aria-current': active ? ('page' as const) : undefined, 'data-active': active ? '' : undefined, 'data-shape': shape, className: cn(iconStyles({ active, shape }), className), style: { ...(size ? ownSizes[size] : {}), ...style } };
   if (asChild) return <Slot ref={ref} {...shared} {...props}>{inner}<Slottable>{children}</Slottable>{ringEl}{dot}</Slot>;
