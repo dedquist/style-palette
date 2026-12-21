@@ -22,3 +22,7 @@ cd <repository-name>
 npm i
 npm run dev
 ```
+
+## License
+
+Original code and documentation in this project are licensed under [MIT + NO CLAUDE (MITNC-1.0)](LICENSE). Third-party dependencies and incorporated components, fonts (including Figtree and Outfit), and third-party assets are excluded and remain under their respective terms.
