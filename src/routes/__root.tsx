@@ -1,3 +1,4 @@
+import { ShowcaseLayout } from "../showcase/layout";
 import { Toaster } from "../design-system/components/toast";
 import { TooltipProvider } from "../design-system/components/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
@@ -129,8 +130,10 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <Outlet />
+      {/* Keep preview preferences in memory across nested routes. */}
+      <ShowcaseLayout>
+        <Outlet />
+      </ShowcaseLayout>
     </QueryClientProvider>
   );
 }

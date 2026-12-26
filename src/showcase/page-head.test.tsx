@@ -72,3 +72,14 @@ it("makes notice and license available across demo pages", async () => {
     expect(page.querySelector('[aria-label="Main navigation"] [aria-current="page"]')).toBeTruthy();
   }
 });
+
+it("keeps a single preview shell when switching between examples", async () => {
+  for (const route of ["/", "/colors", "/typography", "/components"]) {
+    const page = await renderPage(route);
+    expect(page.querySelectorAll("header")).toHaveLength(1);
+    expect(page.querySelectorAll("main")).toHaveLength(1);
+    expect(page.querySelector('a[href="#showcase-main"]')).toBeTruthy();
+    expect(page.querySelector('main#showcase-main[tabindex="-1"]')).toBeTruthy();
+    expect(page.querySelectorAll('select[aria-label="Color palette"]')).toHaveLength(1);
+  }
+});

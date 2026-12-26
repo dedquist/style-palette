@@ -63,6 +63,12 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
   }, [pathname]);
   return (
     <div className="min-h-screen bg-background text-foreground">
+      <a
+        href="#showcase-main"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground"
+      >
+        Skip to content
+      </a>
       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-5 px-5 md:px-10">
           <Link
@@ -76,8 +82,8 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
               Refined<span className="font-normal text-muted-foreground"> / System</span>
             </span>
           </Link>
-          <div className="hidden h-5 w-px bg-border md:block" />
-          <NavMenu className="hidden md:flex" aria-label="Main navigation">
+          <div className="hidden h-5 w-px bg-border xl:block" />
+          <NavMenu className="hidden xl:flex" aria-label="Main navigation">
             {navigation}
           </NavMenu>
           <div className="ml-auto flex items-center gap-2">
@@ -96,7 +102,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
               </select>
               <ChevronDown className="pointer-events-none absolute right-2 top-2.5 size-4 text-muted-foreground" />
             </div>
-            <div className="relative hidden lg:block">
+            <div className="relative hidden xl:block">
               <select
                 aria-label="Motion level"
                 value={motion}
@@ -135,7 +141,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
               ref={exportButton}
               variant="outline"
               size="sm"
-              className="hidden sm:inline-flex"
+              className="hidden xl:inline-flex"
               onClick={() => setExportOpen(true)}
             >
               <Code2 className="size-4" /> Export CSS
@@ -143,7 +149,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
             <Button
               variant="ghost"
               size="icon"
-              className="md:hidden"
+              className="xl:hidden"
               ref={menuButton}
               aria-expanded={menu}
               aria-controls={menu ? "mobile-navigation" : undefined}
@@ -155,7 +161,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
           </div>
         </div>
         {menu && (
-          <div className="border-t border-border p-3 md:hidden">
+          <div className="border-t border-border p-3 xl:hidden">
             <NavMenu id="mobile-navigation" aria-label="Mobile navigation" className="flex-wrap">
               {navigation}
               <Button
@@ -194,7 +200,13 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
           </div>
         )}
       </header>
-      <main className="mx-auto max-w-[1440px] px-5 pb-24 pt-12 md:px-10 md:pt-16">{children}</main>
+      <main
+        id="showcase-main"
+        tabIndex={-1}
+        className="mx-auto max-w-[1440px] scroll-mt-20 px-5 pb-24 pt-12 md:px-10 md:pt-16"
+      >
+        {children}
+      </main>
       <ShowcaseFooter />
       <Dialog
         open={exportOpen}
