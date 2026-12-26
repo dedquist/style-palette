@@ -5,6 +5,7 @@ import { pageHead } from "../showcase/page-head";
 export const Route = createFileRoute("/typography")({
   head: () =>
     pageHead(
+      "/typography",
       "Typography — Refined Modern Tech",
       "The Outfit and Figtree type system, from display headlines to interface labels.",
     ),

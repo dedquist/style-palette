@@ -1,7 +1,16 @@
+import { publicOrigin, type ShowcasePath } from "./site";
 /** The showcase is separate from the components that projects import. */
-export function pageHead(title: string, description: string) {
+export function pageHead(
+  path: ShowcasePath,
+  title: string,
+  description: string,
+  origin = publicOrigin,
+) {
+  const url = origin ? origin + path : null;
   return {
+    links: url ? [{ rel: "canonical", href: url }] : [],
     meta: [
+      ...(url ? [{ property: "og:url", content: url }] : []),
       { title },
       { name: "description", content: description },
       { property: "og:title", content: title },

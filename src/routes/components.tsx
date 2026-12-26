@@ -17,6 +17,7 @@ import { pageHead } from "../showcase/page-head";
 export const Route = createFileRoute("/components")({
   head: () =>
     pageHead(
+      "/components",
       "Components — Refined Modern Tech",
       "Interactive previews of every Refined Modern Tech component and its variants.",
     ),

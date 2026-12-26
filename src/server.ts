@@ -1,3 +1,4 @@
+import { isEditorHost, publicOrigin, showcaseSitemap } from "./showcase/site";
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
@@ -47,9 +48,26 @@ function isH3SwallowedErrorBody(body: string): boolean {
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
     try {
+      const url = new URL(request.url);
+      const preview = isEditorHost(url.hostname);
+      if (!preview && url.pathname === "/sitemap.xml" && ["GET", "HEAD"].includes(request.method)) {
+        const xml = showcaseSitemap(publicOrigin);
+        if (xml)
+          return new Response(request.method === "HEAD" ? null : xml, {
+            headers: {
+              "Content-Type": "application/xml; charset=utf-8",
+              "Cache-Control": "public, max-age=3600",
+            },
+          });
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      const normalized = await normalizeCatastrophicSsrResponse(response);
+      if (!preview || !normalized.headers.get("content-type")?.includes("text/html"))
+        return normalized;
+      const result = new Response(normalized.body, normalized);
+      result.headers.set("X-Robots-Tag", "noindex, nofollow");
+      return result;
     } catch (error) {
       console.error(error);
       return new Response(renderErrorPage(), {

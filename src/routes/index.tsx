@@ -13,6 +13,7 @@ const ActionLink = createLink(ButtonLink);
 export const Route = createFileRoute("/")({
   head: () =>
     pageHead(
+      "/",
       "Refined Modern Tech — Design System",
       "A reusable design foundation with Outfit and Figtree typography, balanced shapes, and four swappable color palettes.",
     ),

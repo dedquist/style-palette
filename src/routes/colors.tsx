@@ -9,6 +9,7 @@ import { pageHead } from "../showcase/page-head";
 export const Route = createFileRoute("/colors")({
   head: () =>
     pageHead(
+      "/colors",
       "Colors — Refined Modern Tech",
       "Explore semantic color tokens and WCAG contrast results across every Refined Modern Tech palette.",
     ),

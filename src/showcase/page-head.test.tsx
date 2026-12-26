@@ -57,6 +57,10 @@ it("serves local lightbox examples and explains form behavior where visitors typ
   const page = await renderPage("/components");
   const images = [...page.querySelectorAll('img[src^="/showcase/"]')];
   expect(images).toHaveLength(5);
+  for (const image of images) {
+    expect(Number(image.getAttribute("width"))).toBeGreaterThan(0);
+    expect(Number(image.getAttribute("height"))).toBeGreaterThan(0);
+  }
   expect(images.every((i) => i.getAttribute("loading") === "lazy")).toBe(true);
   expect(page.querySelector("img[src^='http']")).toBeNull();
   expect(page.querySelector("form")?.getAttribute("aria-describedby")).toBe("project-note");
@@ -82,4 +86,9 @@ it("keeps a single preview shell when switching between examples", async () => {
     expect(page.querySelector('main#showcase-main[tabindex="-1"]')).toBeTruthy();
     expect(page.querySelectorAll('select[aria-label="Color palette"]')).toHaveLength(1);
   }
+});
+
+it("keeps the compact sample navigation keyboard-scrollable", async () => {
+  const page = await renderPage("/components");
+  expect(page.querySelector('[aria-label="Views demo"][tabindex="0"]')).toBeTruthy();
 });

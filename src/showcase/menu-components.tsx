@@ -12,17 +12,17 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSepa
 import { Table, TableBody, TableCaption, TableCell, TableEmptyState, TableHead, TableHeader, TableRow } from '../design-system/components/table';
 import { ToggleGroup, ToggleGroupItem } from '../design-system/components/toggle-group';
 
-const lightboxImages: LightboxImage[] = [
-  { src: '/showcase/ridge.svg', alt: 'Blue ridges at sunset', caption: 'Landscape, 16:9' },
-  { src: '/showcase/arch.svg', alt: 'Green arch in a courtyard', caption: 'Portrait, 2:3' },
-  { src: '/showcase/orbit.svg', alt: 'Violet planet with a white ring', caption: 'Square, 1:1' },
-  { src: '/showcase/shore.svg', alt: 'Amber sunset over water', caption: 'Panorama, 4:1', action: <a href="/showcase/shore.svg" target="_blank" rel="noreferrer" className="text-primary underline-offset-4 hover:underline">Open original</a> },
-  { src: '/showcase/fold.svg', alt: 'Folded blue paper', caption: 'Tall, 3:8' },
+const lightboxImages: (LightboxImage & { width: number; height: number })[] = [
+  { src: '/showcase/ridge.svg', width: 1600, height: 900, alt: 'Blue ridges at sunset', caption: 'Landscape, 16:9' },
+  { src: '/showcase/arch.svg', width: 800, height: 1200, alt: 'Green arch in a courtyard', caption: 'Portrait, 2:3' },
+  { src: '/showcase/orbit.svg', width: 1000, height: 1000, alt: 'Violet planet with a white ring', caption: 'Square, 1:1' },
+  { src: '/showcase/shore.svg', width: 2400, height: 600, alt: 'Amber sunset over water', caption: 'Panorama, 4:1', action: <a href="/showcase/shore.svg" target="_blank" rel="noreferrer" className="text-primary underline-offset-4 hover:underline">Open original</a> },
+  { src: '/showcase/fold.svg', width: 600, height: 1600, alt: 'Folded blue paper', caption: 'Tall, 3:8' },
 ];
 function LightboxDemo() {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
-  return <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">{lightboxImages.map((img, i) => <button key={img.src} type="button" onClick={() => { setIndex(i); setOpen(true); }} className="motion-content aspect-square overflow-hidden rounded-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Open ${img.alt}`}><img src={img.src} alt="" loading="lazy" decoding="async" className="size-full object-cover" /></button>)}<Lightbox images={lightboxImages} open={open} onOpenChange={setOpen} index={index} onIndexChange={setIndex} showThumbnails /></div>;
+  return <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">{lightboxImages.map((img, i) => <button key={img.src} type="button" onClick={() => { setIndex(i); setOpen(true); }} className="motion-content aspect-square overflow-hidden rounded-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Open ${img.alt}`}><img src={img.src} width={img.width} height={img.height} alt="" loading="lazy" decoding="async" className="size-full object-cover" /></button>)}<Lightbox images={lightboxImages} open={open} onOpenChange={setOpen} index={index} onIndexChange={setIndex} showThumbnails /></div>;
 }
 
 function Section({ name, description, children, code }: { name: string; description: string; children: React.ReactNode; code: string }) {
@@ -158,7 +158,7 @@ export function MenuComponents() {
       <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <Specimen label="real links, current page marked"><NavMenu aria-label="Showcase demo"><NavItem asChild active={pathname === '/colors'} size="sm"><Link to="/colors">Colors</Link></NavItem><NavItem asChild active={pathname === '/typography'} size="sm"><Link to="/typography">Typography</Link></NavItem><NavItem asChild active={pathname === '/components'} size="sm"><Link to="/components">Components</Link></NavItem></NavMenu></Specimen>
         <Specimen label="switching the active item"><NavMenu aria-label="Section demo">{([['/colors', 'Overview'], ['/typography', 'Styles'], ['/components', 'Parts'], ['/colors', 'Reports']] as [string, string][]).map(([href, label]) => <NavItem key={label} size="sm" active={nav === href} onClick={() => setNav(href)} href={href}>{label}</NavItem>)}</NavMenu></Specimen>
-        <Specimen label="with counts and icons"><NavMenu aria-label="Views demo"><NavItem active size="sm"><Layers className="size-3.5" aria-hidden="true" /> All items</NavItem><NavItem size="sm"><Users className="size-3.5" aria-hidden="true" /> Members <Badge variant="secondary" className="ml-1">12</Badge></NavItem><NavItem size="sm"><Filter className="size-3.5" aria-hidden="true" /> Filters</NavItem></NavMenu></Specimen>
+        <Specimen label="with counts and icons"><NavMenu aria-label="Views demo" tabIndex={0} className="focus-visible:ring-2 focus-visible:ring-ring"><NavItem active size="sm"><Layers className="size-3.5" aria-hidden="true" /> All items</NavItem><NavItem size="sm"><Users className="size-3.5" aria-hidden="true" /> Members <Badge variant="secondary" className="ml-1">12</Badge></NavItem><NavItem size="sm"><Filter className="size-3.5" aria-hidden="true" /> Filters</NavItem></NavMenu></Specimen>
         <Specimen label="scrolls when space is tight"><div className="w-full max-w-56"><NavMenu aria-label="Scrolling demo">{['Overview', 'Activity', 'Members', 'Settings', 'Billing', 'History'].map((label, index) => <NavItem key={label} size="sm" active={index === 0} href="#">{label}</NavItem>)}</NavMenu></div></Specimen>
         <Specimen label="search field beside the menu"><div className="flex w-full items-center gap-3"><NavMenu aria-label="Pages demo"><NavItem size="sm" active href="#">Pages</NavItem><NavItem size="sm" href="#">Files</NavItem></NavMenu><div className="relative ml-auto min-w-0 flex-1"><Search className="pointer-events-none absolute left-2.5 top-2 size-3.5 text-muted-foreground" aria-hidden="true" /><input aria-label="Find in project" placeholder="Find" className="motion-content h-8 w-full rounded-md border border-input bg-card pl-8 pr-3 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring" /></div></div></Specimen>
       </div>
