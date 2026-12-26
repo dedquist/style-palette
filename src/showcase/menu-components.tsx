@@ -13,16 +13,16 @@ import { Table, TableBody, TableCaption, TableCell, TableEmptyState, TableHead, 
 import { ToggleGroup, ToggleGroupItem } from '../design-system/components/toggle-group';
 
 const lightboxImages: LightboxImage[] = [
-  { src: 'https://picsum.photos/id/1018/1600/900', alt: 'Wide mountain landscape', caption: 'Landscape, 16:9' },
-  { src: 'https://picsum.photos/id/1027/800/1200', alt: 'Portrait of a person', caption: 'Portrait, 2:3' },
-  { src: 'https://picsum.photos/id/1025/1000/1000', alt: 'Dog in a blanket', caption: 'Square, 1:1' },
-  { src: 'https://picsum.photos/id/1043/2400/600', alt: 'Very wide panorama', caption: 'Panorama, 4:1', action: <a href="https://picsum.photos/id/1043/2400/600" target="_blank" rel="noreferrer" className="text-primary underline-offset-4 hover:underline">Open original</a> },
-  { src: 'https://picsum.photos/id/1039/600/1600', alt: 'Tall narrow image', caption: 'Tall, 3:8' },
+  { src: '/showcase/ridge.svg', alt: 'Blue ridges at sunset', caption: 'Landscape, 16:9' },
+  { src: '/showcase/arch.svg', alt: 'Green arch in a courtyard', caption: 'Portrait, 2:3' },
+  { src: '/showcase/orbit.svg', alt: 'Violet planet with a white ring', caption: 'Square, 1:1' },
+  { src: '/showcase/shore.svg', alt: 'Amber sunset over water', caption: 'Panorama, 4:1', action: <a href="/showcase/shore.svg" target="_blank" rel="noreferrer" className="text-primary underline-offset-4 hover:underline">Open original</a> },
+  { src: '/showcase/fold.svg', alt: 'Folded blue paper', caption: 'Tall, 3:8' },
 ];
 function LightboxDemo() {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
-  return <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">{lightboxImages.map((img, i) => <button key={img.src} type="button" onClick={() => { setIndex(i); setOpen(true); }} className="motion-content aspect-square overflow-hidden rounded-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Open ${img.alt}`}><img src={img.src} alt="" className="size-full object-cover" /></button>)}<Lightbox images={lightboxImages} open={open} onOpenChange={setOpen} index={index} onIndexChange={setIndex} showThumbnails /></div>;
+  return <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">{lightboxImages.map((img, i) => <button key={img.src} type="button" onClick={() => { setIndex(i); setOpen(true); }} className="motion-content aspect-square overflow-hidden rounded-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Open ${img.alt}`}><img src={img.src} alt="" loading="lazy" decoding="async" className="size-full object-cover" /></button>)}<Lightbox images={lightboxImages} open={open} onOpenChange={setOpen} index={index} onIndexChange={setIndex} showThumbnails /></div>;
 }
 
 function Section({ name, description, children, code }: { name: string; description: string; children: React.ReactNode; code: string }) {
@@ -110,7 +110,7 @@ export function MenuComponents() {
     </Section>
 
     <Section name="Multi-select" description="Several values from a list long enough to search. Picks stay visible as removable chips, then collapse into a count." code={'import { MultiSelect } from "@/design-system/refined-modern-tech";\n<MultiSelect\n  options={options}\n  value={value}\n  onValueChange={setValue}\n  aria-label="Team members"\n  placeholder="Select items"\n  searchPlaceholder="Search"\n  emptyMessage="No matches"\n  selectAllLabel="Select all"\n  clearLabel="Clear"\n  formatOverflow={count => `+${count} more`}\n/>'}>
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <Specimen label="chips collapse after three"><MultiSelect options={areas} value={areasValue} onValueChange={setAreasValue} aria-label="Areas" placeholder="Select areas" /></Specimen>
         <Specimen label="empty, with a count badge"><MultiSelect options={people} value={peopleValue} onValueChange={setPeopleValue} aria-label="People" placeholder="Select people" showCount searchPlaceholder="Search people" /></Specimen>
         <Specimen label="loading"><MultiSelect options={[]} value={loadingValue} onValueChange={setLoadingValue} aria-label="Loading list" loading placeholder="Loading options" /></Specimen>
@@ -155,7 +155,7 @@ export function MenuComponents() {
     </Section>
 
     <Section name="Nav menu" description="Top-level page links with the current page marked, the same in light and dark." code={'import { NavMenu, NavItem } from "@/design-system/refined-modern-tech";\nimport { Link } from "@tanstack/react-router";\n<NavMenu aria-label="Main">\n  <NavItem asChild active={pathname === "/projects"}><Link to="/projects">Projects</Link></NavItem>\n</NavMenu>'}>
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <Specimen label="real links, current page marked"><NavMenu aria-label="Showcase demo"><NavItem asChild active={pathname === '/colors'} size="sm"><Link to="/colors">Colors</Link></NavItem><NavItem asChild active={pathname === '/typography'} size="sm"><Link to="/typography">Typography</Link></NavItem><NavItem asChild active={pathname === '/components'} size="sm"><Link to="/components">Components</Link></NavItem></NavMenu></Specimen>
         <Specimen label="switching the active item"><NavMenu aria-label="Section demo">{([['/colors', 'Overview'], ['/typography', 'Styles'], ['/components', 'Parts'], ['/colors', 'Reports']] as [string, string][]).map(([href, label]) => <NavItem key={label} size="sm" active={nav === href} onClick={() => setNav(href)} href={href}>{label}</NavItem>)}</NavMenu></Specimen>
         <Specimen label="with counts and icons"><NavMenu aria-label="Views demo"><NavItem active size="sm"><Layers className="size-3.5" aria-hidden="true" /> All items</NavItem><NavItem size="sm"><Users className="size-3.5" aria-hidden="true" /> Members <Badge variant="secondary" className="ml-1">12</Badge></NavItem><NavItem size="sm"><Filter className="size-3.5" aria-hidden="true" /> Filters</NavItem></NavMenu></Specimen>

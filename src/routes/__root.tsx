@@ -105,9 +105,15 @@ function RootShell({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
       <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              'window.dataLayer=window.dataLayer||[];window.dataLayer.push(["consent","default",{analytics_storage:"denied"}]);',
+          }}
+        />
         <HeadContent />
       </head>
-      <body>
+      <body data-lov-no-capture="" data-lovable-block="">
         <TooltipProvider>
           {children}
           <Toaster />

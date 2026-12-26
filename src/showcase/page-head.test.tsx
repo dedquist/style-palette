@@ -52,3 +52,23 @@ it("uses single navigation links and labels the scrollable table and upload mete
     components.querySelector('[role="progressbar"][aria-label="Upload progress"]'),
   ).toBeTruthy();
 });
+
+it("serves local lightbox examples and explains form behavior where visitors type", async () => {
+  const page = await renderPage("/components");
+  const images = [...page.querySelectorAll('img[src^="/showcase/"]')];
+  expect(images).toHaveLength(5);
+  expect(images.every((i) => i.getAttribute("loading") === "lazy")).toBe(true);
+  expect(page.querySelector("img[src^='http']")).toBeNull();
+  expect(page.querySelector("form")?.getAttribute("aria-describedby")).toBe("project-note");
+  expect(page.querySelector("#project-note")?.textContent).toContain("No project will be saved");
+});
+it("makes notice and license available across demo pages", async () => {
+  for (const route of ["/", "/colors", "/typography", "/components"]) {
+    const page = await renderPage(route);
+    expect(page.querySelector("footer #privacy summary")?.textContent).toContain("Privacy");
+    expect(page.querySelector("footer #terms a")?.getAttribute("href")).toMatch(
+      /\/style-palette\/blob\/main\/LICENSE$/,
+    );
+    expect(page.querySelector('[aria-label="Main navigation"] [aria-current="page"]')).toBeTruthy();
+  }
+});

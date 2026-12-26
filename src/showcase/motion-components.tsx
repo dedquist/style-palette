@@ -31,7 +31,7 @@ export function MotionComponents() {
     </MotionSection>
 
     <MotionSection name="Dialog" description="A centered interruption for short decisions and focused forms.">
-      <Dialog><DialogTrigger asChild><Button>Open dialog</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Invite teammate</DialogTitle><DialogDescription>Send a workspace invitation without leaving the current view.</DialogDescription></DialogHeader><label className="grid gap-2 text-sm font-medium">Email address<Input type="email" placeholder="name@company.com" /></label><DialogFooter><DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose><DialogClose asChild><Button onClick={() => toast.success('Invitation prepared')}>Prepare invite</Button></DialogClose></DialogFooter></DialogContent></Dialog>
+      <Dialog><DialogTrigger asChild><Button>Open dialog</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Invite teammate</DialogTitle><DialogDescription>This demo sends no invitations. Use a fictional address and never enter personal details or passwords.</DialogDescription></DialogHeader><label className="grid gap-2 text-sm font-medium">Email address<Input type="email" autoComplete="off" placeholder="name@example.com" /></label><DialogFooter><DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose><DialogClose asChild><Button onClick={() => toast.success('Demo complete. No invitation sent.')}>Prepare invite</Button></DialogClose></DialogFooter></DialogContent></Dialog>
     </MotionSection>
 
     <MotionSection name="Accordion" description="Expandable content with animated height and a calm rotating indicator.">
