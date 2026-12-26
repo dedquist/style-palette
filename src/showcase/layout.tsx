@@ -1,18 +1,12 @@
 import { ShowcaseFooter } from "./showcase-footer";
 import { NavItem, NavMenu } from "../design-system/components/nav-menu";
-import {
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "../design-system/components/dialog";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight, Check, ChevronDown, Code2, Copy, Menu, Moon, Sun } from "lucide-react";
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowUpRight, ChevronDown, Code2, Menu, Moon, Sun } from "lucide-react";
 import { Button } from "../design-system/components/button";
-import { palettes, exportTokens, type Palette } from "./palettes";
+import { palettes, type Palette } from "./palettes";
+
+const ExportDialog = lazy(() => import("./export-dialog"));
 type MotionLevel = "subtle" | "expressive" | "none";
 type MotionSpeed = "slow" | "normal" | "fast";
 const links = [
@@ -27,8 +21,6 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
   const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
   const [exportOpen, setExportOpen] = useState(false);
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
   const exportButton = useRef<HTMLButtonElement>(null);
   const navigation = links.map(([href, label]) => (
@@ -208,64 +200,21 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <ShowcaseFooter />
-      <Dialog
-        open={exportOpen}
-        onOpenChange={(open) => {
-          setExportOpen(open);
-          setCopyError(false);
-          setCopied(false);
-        }}
-      >
-        <DialogContent
-          className="max-w-2xl"
-          onCloseAutoFocus={(event) => {
-            event.preventDefault();
-            (exportButton.current?.offsetWidth
-              ? exportButton.current
-              : menuButton.current
-            )?.focus();
-          }}
-        >
-          <DialogHeader>
-            <DialogTitle>Export theme CSS</DialogTitle>
-            <DialogDescription>
-              {palettes.find((p) => p.id === palette)?.name} ·{" "}
-              {dark ? "Dark preview" : "Light preview"}
-            </DialogDescription>
-          </DialogHeader>
-          <pre
-            tabIndex={0}
-            aria-label="Theme CSS"
-            className="max-h-[55vh] overflow-auto rounded-md border border-border bg-muted p-4 text-xs leading-relaxed text-foreground"
-          >
-            <code>
-              {exportOpen && typeof document !== "undefined" ? exportTokens(palette) : ""}
-            </code>
-          </pre>
-          <DialogFooter>
-            {copyError && (
-              <p role="status" className="text-sm text-muted-foreground">
-                Clipboard unavailable. Select the CSS above to copy it manually.
-              </p>
-            )}
-            <Button
-              onClick={async () => {
-                try {
-                  await navigator.clipboard.writeText(exportTokens(palette));
-                  setCopyError(false);
-                  setCopied(true);
-                  setTimeout(() => setCopied(false), 2000);
-                } catch {
-                  setCopyError(true);
-                }
-              }}
-            >
-              {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-              {copied ? "Copied" : "Copy CSS"}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {exportOpen && (
+        <Suspense fallback={<p role="status">Loading CSS export…</p>}>
+          <ExportDialog
+            palette={palette}
+            dark={dark}
+            onClose={() => setExportOpen(false)}
+            restoreFocus={() => {
+              (exportButton.current?.offsetWidth
+                ? exportButton.current
+                : menuButton.current
+              )?.focus();
+            }}
+          />
+        </Suspense>
+      )}
     </div>
   );
 }
