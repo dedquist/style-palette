@@ -1,4 +1,5 @@
 import { isEditorHost, publicOrigin, showcaseSitemap } from "./showcase/site";
+import { restrictDocumentScripts } from "./lib/document-scripts";
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
@@ -63,10 +64,10 @@ export default {
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
       const normalized = await normalizeCatastrophicSsrResponse(response);
-      if (!preview || !normalized.headers.get("content-type")?.includes("text/html"))
-        return normalized;
+      if (!normalized.headers.get("content-type")?.includes("text/html")) return normalized;
       const result = new Response(normalized.body, normalized);
-      result.headers.set("X-Robots-Tag", "noindex, nofollow");
+      if (preview) result.headers.set("X-Robots-Tag", "noindex, nofollow");
+      if (import.meta.env.PROD) restrictDocumentScripts(result.headers, url);
       return result;
     } catch (error) {
       console.error(error);
