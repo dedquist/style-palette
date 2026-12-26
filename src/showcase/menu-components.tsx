@@ -139,7 +139,7 @@ export function MenuComponents() {
         <TableHead sortable sortDirection={headDirection('views')} onSort={() => toggleSort('views')}>Views</TableHead>
         <TableHead sortable sortDirection={headDirection('change')} onSort={() => toggleSort('change')}>Change</TableHead>
         <TableHead className="text-right">Status</TableHead>
-      </TableRow></TableHeader><TableBody>{sorted.map(row => <TableRow key={row.name}><TableCell className="font-medium">{row.name}</TableCell><TableCell className="tabular-nums">{row.views.toLocaleString('en-US')}</TableCell><TableCell className={row.change >= 0 ? 'tabular-nums text-primary' : 'tabular-nums text-destructive'}>{row.change >= 0 ? '+' : ''}{row.change.toFixed(1)}%</TableCell><TableCell className="text-right"><Badge variant={row.status === 'live' ? 'secondary' : 'outline'}>{row.status}</Badge></TableCell></TableRow>)}</TableBody></Table>
+      </TableRow></TableHeader><TableBody>{sorted.map(row => <TableRow key={row.name}><TableCell className="font-medium">{row.name}</TableCell><TableCell className="tabular-nums">{row.views.toLocaleString('en-US')}</TableCell><TableCell className={row.change >= 0 ? 'tabular-nums text-primary' : 'tabular-nums text-foreground'}>{row.change >= 0 ? '+' : ''}{row.change.toFixed(1)}%</TableCell><TableCell className="text-right"><Badge variant={row.status === 'live' ? 'secondary' : 'outline'}>{row.status}</Badge></TableCell></TableRow>)}</TableBody></Table>
       <div className="mt-6"><TableEmptyState>No rows match the current filters.</TableEmptyState></div>
     </Section>
 

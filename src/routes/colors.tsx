@@ -1,21 +1,17 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { Check, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { Button } from '../design-system/components/button';
-import { ShowcaseLayout, PageHeading } from '../showcase/layout';
-import { colorTokens, palettes, type Palette } from '../showcase/palettes';
+import { createFileRoute } from "@tanstack/react-router";
+import { Check, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Button } from "../design-system/components/button";
+import { ShowcaseLayout, PageHeading } from "../showcase/layout";
+import { colorTokens, palettes, type Palette } from "../showcase/palettes";
+import { pageHead } from "../showcase/page-head";
 
-export const Route = createFileRoute('/colors')({
-  head: () => ({
-    meta: [
-      { title: 'Colors — Refined Modern Tech' },
-      { name: 'description', content: 'Explore semantic color tokens and WCAG contrast results across every Refined Modern Tech palette.' },
-      { property: 'og:title', content: 'Colors — Refined Modern Tech' },
-      { property: 'og:description', content: 'Semantic colors and live WCAG contrast results across every palette.' },
-      { property: 'og:type', content: 'website' },
-      { name: 'twitter:card', content: 'summary' },
-    ],
-  }),
+export const Route = createFileRoute("/colors")({
+  head: () =>
+    pageHead(
+      "Colors — Refined Modern Tech",
+      "Explore semantic color tokens and WCAG contrast results across every Refined Modern Tech palette.",
+    ),
   component: Colors,
 });
 
@@ -108,12 +104,12 @@ function runContrastAudit(): AuditResult {
 function TextStatus({ value }: { value: number }) {
   const label = value >= 7 ? 'AAA' : value >= 4.5 ? 'AA' : 'Fail';
   const passes = value >= 4.5;
-  return <span className={`inline-flex items-center gap-1 text-xs font-semibold ${passes ? 'text-foreground' : 'text-destructive'}`}>{passes ? <Check className="size-3.5" aria-hidden="true" /> : <X className="size-3.5" aria-hidden="true" />}{label}</span>;
+  return <span className="inline-flex items-center gap-1 text-xs font-semibold text-foreground">{passes ? <Check className="size-3.5" aria-hidden="true" /> : <X className="size-3.5 text-destructive" aria-hidden="true" />}{label}</span>;
 }
 
 function ComponentStatus({ value }: { value: number }) {
   const passes = value >= 3;
-  return <span className={`inline-flex items-center gap-1 text-xs font-semibold ${passes ? 'text-foreground' : 'text-destructive'}`}>{passes ? <Check className="size-3.5" aria-hidden="true" /> : <X className="size-3.5" aria-hidden="true" />}{passes ? 'Pass' : 'Fail'}</span>;
+  return <span className="inline-flex items-center gap-1 text-xs font-semibold text-foreground">{passes ? <Check className="size-3.5" aria-hidden="true" /> : <X className="size-3.5 text-destructive" aria-hidden="true" />}{passes ? 'Pass' : 'Fail'}</span>;
 }
 
 function ContrastAudit() {
@@ -122,7 +118,7 @@ function ContrastAudit() {
   useEffect(() => { setResults(runContrastAudit()); }, []);
   const visibleChecks = contrastChecks.filter(check => filter === 'all' || check.kind === filter);
 
-  return <section className="mt-16 border-t border-border pt-10" aria-labelledby="contrast-audit-title">
+  return <section className="mt-16 border-t border-border pt-10">
     <div className="flex flex-wrap items-end justify-between gap-5">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold uppercase text-primary">Accessibility check</p>
@@ -133,7 +129,7 @@ function ContrastAudit() {
         {([['all', 'All'], ['text', 'Text'], ['component', 'Components']] as const).map(([value, label]) => <Button key={value} type="button" size="sm" variant={filter === value ? 'secondary' : 'ghost'} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</Button>)}
       </div>
     </div>
-    <div className="mt-8 overflow-x-auto border-y border-border">
+    <div role="region" aria-labelledby="contrast-audit-title" tabIndex={0} className="mt-8 overflow-x-auto border-y border-border focus-visible:ring-2 focus-visible:ring-ring">
       <table className="w-full min-w-[980px] border-collapse text-left">
         <thead>
           <tr className="border-b border-border">

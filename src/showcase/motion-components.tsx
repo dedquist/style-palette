@@ -63,7 +63,7 @@ export function MotionComponents() {
     </MotionSection>
 
     <MotionSection name="Progress" description="Smooth determinate progress and a restrained indeterminate state.">
-      <div className="grid max-w-2xl gap-6 sm:grid-cols-2"><div><div className="mb-2 flex justify-between text-sm"><span>Upload progress</span><span className="text-muted-foreground">{progress}%</span></div><Progress value={progress} /><div className="mt-3 flex gap-2"><Button size="sm" variant="outline" onClick={() => setProgress(Math.max(0, progress - 10))}>−10</Button><Button size="sm" variant="outline" onClick={() => setProgress(Math.min(100, progress + 10))}>+10</Button></div></div><div><p className="mb-2 text-sm">Preparing workspace</p><Progress indeterminate aria-label="Preparing workspace" /></div></div>
+      <div className="grid max-w-2xl gap-6 sm:grid-cols-2"><div><div className="mb-2 flex justify-between text-sm"><span>Upload progress</span><span className="text-muted-foreground">{progress}%</span></div><Progress value={progress} aria-label="Upload progress" /><div className="mt-3 flex gap-2"><Button size="sm" variant="outline" onClick={() => setProgress(Math.max(0, progress - 10))}>−10</Button><Button size="sm" variant="outline" onClick={() => setProgress(Math.min(100, progress + 10))}>+10</Button></div></div><div><p className="mb-2 text-sm">Preparing workspace</p><Progress indeterminate aria-label="Preparing workspace" /></div></div>
     </MotionSection>
   </>;
 }
