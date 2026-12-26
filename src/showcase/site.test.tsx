@@ -19,6 +19,9 @@ it.each([
   expect(origin).toBeNull();
   expect(showcaseSitemap(origin)).toBeNull();
   expect(pageHead("/", "Overview", "Example", origin).links).toEqual([]);
+  expect(pageHead("/", "Overview", "Example", origin).meta).not.toContainEqual(
+    expect.objectContaining({ property: "og:image" }),
+  );
 });
 
 it("uses the same four release paths for the sitemap, canonical and social URL", () => {
@@ -32,5 +35,9 @@ it("uses the same four release paths for the sitemap, canonical and social URL",
     const page = pageHead(path, "Title", "Description", origin);
     expect(page.links).toEqual([{ rel: "canonical", href }]);
     expect(page.meta).toContainEqual({ property: "og:url", content: href });
+    expect(page.meta).toContainEqual({
+      property: "og:image",
+      content: "https://design.example.test/share-card.png",
+    });
   }
 });

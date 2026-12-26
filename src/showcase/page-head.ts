@@ -7,6 +7,8 @@ export function pageHead(
   origin = publicOrigin,
 ) {
   const url = origin ? origin + path : null;
+  const image = origin ? origin + "/share-card.png" : null;
+  const imageAlt = "Refined Modern Tech design system, with four palette samples.";
   return {
     links: url ? [{ rel: "canonical", href: url }] : [],
     meta: [
@@ -16,7 +18,17 @@ export function pageHead(
       { property: "og:title", content: title },
       { property: "og:description", content: description },
       { property: "og:type", content: "website" },
-      { name: "twitter:card", content: "summary" },
+      { name: "twitter:card", content: image ? "summary_large_image" : "summary" },
+      ...(image
+        ? [
+            { property: "og:image", content: image },
+            { property: "og:image:alt", content: imageAlt },
+            { property: "og:image:width", content: "1200" },
+            { property: "og:image:height", content: "630" },
+            { name: "twitter:image", content: image },
+            { name: "twitter:image:alt", content: imageAlt },
+          ]
+        : []),
       { name: "twitter:title", content: title },
       { name: "twitter:description", content: description },
     ],
