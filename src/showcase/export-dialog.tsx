@@ -11,6 +11,7 @@ import { Check, Copy } from "lucide-react";
 import { Button } from "../design-system/components/button";
 import { palettes, type Palette } from "./palettes";
 import { exportTokens } from "./export-tokens";
+import { revealKeyboardFocus } from "./reveal-focus";
 
 export default function ExportDialog({
   palette,
@@ -25,8 +26,12 @@ export default function ExportDialog({
 }) {
   const [copied, setCopied] = useState(false);
   const [copyError, setCopyError] = useState(false);
+  const copyHint = useRef<HTMLParagraphElement>(null);
   const timer = useRef<number | undefined>(undefined);
   useEffect(() => () => window.clearTimeout(timer.current), []);
+  useEffect(() => {
+    if (copyError) copyHint.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [copyError]);
   const css = exportTokens(palette);
   return (
     <Dialog
@@ -36,13 +41,14 @@ export default function ExportDialog({
       }}
     >
       <DialogContent
-        className="max-w-2xl"
+        className="max-h-[calc(100dvh-1rem)] max-w-2xl scroll-p-2 overflow-y-auto overscroll-contain [@media(max-height:26rem)]:gap-2 [@media(max-height:26rem)]:p-3"
+        onFocus={revealKeyboardFocus}
         onCloseAutoFocus={(event) => {
           event.preventDefault();
           restoreFocus();
         }}
       >
-        <DialogHeader>
+        <DialogHeader className="pr-10">
           <DialogTitle>Export theme CSS</DialogTitle>
           <DialogDescription>
             {palettes.find((p) => p.id === palette)?.name} ·{" "}
@@ -52,13 +58,13 @@ export default function ExportDialog({
         <pre
           tabIndex={0}
           aria-label="Theme CSS"
-          className="max-h-[55vh] overflow-auto rounded-md border border-border bg-muted p-4 text-xs leading-relaxed text-foreground"
+          className="max-h-[55dvh] min-h-16 overflow-auto rounded-md border border-border bg-muted p-4 text-xs leading-relaxed text-foreground [@media(max-height:26rem)]:p-2"
         >
           <code>{css}</code>
         </pre>
         <DialogFooter>
           {copyError && (
-            <p role="status" className="text-sm text-muted-foreground">
+            <p ref={copyHint} role="status" className="text-sm text-muted-foreground">
               Clipboard unavailable. Select the CSS above to copy it manually.
             </p>
           )}
