@@ -1,59 +1,25 @@
-type LovableErrorOptions = {
-  mechanism?: "manual" | "onerror" | "unhandledrejection" | "react_error_boundary";
-  handled?: boolean;
-  severity?: "error" | "warning" | "info";
-};
-
-type LovableEvents = {
-  track?: (event: string, properties?: Record<string, unknown>) => string | null;
-  captureException?: (
-    error: unknown,
-    context?: Record<string, unknown>,
-    options?: LovableErrorOptions,
-  ) => void;
-};
-
 declare global {
   interface Window {
-    __lovableEvents?: LovableEvents;
-    __lovableReportRuntimeError?: (payload: {
-      message: string;
-      stack?: string;
-      filename?: string;
-    }) => void;
+    __lovableReportRuntimeError?: (payload: { message: string }) => void;
   }
 }
 
-export function reportLovableError(error: unknown, context: Record<string, unknown> = {}) {
-  if (typeof window === "undefined") return;
-  window.__lovableEvents?.captureException?.(
-    error,
-    {
-      source: "react_error_boundary",
-      route: window.location.pathname,
-      ...context,
-    },
-    {
-      mechanism: "react_error_boundary",
-      handled: false,
-      severity: "error",
-    },
-  );
-  // Prod React does not rethrow boundary-caught errors to window.onerror, so the
-  // editor's telemetry never sees them. Forward to lovable.js's reporting hook,
-  // which is present only inside the editor preview.
-  // Loaders and server fns commonly throw a raw Response; String(it) is the
-  // opaque "[object Response]", so pull out the status and URL instead.
-  const message =
-    error instanceof Response
-      ? `Response ${error.status}${error.url ? ` at ${error.url}` : ""}`
-      : error instanceof Error
-        ? error.message
-        : String(error);
-  const stack = error instanceof Error ? error.stack : undefined;
-  window.__lovableReportRuntimeError?.({
-    message,
-    ...(stack !== undefined && { stack }),
-    filename: window.location.pathname,
-  });
+/**
+ * A route can contain a room, invitation or account identifier. Error text and
+ * stacks can include request data. The editor only needs a static signal that
+ * the root boundary rendered. Release builds never call a reporting hook.
+ */
+export function reportLovableError() {
+  if (!import.meta.env.DEV || typeof window === "undefined") return;
+  const host = window.location.hostname;
+  const inEditor =
+    host.endsWith(".lovableproject.com") ||
+    (/^(?:id-)?preview--/.test(host) &&
+      (host.endsWith(".lovable.app") || host.endsWith(".lovable.dev")));
+  if (!inEditor) return;
+  try {
+    window.__lovableReportRuntimeError?.({ message: "React root boundary rendered." });
+  } catch {
+    // A missing or malfunctioning editor must never break the recovery UI.
+  }
 }
