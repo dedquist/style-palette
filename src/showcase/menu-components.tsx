@@ -13,11 +13,51 @@ import { Table, TableBody, TableCaption, TableCell, TableEmptyState, TableHead, 
 import { ToggleGroup, ToggleGroupItem } from '../design-system/components/toggle-group';
 
 const lightboxImages: (LightboxImage & { width: number; height: number })[] = [
-  { src: '/showcase/ridge.svg', width: 1600, height: 900, alt: 'Blue ridges at sunset', caption: 'Landscape, 16:9' },
-  { src: '/showcase/arch.svg', width: 800, height: 1200, alt: 'Green arch in a courtyard', caption: 'Portrait, 2:3' },
-  { src: '/showcase/orbit.svg', width: 1000, height: 1000, alt: 'Violet planet with a white ring', caption: 'Square, 1:1' },
-  { src: '/showcase/shore.svg', width: 2400, height: 600, alt: 'Amber sunset over water', caption: 'Panorama, 4:1', action: <a href="/showcase/shore.svg" target="_blank" rel="noreferrer" className="text-primary underline-offset-4 hover:underline">Open original</a> },
-  { src: '/showcase/fold.svg', width: 600, height: 1600, alt: 'Folded blue paper', caption: 'Tall, 3:8' },
+  {
+    src: "/showcase/ridge.svg",
+    width: 1600,
+    height: 900,
+    alt: "Blue ridges at sunset",
+    caption: "Landscape, 16:9",
+  },
+  {
+    src: "/showcase/arch.svg",
+    width: 800,
+    height: 1200,
+    alt: "Green arch in a courtyard",
+    caption: "Portrait, 2:3",
+  },
+  {
+    src: "/showcase/orbit.svg",
+    width: 1000,
+    height: 1000,
+    alt: "Violet planet with a white ring",
+    caption: "Square, 1:1",
+  },
+  {
+    src: "/showcase/shore.svg",
+    width: 2400,
+    height: 600,
+    alt: "Amber sunset over water",
+    caption: "Panorama, 4:1",
+    action: (
+      <a
+        href="/showcase/shore.svg"
+        target="_blank"
+        rel="noreferrer"
+        className="text-primary underline-offset-4 hover:underline"
+      >
+        Open original
+      </a>
+    ),
+  },
+  {
+    src: "/showcase/fold.svg",
+    width: 600,
+    height: 1600,
+    alt: "Folded blue paper",
+    caption: "Tall, 3:8",
+  },
 ];
 function LightboxDemo() {
   const [open, setOpen] = useState(false);
