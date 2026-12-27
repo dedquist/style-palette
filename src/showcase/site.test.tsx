@@ -1,3 +1,4 @@
+import { showcaseRobots } from "./robots";
 import { expect, it } from "vitest";
 import { showcaseOrigin, showcasePaths, showcaseSitemap, isEditorHost } from "./site";
 import { pageHead } from "./page-head";
@@ -18,6 +19,7 @@ it.each([
   const origin = showcaseOrigin(value);
   expect(origin).toBeNull();
   expect(showcaseSitemap(origin)).toBeNull();
+  expect(showcaseRobots(value ?? null)).not.toContain("Sitemap:");
   expect(pageHead("/", "Overview", "Example", origin).links).toEqual([]);
   expect(pageHead("/", "Overview", "Example", origin).meta).not.toContainEqual(
     expect.objectContaining({ property: "og:image" }),
@@ -28,6 +30,11 @@ it("uses the same four release paths for the sitemap, canonical and social URL",
   const origin = showcaseOrigin("https://design.example.test/");
   const sitemap = showcaseSitemap(origin)!;
   expect(isEditorHost("example.lovable.app")).toBe(false);
+  const rules = showcaseRobots(origin);
+  expect(rules).toContain("User-agent: *\nAllow: /");
+  expect(rules.match(/^Sitemap: .+$/gm)).toEqual([
+    "Sitemap: https://design.example.test/sitemap.xml",
+  ]);
   expect(sitemap.match(/<loc>/g)).toHaveLength(4);
   for (const path of showcasePaths) {
     const href = "https://design.example.test" + path;

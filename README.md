@@ -33,6 +33,6 @@ When a permanent public domain has been confirmed, set `VITE_PUBLIC_SITE_ORIGIN`
 to its HTTPS origin at build time. This value is public. Do not include
 credentials, paths, query strings or a preview domain. The four showcase
 pages use that origin for canonical and Open Graph URLs. The SSR server
-then serves the corresponding `/sitemap.xml`. Without it, the demo emits
+then serves `/sitemap.xml` and lists it in `/robots.txt`. Without this setting, the demo emits
 no invented canonical domain or sitemap. Check all four documents and the
 sitemap on the intended domain before submitting the sitemap.

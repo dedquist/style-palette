@@ -1,4 +1,5 @@
 import { isEditorHost, publicOrigin, showcaseSitemap } from "./showcase/site";
+import { showcaseRobots } from "./showcase/robots";
 import { restrictDocumentScripts } from "./lib/document-scripts";
 import "./lib/error-capture";
 
@@ -51,6 +52,15 @@ export default {
     try {
       const url = new URL(request.url);
       const preview = isEditorHost(url.hostname);
+      if (url.pathname === "/robots.txt" && ["GET", "HEAD"].includes(request.method)) {
+        const rules = showcaseRobots(preview ? null : publicOrigin);
+        return new Response(request.method === "HEAD" ? null : rules, {
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "public, max-age=3600",
+          },
+        });
+      }
       if (!preview && url.pathname === "/sitemap.xml" && ["GET", "HEAD"].includes(request.method)) {
         const xml = showcaseSitemap(publicOrigin);
         if (xml)
