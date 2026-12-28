@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useState } from "react";
+import { Suspense, useState } from "react";
 import { ChevronDown, ExternalLink, MoreHorizontal } from "lucide-react";
 import { ExampleSection as Section } from "../showcase/code-example";
 import { PageHeading } from "../showcase/layout";
@@ -29,6 +29,8 @@ export const Route = createFileRoute("/components")({
 function Specimen({ label, children }: { label: string; children: React.ReactNode }) { return <div className="flex min-h-24 flex-col justify-between gap-4 rounded-md border border-border bg-card p-4"><p className="text-xs text-muted-foreground">{label}</p><div className="flex min-h-10 items-center">{children}</div></div>; }
 function Components() { const [enabled, setEnabled] = useState(true); const [updates, setUpdates] = useState(false); const [menuMessage, setMenuMessage] = useState(''); const [compact, setCompact] = useState(false); return <><PageHeading eyebrow="Library / 03" title="The working parts." description="A focused set of controls for the moments that matter. Try them, switch palettes, and see the system hold together." /><div className="grid min-w-0 grid-cols-[minmax(0,1fr)] gap-12 lg:grid-cols-[208px_minmax(0,1fr)] lg:gap-16">
       <ComponentIndex />
+      {/* A keystroke in the finder can hydrate it without blocking on every demo. */}
+      <Suspense fallback={<p role="status">Loading examples…</p>}>
       <div className="min-w-0">
 <Section name="Button" description="Clear actions with a consistent size and emphasis scale." code={'import { Button } from "@/design-system/refined-modern-tech";\n<Button variant="primary" size="md">Create project</Button>'}><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">{(['primary','secondary','outline','ghost','destructive'] as const).map(v => <Specimen key={v} label={v}><Button variant={v}>{v === 'destructive' ? 'Delete project' : v === 'ghost' ? 'View details' : 'Create project'}</Button></Specimen>)}<Specimen label="disabled"><Button disabled>Create project</Button></Specimen><Specimen label="loading"><Button loading>Saving changes</Button></Specimen><Specimen label="small / medium / large"><div className="flex flex-wrap items-center gap-2"><Button size="sm">Small</Button><Button size="md">Medium</Button><Button size="lg">Large</Button></div></Specimen></div></Section>
 <Section name="Button link" description="Navigation with the same emphasis and sizing as a button." code={'import { ButtonLink } from "@/design-system/refined-modern-tech";\n<ButtonLink href="/projects" variant="outline">View projects</ButtonLink>'}><div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3"><Specimen label="primary"><ButtonLink href="/colors">Explore colors <ExternalLink className="size-4" /></ButtonLink></Specimen><Specimen label="outline"><ButtonLink href="/typography" variant="outline">View typography</ButtonLink></Specimen><Specimen label="secondary"><ButtonLink href="/components" variant="secondary" size="sm">Browse components</ButtonLink></Specimen><Specimen label="ghost"><ButtonLink href="/" variant="ghost">Back to overview</ButtonLink></Specimen></div></Section>
@@ -41,4 +43,6 @@ function Components() { const [enabled, setEnabled] = useState(true); const [upd
       <MenuComponents />
       <MotionComponents />
       <ProjectDemo />
-</div></div></>; }
+      </div>
+      </Suspense>
+</div></>; }
