@@ -41,6 +41,9 @@ it("gives all four showcase pages distinct headings and matching social metadata
 
 it("uses single navigation links and labels the scrollable table and upload meter", async () => {
   const home = await renderPage("/");
+  const brand = home.querySelector('header a[href="/"]')!;
+  expect(brand.querySelector('[aria-hidden="true"]')?.textContent?.trim()).toBe("R");
+  expect(brand.textContent).toContain("Refined / System");
   expect(home.querySelector("a button, button a")).toBeNull();
   expect(home.querySelector('a[href="/components"]')).toBeTruthy();
   const colors = await renderPage("/colors");

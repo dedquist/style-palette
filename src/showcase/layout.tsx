@@ -67,11 +67,14 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
             to="/"
             className="flex shrink-0 items-center gap-3 font-display text-lg font-semibold text-foreground"
           >
-            <span className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground text-base font-bold">
+            <span
+              aria-hidden="true"
+              className="flex size-8 items-center justify-center rounded-md bg-primary text-primary-foreground text-base"
+            >
               R
             </span>
             <span className="sr-only sm:not-sr-only">
-              Refined<span className="font-normal text-muted-foreground"> / System</span>
+              Refined<span className="text-muted-foreground"> / System</span>
             </span>
           </Link>
           <div className="hidden h-5 w-px bg-border xl:block" />
