@@ -6,10 +6,11 @@ import {
   DialogHeader,
   DialogTitle,
 } from "../design-system/components/dialog";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Check, Copy } from "lucide-react";
 import { Button } from "../design-system/components/button";
 import { palettes, type Palette } from "./palettes";
+import { useCopyText } from "./use-copy-text";
 import { exportTokens } from "./export-tokens";
 import { revealKeyboardFocus } from "./reveal-focus";
 
@@ -24,15 +25,13 @@ export default function ExportDialog({
   onClose: () => void;
   restoreFocus: () => void;
 }) {
-  const [copied, setCopied] = useState(false);
-  const [copyError, setCopyError] = useState(false);
-  const copyHint = useRef<HTMLParagraphElement>(null);
-  const timer = useRef<number | undefined>(undefined);
-  useEffect(() => () => window.clearTimeout(timer.current), []);
-  useEffect(() => {
-    if (copyError) copyHint.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [copyError]);
   const css = exportTokens(palette);
+  const { state, copy } = useCopyText(css);
+  const copyHint = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (state === "failed")
+      copyHint.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [state]);
   return (
     <Dialog
       open
@@ -63,26 +62,20 @@ export default function ExportDialog({
           <code>{css}</code>
         </pre>
         <DialogFooter>
-          {copyError && (
-            <p ref={copyHint} role="status" className="text-sm text-muted-foreground">
-              Clipboard unavailable. Select the CSS above to copy it manually.
-            </p>
-          )}
-          <Button
-            onClick={async () => {
-              try {
-                await navigator.clipboard.writeText(css);
-                setCopyError(false);
-                setCopied(true);
-                window.clearTimeout(timer.current);
-                timer.current = window.setTimeout(() => setCopied(false), 2000);
-              } catch {
-                setCopyError(true);
-              }
-            }}
+          <p
+            ref={copyHint}
+            role="status"
+            className={state === "failed" ? "text-sm text-muted-foreground" : "sr-only"}
           >
-            {copied ? <Check className="size-4" /> : <Copy className="size-4" />}
-            {copied ? "Copied" : "Copy CSS"}
+            {state === "failed"
+              ? "Clipboard unavailable. Select the CSS above to copy it manually."
+              : state === "copied"
+                ? "CSS copied."
+                : null}
+          </p>
+          <Button aria-busy={state === "pending"} onClick={copy}>
+            {state === "copied" ? <Check className="size-4" /> : <Copy className="size-4" />}
+            {state === "copied" ? "Copied" : "Copy CSS"}
           </Button>
         </DialogFooter>
       </DialogContent>

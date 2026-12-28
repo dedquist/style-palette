@@ -1,6 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import { useState } from 'react';
-import { ChevronDown, Copy, Filter, Layers, Search, Users } from 'lucide-react';
+import { ExampleSection as Section } from "./code-example";
+import { Filter, Layers, Search, Users } from "lucide-react";
 import { Badge } from '../design-system/components/badge';
 import { Button } from '../design-system/components/button';
 import { ChoiceDialog } from '../design-system/components/choice-dialog';
@@ -63,15 +64,6 @@ function LightboxDemo() {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
   return <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">{lightboxImages.map((img, i) => <button key={img.src} type="button" onClick={() => { setIndex(i); setOpen(true); }} className="motion-content aspect-square overflow-hidden rounded-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Open ${img.alt}`}><img src={img.src} width={img.width} height={img.height} alt="" loading="lazy" decoding="async" className="size-full object-cover" /></button>)}<Lightbox images={lightboxImages} open={open} onOpenChange={setOpen} index={index} onIndexChange={setIndex} showThumbnails /></div>;
-}
-
-function Section({ name, description, children, code }: { name: string; description: string; children: React.ReactNode; code: string }) {
-  const [copied, setCopied] = useState(false);
-  return <section id={name.toLowerCase().replaceAll(' ', '-')} className="scroll-mt-28 border-t border-border py-10">
-    <div className="mb-7"><p className="text-xs font-medium text-primary">@refined/{name.toLowerCase().replaceAll(' ', '-')}</p><h2 className="mt-2 font-display text-2xl font-semibold">{name}</h2><p className="mt-2 max-w-2xl text-sm text-muted-foreground">{description}</p></div>
-    {children}
-    <details className="group mt-6 border-t border-border pt-4"><summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground">View code <ChevronDown className="size-3 transition-transform group-open:rotate-180" /></summary><div className="relative mt-4"><pre className="overflow-x-auto rounded-md bg-muted p-4 pr-12 font-mono text-xs leading-relaxed text-foreground"><code>{code}</code></pre><Button size="icon" variant="ghost" className="absolute right-2 top-2" aria-label="Copy example" onClick={async () => { await navigator.clipboard.writeText(code); setCopied(true); setTimeout(() => setCopied(false), 2000); }}>{copied ? <span className="text-xs">Copied</span> : <Copy className="size-4" />}</Button></div></details>
-  </section>;
 }
 
 function Specimen({ label, children }: { label: string; children: React.ReactNode }) {
