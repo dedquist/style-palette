@@ -1,0 +1,73 @@
+import { render, screen, within } from "@testing-library/react";
+import userEvent from "@testing-library/user-event";
+import { expect, it, vi } from "vitest";
+import { Route } from "../routes/components";
+
+const renders = vi.hoisted(() => ({ menu: vi.fn(() => null), motion: vi.fn(() => null) }));
+vi.mock("./menu-components", () => ({ MenuComponents: renders.menu }));
+vi.mock("./motion-components", () => ({ MotionComponents: renders.motion }));
+
+const Components = Route.options.component!;
+
+it("filters the component links, announces the result and restores the list on Escape", async () => {
+  const user = userEvent.setup();
+  render(<Components />);
+  const aside = within(screen.getByRole("complementary"));
+  const input = aside.getByPlaceholderText("Find a component");
+  const navigation = aside.getByRole("navigation", { name: "Components" });
+  const links = within(navigation);
+  const count = links.getAllByRole("link").length;
+  expect(count).toBe(26);
+  await user.type(input, "  MuLti  Select ");
+  expect(links.getAllByRole("link")).toHaveLength(1);
+  expect(links.getByRole("link", { name: "Multi-select" })).toHaveAttribute(
+    "href",
+    "#multi-select",
+  );
+  const status = aside.getByRole("status");
+  expect(input).toHaveAttribute("aria-controls", navigation.id);
+  expect(status).toHaveTextContent("1 of 26");
+  await user.type(input, "z");
+  expect(links.queryByRole("link")).toBeNull();
+  expect(status).toHaveTextContent("No matches");
+  await user.keyboard("{Escape}");
+  expect(input).toHaveValue("");
+  expect(input).toHaveFocus();
+  expect(links.getAllByRole("link")).toHaveLength(count);
+  expect(status).toHaveTextContent("26");
+  await user.tab();
+  expect(links.getByRole("link", { name: "Button" })).toHaveFocus();
+});
+
+it("keeps search, notes and project typing local to each example", async () => {
+  const user = userEvent.setup();
+  const { container } = render(<Components />);
+  renders.menu.mockClear();
+  renders.motion.mockClear();
+  const notes = screen.getByRole("textbox", { name: "Project notes" });
+  const title = container.querySelector<HTMLInputElement>("#project-title")!;
+  await user.type(notes, "sample note");
+  await user.type(title, "sample plan");
+  await user.type(screen.getByPlaceholderText("Find a component"), "button link");
+  expect(notes).toHaveValue("sample note");
+  expect(title).toHaveValue("sample plan");
+  expect(renders.menu).not.toHaveBeenCalled();
+  expect(renders.motion).not.toHaveBeenCalled();
+});
+
+it("keeps the project demo local, rejects blank titles and resets the result when edited", async () => {
+  const user = userEvent.setup();
+  const { container } = render(<Components />);
+  const title = container.querySelector<HTMLInputElement>("#project-title")!;
+  const form = within(title.form!);
+  expect(title).toHaveAttribute("aria-describedby", "project-note");
+  await user.type(title, "   ");
+  expect(title).toBeInvalid();
+  await user.type(title, "sample");
+  expect(title).toBeValid();
+  await user.click(form.getByRole("button", { name: "Try demo" }));
+  expect(form.getByRole("status")).toHaveTextContent("No project was created");
+  await user.type(title, " project");
+  expect(form.queryByText(/No project was created/)).not.toBeInTheDocument();
+  expect(new FormData(title.form!).entries().next().done).toBe(true);
+});
