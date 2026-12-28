@@ -1,12 +1,12 @@
 import { ShowcaseFooter } from "./showcase-footer";
 import { NavItem, NavMenu } from "../design-system/components/nav-menu";
 import { Link, useRouterState } from "@tanstack/react-router";
-import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, ChevronDown, Code2, Menu, Moon, Sun } from "lucide-react";
 import { Button } from "../design-system/components/button";
 import { palettes, type Palette } from "./palettes";
+import { useExportDialog } from "./use-export-dialog";
 
-const ExportDialog = lazy(() => import("./export-dialog"));
 type MotionLevel = "subtle" | "expressive" | "none";
 type MotionSpeed = "slow" | "normal" | "fast";
 const links = [
@@ -20,7 +20,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
   const [palette, setPalette] = useState<Palette>("cobalt");
   const [dark, setDark] = useState(false);
   const [menu, setMenu] = useState(false);
-  const [exportOpen, setExportOpen] = useState(false);
+  const { ExportDialog, status, open, close } = useExportDialog(pathname);
   const menuButton = useRef<HTMLButtonElement>(null);
   const exportButton = useRef<HTMLButtonElement>(null);
   const navigation = links.map(([href, label]) => (
@@ -134,7 +134,8 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
               variant="outline"
               size="sm"
               className="hidden xl:inline-flex"
-              onClick={() => setExportOpen(true)}
+              aria-haspopup="dialog"
+              onClick={open}
             >
               <Code2 className="size-4" /> Export CSS
             </Button>
@@ -159,9 +160,11 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
               <Button
                 variant="ghost"
                 size="sm"
+                aria-haspopup="dialog"
                 onClick={() => {
-                  setExportOpen(true);
+                  menuButton.current?.focus();
                   setMenu(false);
+                  open();
                 }}
               >
                 Export CSS <ArrowUpRight className="size-4" />
@@ -191,6 +194,13 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
             </div>
           </div>
         )}
+        <p
+          role="status"
+          aria-atomic="true"
+          className="absolute top-full right-3 mt-2 max-w-[calc(100%-1.5rem)] rounded-md border border-border bg-card px-4 py-3 text-sm text-card-foreground shadow-soft empty:sr-only"
+        >
+          {status}
+        </p>
       </header>
       <main
         id="showcase-main"
@@ -200,20 +210,18 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
         {children}
       </main>
       <ShowcaseFooter />
-      {exportOpen && (
-        <Suspense fallback={<p role="status">Loading CSS export…</p>}>
-          <ExportDialog
-            palette={palette}
-            dark={dark}
-            onClose={() => setExportOpen(false)}
-            restoreFocus={() => {
-              (exportButton.current?.offsetWidth
-                ? exportButton.current
-                : menuButton.current
-              )?.focus();
-            }}
-          />
-        </Suspense>
+      {ExportDialog && (
+        <ExportDialog
+          palette={palette}
+          dark={dark}
+          onClose={close}
+          restoreFocus={() => {
+            (exportButton.current?.offsetWidth
+              ? exportButton.current
+              : menuButton.current
+            )?.focus();
+          }}
+        />
       )}
     </div>
   );
