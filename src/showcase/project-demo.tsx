@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Badge } from "../design-system/components/badge";
 import { Button } from "../design-system/components/button";
 import { Input } from "../design-system/components/input";
@@ -7,6 +7,9 @@ import { Textarea } from "../design-system/components/textarea";
 
 export function ProjectDemo() {
   const [complete, setComplete] = useState(false);
+  // Prevent native Enter submission or a reload before the demo can handle the form.
+  const [ready, setReady] = useState(false);
+  useEffect(() => setReady(true), []);
   return (
     <section className="border-t border-border py-10">
       <p className="text-xs font-medium text-primary">COMPOSED EXAMPLE</p>
@@ -25,6 +28,7 @@ export function ProjectDemo() {
           This is a demo. No project will be saved or notification sent. Do not enter personal
           details, passwords, or sensitive information.
         </p>
+        <noscript>Enable JavaScript to try this form.</noscript>
         <div>
           <label htmlFor="project-title" className="mb-2 block text-sm font-medium">
             Project name
@@ -53,7 +57,9 @@ export function ProjectDemo() {
         </label>
         <div className="flex items-center justify-between gap-3 border-t border-border pt-5">
           <Badge variant="accent">New workspace</Badge>
-          <Button type="submit">Try demo</Button>
+          <Button type="submit" disabled={!ready}>
+            Try demo
+          </Button>
         </div>
         <p role="status" className="text-sm text-primary empty:sr-only">
           {complete ? "Demo complete. No project was created." : null}

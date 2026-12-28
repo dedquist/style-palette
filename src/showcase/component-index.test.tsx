@@ -1,8 +1,8 @@
-import { act } from "react";
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
 import { ComponentIndex } from "./component-index";
-import { render, screen, within } from "@testing-library/react";
+import { ProjectDemo } from "./project-demo";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 import { Route } from "../routes/components";
@@ -99,4 +99,13 @@ it("applies a search entered while the server-rendered index is waiting for Java
     await act(async () => root?.unmount());
     host.remove();
   }
+});
+
+it("prevents a native project submission before the local handler is available", () => {
+  const doc = new DOMParser().parseFromString(renderToString(<ProjectDemo />), "text/html");
+  const form = doc.querySelector("form")!;
+  expect(form.querySelector("button[type=submit]")?.hasAttribute("disabled")).toBe(true);
+  expect(form.querySelector("noscript")?.textContent).toContain("JavaScript");
+  render(<ProjectDemo />);
+  expect(screen.getByRole("button", { name: "Try demo" })).toBeEnabled();
 });
