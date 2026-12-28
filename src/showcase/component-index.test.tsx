@@ -1,3 +1,7 @@
+import { act } from "react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { ComponentIndex } from "./component-index";
 import { render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
@@ -70,4 +74,29 @@ it("keeps the project demo local, rejects blank titles and resets the result whe
   await user.type(title, " project");
   expect(form.queryByText(/No project was created/)).not.toBeInTheDocument();
   expect(new FormData(title.form!).entries().next().done).toBe(true);
+});
+
+it("applies a search entered while the server-rendered index is waiting for JavaScript", async () => {
+  const host = document.createElement("div");
+  document.body.append(host);
+  host.innerHTML = renderToString(<ComponentIndex />);
+  const input = host.querySelector<HTMLInputElement>("#component-search")!;
+  input.focus();
+  input.value = "button link";
+  let root: ReturnType<typeof hydrateRoot> | undefined;
+  try {
+    await act(async () => {
+      root = hydrateRoot(host, <ComponentIndex />);
+    });
+    expect(input).toHaveFocus();
+    expect(input).toHaveValue("button link");
+    expect(within(host).getAllByRole("link")).toHaveLength(1);
+    expect(within(host).getByRole("status")).toHaveTextContent("1 of 26");
+    await userEvent.keyboard("{Escape}");
+    expect(within(host).getAllByRole("link")).toHaveLength(26);
+    expect(input).toHaveValue("");
+  } finally {
+    await act(async () => root?.unmount());
+    host.remove();
+  }
 });

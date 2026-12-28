@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "../design-system/components/input";
 import { revealKeyboardFocus } from "./reveal-focus";
@@ -40,6 +40,10 @@ const normalize = (text: string) =>
 
 export function ComponentIndex() {
   const [query, setQuery] = useState("");
+  // The input can be edited before hydration. Read its current value once on attachment.
+  const attachSearch = useCallback((input: HTMLInputElement | null) => {
+    if (input?.value) setQuery(input.value);
+  }, []);
   const term = normalize(query);
   const results = term ? names.filter((name) => normalize(name).includes(term)) : names;
   const count = term ? `${results.length} of ${names.length}` : names.length;
@@ -60,12 +64,14 @@ export function ComponentIndex() {
           )}
         </span>
       </div>
-      <div className="relative mt-3 min-w-0">
+      <noscript>Browse the links below. Search requires JavaScript.</noscript>
+      <div className="relative mt-3 min-w-0 [@media(scripting:none)]:hidden">
         <Search
           aria-hidden="true"
           className="pointer-events-none absolute left-3 top-3 size-4 text-muted-foreground"
         />
         <Input
+          ref={attachSearch}
           id="component-search"
           type="search"
           autoComplete="off"
