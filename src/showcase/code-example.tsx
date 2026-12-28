@@ -16,7 +16,7 @@ export function ExampleSection({
 }) {
   const id = name.toLowerCase().replaceAll(" ", "-");
   return (
-    <section id={id} className="scroll-mt-28 border-t border-border py-10">
+    <section id={id} className="border-t border-border py-10">
       <div className="mb-7">
         <p className="text-xs font-medium text-primary">@refined/{id}</p>
         <h2 className="mt-2 font-display text-2xl font-semibold">{name}</h2>

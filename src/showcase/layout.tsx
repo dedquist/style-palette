@@ -87,7 +87,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
                 aria-label="Color palette"
                 value={palette}
                 onChange={(e) => setPalette(e.target.value as Palette)}
-                className="h-9 appearance-none rounded-md border border-border bg-card pl-3 pr-8 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-9 appearance-none rounded-md border border-input bg-card pl-3 pr-8 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {palettes.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -102,7 +102,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
                 aria-label="Motion level"
                 value={motion}
                 onChange={(e) => setMotion(e.target.value as MotionLevel)}
-                className="h-9 appearance-none rounded-md border border-border bg-card pl-3 pr-8 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-9 appearance-none rounded-md border border-input bg-card pl-3 pr-8 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="subtle">Subtle motion</option>
                 <option value="expressive">Expressive motion</option>
@@ -115,7 +115,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
                 aria-label="Motion speed"
                 value={motionSpeed}
                 onChange={(e) => setMotionSpeed(e.target.value as MotionSpeed)}
-                className="h-9 appearance-none rounded-md border border-border bg-card pl-3 pr-8 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-9 appearance-none rounded-md border border-input bg-card pl-3 pr-8 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="slow">Slow</option>
                 <option value="normal">Normal</option>
@@ -208,7 +208,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
       <main
         id="showcase-main"
         tabIndex={-1}
-        className="mx-auto max-w-[1440px] scroll-mt-20 px-5 pb-24 pt-12 md:px-10 md:pt-16"
+        className="mx-auto max-w-[1440px] px-5 pb-24 pt-12 md:px-10 md:pt-16"
       >
         {children}
       </main>

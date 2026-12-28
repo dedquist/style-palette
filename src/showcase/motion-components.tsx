@@ -14,7 +14,7 @@ import { toast } from '../design-system/components/toast';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../design-system/components/tooltip';
 
 function MotionSection({ name, description, children }: { name: string; description: string; children: React.ReactNode }) {
-  return <section id={name.toLowerCase().replaceAll(' ', '-')} className="scroll-mt-28 border-t border-border py-10"><div className="mb-7"><p className="text-xs font-medium text-primary">@refined/{name.toLowerCase().replaceAll(' ', '-')}</p><h2 className="mt-2 font-display text-2xl font-semibold">{name}</h2><p className="mt-2 max-w-2xl text-sm text-muted-foreground">{description}</p></div>{children}</section>;
+  return <section id={name.toLowerCase().replaceAll(' ', '-')} className="border-t border-border py-10"><div className="mb-7"><p className="text-xs font-medium text-primary">@refined/{name.toLowerCase().replaceAll(' ', '-')}</p><h2 className="mt-2 font-display text-2xl font-semibold">{name}</h2><p className="mt-2 max-w-2xl text-sm text-muted-foreground">{description}</p></div>{children}</section>;
 }
 
 function PanelBody({ side }: { side: string }) {

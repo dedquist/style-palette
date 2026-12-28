@@ -95,3 +95,31 @@ it("keeps the compact sample navigation keyboard-scrollable", async () => {
   const page = await renderPage("/components");
   expect(page.querySelector('[aria-label="Views demo"][tabindex="0"]')).toBeTruthy();
 });
+
+it("keeps one scroll offset for keyboard focus and all 26 server-rendered component targets", async () => {
+  const page = await renderPage("/components");
+  const links = page.querySelectorAll('nav[aria-label="Components"] a[href^="#"]');
+  expect(links).toHaveLength(26);
+  expect(new Set([...links].map((link) => link.getAttribute("href"))).size).toBe(links.length);
+  for (const link of links) {
+    const targets = page.querySelectorAll(link.getAttribute("href")!);
+    expect(targets).toHaveLength(1);
+    expect(targets[0]?.querySelector("h2")?.textContent).toBe(link.textContent);
+    expect(targets[0]?.className).not.toMatch(/\bscroll-mt-/);
+  }
+  const selects = page.querySelectorAll("header select");
+  expect(selects).toHaveLength(3);
+  for (const choice of selects) expect(choice.classList.contains("border-input")).toBe(true);
+});
+
+it("preserves the tested solid button surfaces on hover for actions and links", async () => {
+  const page = await renderPage("/components");
+  const primary = page.querySelector("#button .bg-primary")!;
+  const link = page.querySelector("#button-link a.bg-primary")!;
+  const destructive = page.querySelector("#button .bg-destructive")!;
+  const submit = page.querySelector('form button[type="submit"]')!;
+  for (const control of [primary, link, destructive, submit]) {
+    expect(control.className).not.toMatch(/hover:bg-(primary|destructive)\//);
+    expect(control.className).toContain("hover:shadow-");
+  }
+});
