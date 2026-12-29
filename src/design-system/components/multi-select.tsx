@@ -31,6 +31,9 @@ export interface MultiSelectProps {
   placeholder?: string;
   searchPlaceholder?: string;
   emptyMessage?: string;
+  loadingMessage?: string;
+  selectMatchesLabel?: string;
+  clearMatchesLabel?: string;
   selectAllLabel?: string;
   clearLabel?: string;
   formatRemoveLabel?: (label: string) => string;
@@ -52,8 +55,12 @@ const defaultOverflow = (count: number) => `+${count} more`;
 
 // cmdk can look up the first highlighted item's ID before React mounts it.
 // Resolve it from this input's own list once the options are in the DOM.
-function SearchInput(props: React.ComponentProps<typeof CommandInput>) {
-  const ref = useRef<HTMLInputElement>(null);
+function SearchInput({
+  inputRef: ref,
+  ...props
+}: React.ComponentProps<typeof CommandInput> & {
+  inputRef: React.RefObject<HTMLInputElement | null>;
+}) {
   const highlighted = useCommandState((state) => state.value);
   const reportedId = useCommandState((state) => state.selectedItemId);
   useLayoutEffect(() => {
@@ -65,7 +72,7 @@ function SearchInput(props: React.ComponentProps<typeof CommandInput>) {
     if (active?.id === input.getAttribute("aria-activedescendant")) return;
     if (active?.id) input.setAttribute("aria-activedescendant", active.id);
     else input.removeAttribute("aria-activedescendant");
-  }, [highlighted, reportedId, props.value]);
+  }, [ref, highlighted, reportedId, props.value]);
   return <CommandInput {...props} ref={ref} />;
 }
 
@@ -76,8 +83,11 @@ export function MultiSelect({
   placeholder = "Select items",
   searchPlaceholder = "Search",
   emptyMessage = "No matches",
-  selectAllLabel = "Select all",
-  clearLabel = "Clear",
+  loadingMessage = "Loading options",
+  selectAllLabel,
+  clearLabel,
+  selectMatchesLabel = selectAllLabel ?? "Select matches",
+  clearMatchesLabel = clearLabel ?? "Clear matches",
   formatRemoveLabel = defaultRemoveLabel,
   formatOverflow = defaultOverflow,
   maxChips = 3,
@@ -88,6 +98,7 @@ export function MultiSelect({
   ...aria
 }: MultiSelectProps) {
   const trigger = useRef<HTMLButtonElement>(null);
+  const search = useRef<HTMLInputElement>(null);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const byValue = useMemo(
@@ -97,6 +108,7 @@ export function MultiSelect({
   // cmdk sorts mounted items. Rank before rendering so a search that follows
   // an empty list also puts the best match first when Enter is pressed.
   const results = useMemo(() => {
+    if (loading) return [];
     const term = query.trim();
     if (!term) return options;
     return options
@@ -107,7 +119,7 @@ export function MultiSelect({
       .filter(({ score }) => score > 0)
       .sort((a, b) => b.score - a.score)
       .map(({ option }) => option);
-  }, [options, query]);
+  }, [loading, options, query]);
   const selected = value
     .map((item) => byValue.get(item))
     .filter((option): option is MultiSelectOption => Boolean(option));
@@ -123,11 +135,19 @@ export function MultiSelect({
     );
   };
   const fieldLabel = aria["aria-label"] ?? placeholder;
-  const locked = value.filter((item) => byValue.get(item)?.disabled);
-
-  const selectable = options.filter((option) => !option.disabled);
-  const allSelected =
-    selectable.length > 0 && selectable.every((option) => value.includes(option.value));
+  // Edit only visible, enabled matches. Keep values outside this result set,
+  // including disabled choices and those missing from a partial response.
+  const matching = new Set(
+    results.filter((option) => !option.disabled).map((option) => option.value),
+  );
+  const checkedMatches = value.filter((id) => matching.has(id));
+  function editMatches(select: boolean) {
+    // The pressed button becomes disabled. Keep keyboard focus in this field.
+    search.current?.focus({ preventScroll: true });
+    onValueChange(
+      select ? [...new Set([...value, ...matching])] : value.filter((id) => !matching.has(id)),
+    );
+  }
 
   return (
     <Popover open={disabled ? false : open} onOpenChange={setOpen}>
@@ -213,6 +233,7 @@ export function MultiSelect({
               aria-hidden="true"
             />
             <SearchInput
+              inputRef={search}
               placeholder={searchPlaceholder}
               value={query}
               onValueChange={setQuery}
@@ -227,10 +248,10 @@ export function MultiSelect({
             className="min-h-0 flex-1 overflow-y-auto p-1"
           >
             <CommandEmpty className="py-6 text-center text-sm text-muted-foreground">
-              {loading ? "" : emptyMessage}
+              <span role="status">{loading ? loadingMessage : emptyMessage}</span>
             </CommandEmpty>
             {loading && (
-              <div className="space-y-2 p-2">
+              <div aria-hidden="true" className="space-y-2 p-2">
                 {[0, 1, 2].map((row) => (
                   <Skeleton key={row} className="h-6 w-full" />
                 ))}
@@ -268,26 +289,30 @@ export function MultiSelect({
               ))}
             </CommandGroup>
           </CommandList>
-          <div className="flex items-center justify-between gap-2 border-t border-border p-2">
+          <div
+            className="flex flex-wrap items-center justify-between gap-2 border-t border-border p-2"
+            onKeyDown={(event) => {
+              // cmdk otherwise converts Enter on a button into a single-option toggle.
+              if (event.key === "Enter") event.stopPropagation();
+            }}
+          >
             <Button
               type="button"
               size="sm"
               variant="ghost"
-              disabled={disabled || !selectable.length || allSelected}
-              onClick={() =>
-                onValueChange([...locked, ...selectable.map((option) => option.value)])
-              }
+              disabled={disabled || checkedMatches.length === matching.size}
+              onClick={() => editMatches(true)}
             >
-              {selectAllLabel}
+              {query.trim() ? selectMatchesLabel : (selectAllLabel ?? "Select all")}
             </Button>
             <Button
               type="button"
               size="sm"
               variant="ghost"
-              disabled={disabled || selected.length === locked.length}
-              onClick={() => onValueChange(locked)}
+              disabled={disabled || !checkedMatches.length}
+              onClick={() => editMatches(false)}
             >
-              {clearLabel}
+              {query.trim() ? clearMatchesLabel : (clearLabel ?? "Clear")}
             </Button>
           </div>
         </Command>

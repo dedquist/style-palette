@@ -139,3 +139,88 @@ it("keeps keyboard focus in the field after removing a selected chip", async () 
   await user.keyboard("{Enter}");
   expect(screen.getByRole("combobox")).toHaveFocus();
 });
+
+it("does not let a search with no matches change hidden choices", async () => {
+  const { user, trigger } = setup(["build"]);
+  await user.click(trigger);
+  await user.type(screen.getByRole("combobox"), "zzz");
+  expect(screen.getByText("No matches")).toBeVisible();
+  expect(screen.getByRole("button", { name: "Select matches" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Clear matches" })).toBeDisabled();
+});
+
+it.each(["pointer", "keyboard"])(
+  "limits bulk edits to selectable matches with %s",
+  async (method) => {
+    const { user, trigger, onChange } = setup(["old", "outside", "build"], {
+      options: [
+        { value: "build", label: "Engineering" },
+        { value: "design", label: "Studio A" },
+        { value: "illustration", label: "Studio B" },
+        { value: "hidden", label: "Accounts" },
+        { value: "old", label: "Studio C", disabled: true },
+      ],
+    });
+    await user.click(trigger);
+    const search = screen.getByRole("combobox");
+    await user.type(search, "studio");
+    const press = async (name: string) => {
+      const action = screen.getByRole("button", { name });
+      if (method === "pointer") await user.click(action);
+      else {
+        action.focus();
+        await user.keyboard("{Enter}");
+      }
+    };
+    await press("Select matches");
+    expect(onChange).toHaveBeenCalledTimes(1);
+    expect(onChange).toHaveBeenLastCalledWith([
+      "old",
+      "outside",
+      "build",
+      "design",
+      "illustration",
+    ]);
+    expect(search).toHaveFocus();
+    expect(search).toHaveValue("studio");
+    await press("Clear matches");
+    expect(onChange).toHaveBeenCalledTimes(2);
+    expect(onChange).toHaveBeenLastCalledWith(["old", "outside", "build"]);
+    expect(search).toHaveFocus();
+    expect(screen.getByRole("button", { name: "Clear matches" })).toBeDisabled();
+  },
+);
+
+it("hides stale options during refresh, retaining the search and previous chips", async () => {
+  const user = userEvent.setup();
+  const onChange = vi.fn();
+  const picker = (loading: boolean) => (
+    <MultiSelect
+      options={[
+        { value: "design", label: "Design" },
+        { value: "dev", label: "Development" },
+      ]}
+      value={["design"]}
+      onValueChange={onChange}
+      loading={loading}
+      aria-label="Teams"
+    />
+  );
+  const ui = render(picker(true));
+  expect(screen.getByRole("button", { name: "Remove Design" })).toBeVisible();
+  await user.click(screen.getByRole("button", { name: "Teams" }));
+  const search = screen.getByRole("combobox");
+  await user.type(search, "dev");
+  expect(screen.queryByRole("option")).toBeNull();
+  expect(screen.getByRole("status")).toHaveTextContent("Loading options");
+  expect(screen.getByRole("button", { name: "Select matches" })).toBeDisabled();
+  expect(screen.getByRole("button", { name: "Clear matches" })).toBeDisabled();
+  await user.keyboard("{Enter}");
+  expect(onChange).not.toHaveBeenCalled();
+  ui.rerender(picker(false));
+  const match = await screen.findByRole("option", { name: "Development" });
+  expect(search).toHaveFocus();
+  expect(search).toHaveAttribute("aria-activedescendant", match.id);
+  await user.keyboard("{Enter}");
+  expect(onChange).toHaveBeenLastCalledWith(["design", "dev"]);
+});
