@@ -49,3 +49,20 @@ it("keeps copy feedback local and allows retry without losing keyboard focus", a
   expect(write).toHaveBeenCalledTimes(2);
   expect(write).toHaveBeenLastCalledWith(code.textContent);
 });
+
+it("selects only the theme CSS after a denied write, including keyboard select-all", async () => {
+  const user = userEvent.setup();
+  const write = vi.spyOn(navigator.clipboard, "writeText").mockRejectedValue(new Error("denied"));
+  render(<ExportDialog palette="emerald" dark onClose={vi.fn()} restoreFocus={vi.fn()} />);
+  await user.click(screen.getByRole("button", { name: "Copy CSS" }));
+  const css = screen.getByLabelText("Theme CSS");
+  await user.click(screen.getByRole("button", { name: "Select CSS" }));
+  expect(css).toHaveFocus();
+  const selection = window.getSelection()!;
+  expect(selection.toString()).toBe(css.textContent);
+  selection.removeAllRanges();
+  await user.keyboard("{Control>}a{/Control}");
+  expect(selection.toString()).toBe(css.textContent);
+  expect(write).toHaveBeenCalledOnce();
+  selection.removeAllRanges();
+});

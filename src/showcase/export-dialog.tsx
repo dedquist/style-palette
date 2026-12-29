@@ -27,6 +27,18 @@ export default function ExportDialog({
 }) {
   const css = exportTokens(palette);
   const { state, copy } = useCopyText(css);
+  const codeBlock = useRef<HTMLPreElement>(null);
+  function selectCss() {
+    const block = codeBlock.current;
+    const selection = window.getSelection();
+    if (!block || !selection) return;
+    block.focus({ preventScroll: true });
+    const range = document.createRange();
+    range.selectNodeContents(block);
+    selection.removeAllRanges();
+    selection.addRange(range);
+    block.scrollIntoView({ block: "nearest" });
+  }
   const copyHint = useRef<HTMLParagraphElement>(null);
   useEffect(() => {
     if (state === "failed")
@@ -55,7 +67,19 @@ export default function ExportDialog({
           </DialogDescription>
         </DialogHeader>
         <pre
+          ref={codeBlock}
           tabIndex={0}
+          role="region"
+          onKeyDown={(event) => {
+            if (
+              (event.ctrlKey || event.metaKey) &&
+              !event.altKey &&
+              event.key.toLowerCase() === "a"
+            ) {
+              event.preventDefault();
+              selectCss();
+            }
+          }}
           aria-label="Theme CSS"
           className="max-h-[55dvh] min-h-16 overflow-auto rounded-md border border-border bg-muted p-4 text-xs leading-relaxed text-foreground [@media(max-height:26rem)]:p-2"
         >
@@ -68,11 +92,16 @@ export default function ExportDialog({
             className={state === "failed" ? "text-sm text-muted-foreground" : "sr-only"}
           >
             {state === "failed"
-              ? "Clipboard unavailable. Select the CSS above to copy it manually."
+              ? "Clipboard unavailable. Select CSS, then copy it using your device’s copy command."
               : state === "copied"
                 ? "CSS copied."
                 : null}
           </p>
+          {state === "failed" && (
+            <Button type="button" variant="outline" onClick={selectCss}>
+              Select CSS
+            </Button>
+          )}
           <Button aria-busy={state === "pending"} onClick={copy}>
             {state === "copied" ? <Check className="size-4" /> : <Copy className="size-4" />}
             {state === "copied" ? "Copied" : "Copy CSS"}
