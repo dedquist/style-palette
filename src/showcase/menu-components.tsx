@@ -1,6 +1,7 @@
 import { Link, useRouterState } from '@tanstack/react-router';
 import { useState } from 'react';
-import { ChevronDown, Copy, Filter, Layers, Search, Users } from 'lucide-react';
+import { ExampleSection as Section } from "./code-example";
+import { Filter, Layers, Search, Users } from "lucide-react";
 import { Badge } from '../design-system/components/badge';
 import { Button } from '../design-system/components/button';
 import { ChoiceDialog } from '../design-system/components/choice-dialog';
@@ -12,26 +13,57 @@ import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSepa
 import { Table, TableBody, TableCaption, TableCell, TableEmptyState, TableHead, TableHeader, TableRow } from '../design-system/components/table';
 import { ToggleGroup, ToggleGroupItem } from '../design-system/components/toggle-group';
 
-const lightboxImages: LightboxImage[] = [
-  { src: 'https://picsum.photos/id/1018/1600/900', alt: 'Wide mountain landscape', caption: 'Landscape, 16:9' },
-  { src: 'https://picsum.photos/id/1027/800/1200', alt: 'Portrait of a person', caption: 'Portrait, 2:3' },
-  { src: 'https://picsum.photos/id/1025/1000/1000', alt: 'Dog in a blanket', caption: 'Square, 1:1' },
-  { src: 'https://picsum.photos/id/1043/2400/600', alt: 'Very wide panorama', caption: 'Panorama, 4:1', action: <a href="https://picsum.photos/id/1043/2400/600" target="_blank" rel="noreferrer" className="text-primary underline-offset-4 hover:underline">Open original</a> },
-  { src: 'https://picsum.photos/id/1039/600/1600', alt: 'Tall narrow image', caption: 'Tall, 3:8' },
+const lightboxImages: (LightboxImage & { width: number; height: number })[] = [
+  {
+    src: "/showcase/ridge.svg",
+    width: 1600,
+    height: 900,
+    alt: "Blue ridges at sunset",
+    caption: "Landscape, 16:9",
+  },
+  {
+    src: "/showcase/arch.svg",
+    width: 800,
+    height: 1200,
+    alt: "Green arch in a courtyard",
+    caption: "Portrait, 2:3",
+  },
+  {
+    src: "/showcase/orbit.svg",
+    width: 1000,
+    height: 1000,
+    alt: "Violet planet with a white ring",
+    caption: "Square, 1:1",
+  },
+  {
+    src: "/showcase/shore.svg",
+    width: 2400,
+    height: 600,
+    alt: "Amber sunset over water",
+    caption: "Panorama, 4:1",
+    action: (
+      <a
+        href="/showcase/shore.svg"
+        target="_blank"
+        rel="noreferrer"
+        className="text-primary underline-offset-4 hover:underline"
+      >
+        Open original
+      </a>
+    ),
+  },
+  {
+    src: "/showcase/fold.svg",
+    width: 600,
+    height: 1600,
+    alt: "Folded blue paper",
+    caption: "Tall, 3:8",
+  },
 ];
 function LightboxDemo() {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
-  return <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">{lightboxImages.map((img, i) => <button key={img.src} type="button" onClick={() => { setIndex(i); setOpen(true); }} className="motion-content aspect-square overflow-hidden rounded-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Open ${img.alt}`}><img src={img.src} alt="" className="size-full object-cover" /></button>)}<Lightbox images={lightboxImages} open={open} onOpenChange={setOpen} index={index} onIndexChange={setIndex} showThumbnails /></div>;
-}
-
-function Section({ name, description, children, code }: { name: string; description: string; children: React.ReactNode; code: string }) {
-  const [copied, setCopied] = useState(false);
-  return <section id={name.toLowerCase().replaceAll(' ', '-')} className="scroll-mt-28 border-t border-border py-10">
-    <div className="mb-7"><p className="text-xs font-medium text-primary">@refined/{name.toLowerCase().replaceAll(' ', '-')}</p><h2 className="mt-2 font-display text-2xl font-semibold">{name}</h2><p className="mt-2 max-w-2xl text-sm text-muted-foreground">{description}</p></div>
-    {children}
-    <details className="group mt-6 border-t border-border pt-4"><summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground">View code <ChevronDown className="size-3 transition-transform group-open:rotate-180" /></summary><div className="relative mt-4"><pre className="overflow-x-auto rounded-md bg-muted p-4 pr-12 font-mono text-xs leading-relaxed text-foreground"><code>{code}</code></pre><Button size="icon" variant="ghost" className="absolute right-2 top-2" aria-label="Copy example" onClick={async () => { await navigator.clipboard.writeText(code); setCopied(true); setTimeout(() => setCopied(false), 2000); }}>{copied ? <span className="text-xs">Copied</span> : <Copy className="size-4" />}</Button></div></details>
-  </section>;
+  return <div className="grid grid-cols-3 gap-2 sm:grid-cols-5">{lightboxImages.map((img, i) => <button key={img.src} type="button" onClick={() => { setIndex(i); setOpen(true); }} className="motion-content aspect-square overflow-hidden rounded-md hover:opacity-90 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring" aria-label={`Open ${img.alt}`}><img src={img.src} width={img.width} height={img.height} alt="" loading="lazy" decoding="async" className="size-full object-cover" /></button>)}<Lightbox images={lightboxImages} open={open} onOpenChange={setOpen} index={index} onIndexChange={setIndex} showThumbnails /></div>;
 }
 
 function Specimen({ label, children }: { label: string; children: React.ReactNode }) {
@@ -110,7 +142,7 @@ export function MenuComponents() {
     </Section>
 
     <Section name="Multi-select" description="Several values from a list long enough to search. Picks stay visible as removable chips, then collapse into a count." code={'import { MultiSelect } from "@/design-system/refined-modern-tech";\n<MultiSelect\n  options={options}\n  value={value}\n  onValueChange={setValue}\n  aria-label="Team members"\n  placeholder="Select items"\n  searchPlaceholder="Search"\n  emptyMessage="No matches"\n  selectAllLabel="Select all"\n  clearLabel="Clear"\n  formatOverflow={count => `+${count} more`}\n/>'}>
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <Specimen label="chips collapse after three"><MultiSelect options={areas} value={areasValue} onValueChange={setAreasValue} aria-label="Areas" placeholder="Select areas" /></Specimen>
         <Specimen label="empty, with a count badge"><MultiSelect options={people} value={peopleValue} onValueChange={setPeopleValue} aria-label="People" placeholder="Select people" showCount searchPlaceholder="Search people" /></Specimen>
         <Specimen label="loading"><MultiSelect options={[]} value={loadingValue} onValueChange={setLoadingValue} aria-label="Loading list" loading placeholder="Loading options" /></Specimen>
@@ -139,7 +171,7 @@ export function MenuComponents() {
         <TableHead sortable sortDirection={headDirection('views')} onSort={() => toggleSort('views')}>Views</TableHead>
         <TableHead sortable sortDirection={headDirection('change')} onSort={() => toggleSort('change')}>Change</TableHead>
         <TableHead className="text-right">Status</TableHead>
-      </TableRow></TableHeader><TableBody>{sorted.map(row => <TableRow key={row.name}><TableCell className="font-medium">{row.name}</TableCell><TableCell className="tabular-nums">{row.views.toLocaleString('en-US')}</TableCell><TableCell className={row.change >= 0 ? 'tabular-nums text-primary' : 'tabular-nums text-destructive'}>{row.change >= 0 ? '+' : ''}{row.change.toFixed(1)}%</TableCell><TableCell className="text-right"><Badge variant={row.status === 'live' ? 'secondary' : 'outline'}>{row.status}</Badge></TableCell></TableRow>)}</TableBody></Table>
+      </TableRow></TableHeader><TableBody>{sorted.map(row => <TableRow key={row.name}><TableCell className="font-medium">{row.name}</TableCell><TableCell className="tabular-nums">{row.views.toLocaleString('en-US')}</TableCell><TableCell className={row.change >= 0 ? 'tabular-nums text-primary' : 'tabular-nums text-foreground'}>{row.change >= 0 ? '+' : ''}{row.change.toFixed(1)}%</TableCell><TableCell className="text-right"><Badge variant={row.status === 'live' ? 'secondary' : 'outline'}>{row.status}</Badge></TableCell></TableRow>)}</TableBody></Table>
       <div className="mt-6"><TableEmptyState>No rows match the current filters.</TableEmptyState></div>
     </Section>
 
@@ -155,10 +187,10 @@ export function MenuComponents() {
     </Section>
 
     <Section name="Nav menu" description="Top-level page links with the current page marked, the same in light and dark." code={'import { NavMenu, NavItem } from "@/design-system/refined-modern-tech";\nimport { Link } from "@tanstack/react-router";\n<NavMenu aria-label="Main">\n  <NavItem asChild active={pathname === "/projects"}><Link to="/projects">Projects</Link></NavItem>\n</NavMenu>'}>
-      <div className="grid gap-3 lg:grid-cols-2">
+      <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
         <Specimen label="real links, current page marked"><NavMenu aria-label="Showcase demo"><NavItem asChild active={pathname === '/colors'} size="sm"><Link to="/colors">Colors</Link></NavItem><NavItem asChild active={pathname === '/typography'} size="sm"><Link to="/typography">Typography</Link></NavItem><NavItem asChild active={pathname === '/components'} size="sm"><Link to="/components">Components</Link></NavItem></NavMenu></Specimen>
         <Specimen label="switching the active item"><NavMenu aria-label="Section demo">{([['/colors', 'Overview'], ['/typography', 'Styles'], ['/components', 'Parts'], ['/colors', 'Reports']] as [string, string][]).map(([href, label]) => <NavItem key={label} size="sm" active={nav === href} onClick={() => setNav(href)} href={href}>{label}</NavItem>)}</NavMenu></Specimen>
-        <Specimen label="with counts and icons"><NavMenu aria-label="Views demo"><NavItem active size="sm"><Layers className="size-3.5" aria-hidden="true" /> All items</NavItem><NavItem size="sm"><Users className="size-3.5" aria-hidden="true" /> Members <Badge variant="secondary" className="ml-1">12</Badge></NavItem><NavItem size="sm"><Filter className="size-3.5" aria-hidden="true" /> Filters</NavItem></NavMenu></Specimen>
+        <Specimen label="with counts and icons"><NavMenu aria-label="Views demo" tabIndex={0} className="focus-visible:ring-2 focus-visible:ring-ring"><NavItem active size="sm"><Layers className="size-3.5" aria-hidden="true" /> All items</NavItem><NavItem size="sm"><Users className="size-3.5" aria-hidden="true" /> Members <Badge variant="secondary" className="ml-1">12</Badge></NavItem><NavItem size="sm"><Filter className="size-3.5" aria-hidden="true" /> Filters</NavItem></NavMenu></Specimen>
         <Specimen label="scrolls when space is tight"><div className="w-full max-w-56"><NavMenu aria-label="Scrolling demo">{['Overview', 'Activity', 'Members', 'Settings', 'Billing', 'History'].map((label, index) => <NavItem key={label} size="sm" active={index === 0} href="#">{label}</NavItem>)}</NavMenu></div></Specimen>
         <Specimen label="search field beside the menu"><div className="flex w-full items-center gap-3"><NavMenu aria-label="Pages demo"><NavItem size="sm" active href="#">Pages</NavItem><NavItem size="sm" href="#">Files</NavItem></NavMenu><div className="relative ml-auto min-w-0 flex-1"><Search className="pointer-events-none absolute left-2.5 top-2 size-3.5 text-muted-foreground" aria-hidden="true" /><input aria-label="Find in project" placeholder="Find" className="motion-content h-8 w-full rounded-md border border-input bg-card pl-8 pr-3 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring" /></div></div></Specimen>
       </div>

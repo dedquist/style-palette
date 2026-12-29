@@ -1,3 +1,6 @@
+import { isEditorHost, publicOrigin, showcaseSitemap } from "./showcase/site";
+import { showcaseRobots } from "./showcase/robots";
+import { restrictDocumentScripts } from "./lib/document-scripts";
 import "./lib/error-capture";
 
 import { consumeLastCapturedError } from "./lib/error-capture";
@@ -44,18 +47,55 @@ function isH3SwallowedErrorBody(body: string): boolean {
   }
 }
 
+function withDocumentHeaders(url: URL, response: Response) {
+  if (!response.headers.get("content-type")?.includes("text/html")) return response;
+  const result = new Response(response.body, response);
+  const preview = isEditorHost(url.hostname);
+  if (preview) result.headers.set("X-Robots-Tag", "noindex, nofollow");
+  if (preview || response.status >= 500) {
+    result.headers.set("Cache-Control", "private, no-store");
+    result.headers.set("Referrer-Policy", "no-referrer");
+  }
+  if (import.meta.env.PROD) restrictDocumentScripts(result.headers, url);
+  return result;
+}
+
 export default {
   async fetch(request: Request, env: unknown, ctx: unknown) {
+    const url = new URL(request.url);
     try {
+      const preview = isEditorHost(url.hostname);
+      if (url.pathname === "/robots.txt" && ["GET", "HEAD"].includes(request.method)) {
+        const rules = showcaseRobots(preview ? null : publicOrigin);
+        return new Response(request.method === "HEAD" ? null : rules, {
+          headers: {
+            "Content-Type": "text/plain; charset=utf-8",
+            "Cache-Control": "public, max-age=3600",
+          },
+        });
+      }
+      if (!preview && url.pathname === "/sitemap.xml" && ["GET", "HEAD"].includes(request.method)) {
+        const xml = showcaseSitemap(publicOrigin);
+        if (xml)
+          return new Response(request.method === "HEAD" ? null : xml, {
+            headers: {
+              "Content-Type": "application/xml; charset=utf-8",
+              "Cache-Control": "public, max-age=3600",
+            },
+          });
+      }
       const handler = await getServerEntry();
       const response = await handler.fetch(request, env, ctx);
-      return await normalizeCatastrophicSsrResponse(response);
+      return withDocumentHeaders(url, await normalizeCatastrophicSsrResponse(response));
     } catch (error) {
       console.error(error);
-      return new Response(renderErrorPage(), {
-        status: 500,
-        headers: { "content-type": "text/html; charset=utf-8" },
-      });
+      return withDocumentHeaders(
+        url,
+        new Response(renderErrorPage(), {
+          status: 500,
+          headers: { "content-type": "text/html; charset=utf-8" },
+        }),
+      );
     }
   },
 };

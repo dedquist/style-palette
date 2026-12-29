@@ -1,21 +1,18 @@
-import { createFileRoute } from '@tanstack/react-router';
-import { Check, X } from 'lucide-react';
-import { useEffect, useState } from 'react';
-import { Button } from '../design-system/components/button';
-import { ShowcaseLayout, PageHeading } from '../showcase/layout';
-import { colorTokens, palettes, type Palette } from '../showcase/palettes';
+import { createFileRoute } from "@tanstack/react-router";
+import { Check, X } from "lucide-react";
+import { useEffect, useState } from "react";
+import { Button } from "../design-system/components/button";
+import { PageHeading } from "../showcase/layout";
+import { colorTokens, palettes, type Palette } from "../showcase/palettes";
+import { pageHead } from "../showcase/page-head";
 
-export const Route = createFileRoute('/colors')({
-  head: () => ({
-    meta: [
-      { title: 'Colors — Refined Modern Tech' },
-      { name: 'description', content: 'Explore semantic color tokens and WCAG contrast results across every Refined Modern Tech palette.' },
-      { property: 'og:title', content: 'Colors — Refined Modern Tech' },
-      { property: 'og:description', content: 'Semantic colors and live WCAG contrast results across every palette.' },
-      { property: 'og:type', content: 'website' },
-      { name: 'twitter:card', content: 'summary' },
-    ],
-  }),
+export const Route = createFileRoute("/colors")({
+  head: () =>
+    pageHead(
+      "/colors",
+      "Colors — Refined Modern Tech",
+      "Explore semantic color tokens and WCAG contrast results across every Refined Modern Tech palette.",
+    ),
   component: Colors,
 });
 
@@ -68,6 +65,10 @@ function ratio(foreground: Rgba, background: Rgba) {
 }
 
 function readCssColor(value: string, context: CanvasRenderingContext2D): Rgba {
+  // Invalid fill styles leave the previous canvas color in place.
+  if (!value || (window.CSS?.supports && !CSS.supports("color", value))) {
+    throw new Error("Unsupported contrast token");
+  }
   context.clearRect(0, 0, 1, 1);
   context.fillStyle = value;
   context.fillRect(0, 0, 1, 1);
@@ -75,65 +76,77 @@ function readCssColor(value: string, context: CanvasRenderingContext2D): Rgba {
   return { r, g, b, a: a / 255 };
 }
 
-function runContrastAudit(): AuditResult {
-  const canvas = document.createElement('canvas');
-  canvas.width = 1;
-  canvas.height = 1;
-  const context = canvas.getContext('2d', { willReadFrequently: true });
-  if (!context) return {};
+function runContrastAudit(): AuditResult | null {
+  const root = document.documentElement;
+  const dark = root.classList.contains("dark");
+  const scope = document.createElement("div");
+  try {
+    const canvas = document.createElement("canvas");
+    canvas.width = canvas.height = 1;
+    const context = canvas.getContext("2d", { willReadFrequently: true });
+    if (!context) return null;
 
-  const results: AuditResult = {};
-  // The probe inherits custom properties from <html>, so a lingering `dark`
-  // class would corrupt the light-mode columns. Measure in a known state.
-  const hadDarkClass = document.documentElement.classList.contains('dark');
-  document.documentElement.classList.remove('dark');
-  for (const { palette, mode } of auditColumns) {
-    const scope = document.createElement('div');
-    scope.dataset['palette'] = palette.id;
-    scope.className = mode === 'dark' ? 'dark' : '';
+    // Light samples must not inherit dark tokens from the preview.
+    root.classList.remove("dark");
     scope.hidden = true;
     document.body.appendChild(scope);
-    const styles = getComputedStyle(scope);
-    for (const check of contrastChecks) {
-      const foreground = readCssColor(styles.getPropertyValue(`--${check.foreground}`).trim(), context);
-      const background = readCssColor(styles.getPropertyValue(`--${check.background}`).trim(), context);
-      results[`${palette.id}-${mode}-${check.id}`] = ratio(foreground, background);
+    const results: AuditResult = {};
+    for (const { palette, mode } of auditColumns) {
+      scope.dataset["palette"] = palette.id;
+      scope.classList.toggle("dark", mode === "dark");
+      const styles = getComputedStyle(scope);
+      for (const check of contrastChecks) {
+        const foreground = readCssColor(styles.getPropertyValue(`--${check.foreground}`).trim(), context);
+        const background = readCssColor(styles.getPropertyValue(`--${check.background}`).trim(), context);
+        results[`${palette.id}-${mode}-${check.id}`] = ratio(foreground, background);
+      }
     }
+    return results;
+  } catch {
+    // Canvas pixel reads may be blocked by browser privacy settings.
+    return null;
+  } finally {
     scope.remove();
+    root.classList.toggle("dark", dark);
   }
-  if (hadDarkClass) document.documentElement.classList.add('dark');
-  return results;
 }
 
 function TextStatus({ value }: { value: number }) {
   const label = value >= 7 ? 'AAA' : value >= 4.5 ? 'AA' : 'Fail';
   const passes = value >= 4.5;
-  return <span className={`inline-flex items-center gap-1 text-xs font-semibold ${passes ? 'text-foreground' : 'text-destructive'}`}>{passes ? <Check className="size-3.5" aria-hidden="true" /> : <X className="size-3.5" aria-hidden="true" />}{label}</span>;
+  return <span className="inline-flex items-center gap-1 text-xs font-semibold text-foreground">{passes ? <Check className="size-3.5" aria-hidden="true" /> : <X className="size-3.5 text-destructive" aria-hidden="true" />}{label}</span>;
 }
 
 function ComponentStatus({ value }: { value: number }) {
   const passes = value >= 3;
-  return <span className={`inline-flex items-center gap-1 text-xs font-semibold ${passes ? 'text-foreground' : 'text-destructive'}`}>{passes ? <Check className="size-3.5" aria-hidden="true" /> : <X className="size-3.5" aria-hidden="true" />}{passes ? 'Pass' : 'Fail'}</span>;
+  return <span className="inline-flex items-center gap-1 text-xs font-semibold text-foreground">{passes ? <Check className="size-3.5" aria-hidden="true" /> : <X className="size-3.5 text-destructive" aria-hidden="true" />}{passes ? 'Pass' : 'Fail'}</span>;
 }
 
 function ContrastAudit() {
   const [filter, setFilter] = useState<AuditFilter>('all');
-  const [results, setResults] = useState<AuditResult>({});
+  const [results, setResults] = useState<AuditResult | null>({});
   useEffect(() => { setResults(runContrastAudit()); }, []);
   const visibleChecks = contrastChecks.filter(check => filter === 'all' || check.kind === filter);
 
-  return <section className="mt-16 border-t border-border pt-10" aria-labelledby="contrast-audit-title">
+  return <section className="mt-16 border-t border-border pt-10">
     <div className="flex flex-wrap items-end justify-between gap-5">
       <div className="max-w-2xl">
         <p className="text-xs font-semibold uppercase text-primary">Accessibility check</p>
         <h2 id="contrast-audit-title" className="mt-2 font-display text-2xl font-semibold">WCAG contrast matrix</h2>
         <p className="mt-2 text-sm leading-relaxed text-muted-foreground">Live results from the rendered tokens across every palette and mode. Text uses 4.5:1 for AA and 7:1 for AAA; component boundaries use 3:1.</p>
       </div>
-      <div className="flex rounded-md border border-border bg-card p-1" role="group" aria-label="Filter contrast checks">
+      {results && <div className="flex rounded-md border border-border bg-card p-1 [@media(scripting:none)]:hidden" role="group" aria-label="Filter contrast checks">
         {([['all', 'All'], ['text', 'Text'], ['component', 'Components']] as const).map(([value, label]) => <Button key={value} type="button" size="sm" variant={filter === value ? 'secondary' : 'ghost'} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</Button>)}
-      </div>
+      </div>}
     </div>
-    <div className="mt-8 overflow-x-auto border-y border-border">
+    <noscript>Enable JavaScript to calculate contrast results.</noscript>
+    {results === null ? (
+      <p role="status" className="mt-6 rounded-md border border-border bg-card p-4 text-sm">
+        Contrast results are unavailable in this browser. You can still preview the colors and
+        export the CSS to check the token pairs in another tool.
+      </p>
+    ) : (
+    <div role="region" aria-labelledby="contrast-audit-title" tabIndex={0} className="mt-8 overflow-x-auto [@media(scripting:none)]:hidden border-y border-border focus-visible:ring-2 focus-visible:ring-ring">
       <table className="w-full min-w-[980px] border-collapse text-left">
         <thead>
           <tr className="border-b border-border">
@@ -160,16 +173,17 @@ function ContrastAudit() {
         </tbody>
       </table>
     </div>
+    )}
     <p className="mt-4 text-xs leading-relaxed text-muted-foreground">WCAG 2.x contrast is evaluated for normal text and visual component boundaries. Large text may pass AA at 3:1 even when marked Fail here.</p>
   </section>;
 }
 
 function Colors() {
-  return <ShowcaseLayout>
+  return <>
     <PageHeading eyebrow="Foundations / 01" title="Color with purpose." description="A small set of semantic roles keeps every screen coherent. Change the palette above to watch the whole system shift." />
     <div className="mb-8 flex items-center justify-between border-b border-border pb-4"><h2 className="font-display text-xl font-semibold">Semantic tokens</h2><span className="text-xs text-muted-foreground">Light and dark ready</span></div>
     <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">{colorTokens.map(([token, role]) => <div key={token} className="overflow-hidden rounded-md border border-border bg-card"><div className="flex h-28 items-center justify-center border-b border-border" style={{ backgroundColor: `var(--${token})`, color: token.endsWith('foreground') ? `var(--${token})` : undefined }}><span className="rounded-sm bg-card px-3 py-1 text-xs text-card-foreground shadow-soft">{role}</span></div><div className="p-4"><p className="font-mono text-xs font-semibold text-foreground">--{token}</p><p className="mt-1 text-xs text-muted-foreground">{role}</p></div></div>)}</div>
     <section className="mt-16 border-t border-border pt-8"><h2 className="font-display text-xl font-semibold">Contrast pairs</h2><div className="mt-6 grid gap-4 md:grid-cols-3">{[['primary','primary-foreground','Primary action'],['accent','accent-foreground','Accent surface'],['card','card-foreground','Surface content']].map(([bg, fg, label]) => <div key={bg} className="flex min-h-32 flex-col justify-end rounded-md p-5" style={{ backgroundColor: `var(--${bg})`, color: `var(--${fg})` }}><span className="font-display text-lg font-semibold">{label}</span><span className="mt-1 font-mono text-xs">{bg} / {fg}</span></div>)}</div></section>
     <ContrastAudit />
-  </ShowcaseLayout>;
+  </>;
 }

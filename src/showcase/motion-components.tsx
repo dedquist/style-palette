@@ -14,7 +14,7 @@ import { toast } from '../design-system/components/toast';
 import { Tooltip, TooltipContent, TooltipTrigger } from '../design-system/components/tooltip';
 
 function MotionSection({ name, description, children }: { name: string; description: string; children: React.ReactNode }) {
-  return <section id={name.toLowerCase().replaceAll(' ', '-')} className="scroll-mt-28 border-t border-border py-10"><div className="mb-7"><p className="text-xs font-medium text-primary">@refined/{name.toLowerCase().replaceAll(' ', '-')}</p><h2 className="mt-2 font-display text-2xl font-semibold">{name}</h2><p className="mt-2 max-w-2xl text-sm text-muted-foreground">{description}</p></div>{children}</section>;
+  return <section id={name.toLowerCase().replaceAll(' ', '-')} className="border-t border-border py-10"><div className="mb-7"><p className="text-xs font-medium text-primary">@refined/{name.toLowerCase().replaceAll(' ', '-')}</p><h2 className="mt-2 font-display text-2xl font-semibold">{name}</h2><p className="mt-2 max-w-2xl text-sm text-muted-foreground">{description}</p></div>{children}</section>;
 }
 
 function PanelBody({ side }: { side: string }) {
@@ -31,7 +31,7 @@ export function MotionComponents() {
     </MotionSection>
 
     <MotionSection name="Dialog" description="A centered interruption for short decisions and focused forms.">
-      <Dialog><DialogTrigger asChild><Button>Open dialog</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Invite teammate</DialogTitle><DialogDescription>Send a workspace invitation without leaving the current view.</DialogDescription></DialogHeader><label className="grid gap-2 text-sm font-medium">Email address<Input type="email" placeholder="name@company.com" /></label><DialogFooter><DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose><DialogClose asChild><Button onClick={() => toast.success('Invitation prepared')}>Prepare invite</Button></DialogClose></DialogFooter></DialogContent></Dialog>
+      <Dialog><DialogTrigger asChild><Button>Open dialog</Button></DialogTrigger><DialogContent><DialogHeader><DialogTitle>Invite teammate</DialogTitle><DialogDescription>This demo sends no invitations. Use a fictional address and never enter personal details or passwords.</DialogDescription></DialogHeader><label className="grid gap-2 text-sm font-medium">Email address<Input type="email" autoComplete="off" placeholder="name@example.com" /></label><DialogFooter><DialogClose asChild><Button variant="outline">Cancel</Button></DialogClose><DialogClose asChild><Button onClick={() => toast.success('Demo complete. No invitation sent.')}>Prepare invite</Button></DialogClose></DialogFooter></DialogContent></Dialog>
     </MotionSection>
 
     <MotionSection name="Accordion" description="Expandable content with animated height and a calm rotating indicator.">
@@ -63,7 +63,7 @@ export function MotionComponents() {
     </MotionSection>
 
     <MotionSection name="Progress" description="Smooth determinate progress and a restrained indeterminate state.">
-      <div className="grid max-w-2xl gap-6 sm:grid-cols-2"><div><div className="mb-2 flex justify-between text-sm"><span>Upload progress</span><span className="text-muted-foreground">{progress}%</span></div><Progress value={progress} /><div className="mt-3 flex gap-2"><Button size="sm" variant="outline" onClick={() => setProgress(Math.max(0, progress - 10))}>−10</Button><Button size="sm" variant="outline" onClick={() => setProgress(Math.min(100, progress + 10))}>+10</Button></div></div><div><p className="mb-2 text-sm">Preparing workspace</p><Progress indeterminate aria-label="Preparing workspace" /></div></div>
+      <div className="grid max-w-2xl gap-6 sm:grid-cols-2"><div><div className="mb-2 flex justify-between text-sm"><span>Upload progress</span><span className="text-muted-foreground">{progress}%</span></div><Progress value={progress} aria-label="Upload progress" /><div className="mt-3 flex gap-2"><Button size="sm" variant="outline" onClick={() => setProgress(Math.max(0, progress - 10))}>−10</Button><Button size="sm" variant="outline" onClick={() => setProgress(Math.min(100, progress + 10))}>+10</Button></div></div><div><p className="mb-2 text-sm">Preparing workspace</p><Progress indeterminate aria-label="Preparing workspace" /></div></div>
     </MotionSection>
   </>;
 }
