@@ -1,5 +1,6 @@
 import { hydrateRoot } from "react-dom/client";
 import { renderToString } from "react-dom/server";
+import { ExampleSection } from "./code-example";
 import { ComponentIndex } from "./component-index";
 import { ProjectDemo } from "./project-demo";
 import { act, render, screen, within } from "@testing-library/react";
@@ -108,4 +109,35 @@ it("prevents a native project submission before the local handler is available",
   expect(form.querySelector("noscript")?.textContent).toContain("JavaScript");
   render(<ProjectDemo />);
   expect(screen.getByRole("button", { name: "Try demo" })).toBeEnabled();
+});
+
+it("returns focus to the linked example when Back leaves the target off screen", () => {
+  const { container, unmount } = render(
+    <>
+      <ComponentIndex />
+      <ExampleSection name="Table" description="Example" code="<Table />">
+        <p>Rows</p>
+      </ExampleSection>
+    </>,
+  );
+  const example = container.querySelector<HTMLElement>("#table")!;
+  const scroll = vi.fn();
+  example.scrollIntoView = scroll;
+  vi.spyOn(example, "getBoundingClientRect").mockReturnValue({ top: 9000 } as DOMRect);
+  const original = location.href;
+  try {
+    history.replaceState(null, "", "#table");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    expect(example).toHaveFocus();
+    expect(scroll).toHaveBeenCalledWith({ block: "start" });
+    history.replaceState(null, "", "#unknown");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    expect(scroll).toHaveBeenCalledTimes(1);
+    unmount();
+    history.replaceState(null, "", "#table");
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+    expect(scroll).toHaveBeenCalledTimes(1);
+  } finally {
+    history.replaceState(null, "", original);
+  }
 });

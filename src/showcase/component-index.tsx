@@ -1,4 +1,4 @@
-import { useCallback, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 import { Search } from "lucide-react";
 import { Input } from "../design-system/components/input";
 import { revealKeyboardFocus } from "./reveal-focus";
@@ -44,6 +44,20 @@ export function ComponentIndex() {
   const attachSearch = useCallback((input: HTMLInputElement | null) => {
     if (input?.value) setQuery(input.value);
   }, []);
+  // Back can restore the scroll position of the index link instead of its example.
+  // Limit this to fragment changes, leaving reloads and normal page scrolling alone.
+  useEffect(() => {
+    function revealExample() {
+      const target = document.getElementById(window.location.hash.slice(1));
+      if (!target?.matches("section[data-component-example]")) return;
+      target.focus({ preventScroll: true });
+      const { top } = target.getBoundingClientRect();
+      if (top < 0 || top >= window.innerHeight) target.scrollIntoView({ block: "start" });
+    }
+    window.addEventListener("hashchange", revealExample);
+    return () => window.removeEventListener("hashchange", revealExample);
+  }, []);
+
   const term = normalize(query);
   const results = term ? names.filter((name) => normalize(name).includes(term)) : names;
   const count = term ? `${results.length} of ${names.length}` : names.length;

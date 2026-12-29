@@ -138,3 +138,12 @@ it("keeps all four page destinations in a single initial navigation without scri
     expect(control.closest('[class~="[@media(scripting:none)]:hidden"]')).toBeTruthy();
   }
 });
+
+it("identifies a missing destination without echoing the shared URL", async () => {
+  const page = await renderPage("/gone-example?from=sample");
+  expect(page.title).toBe("Page not found — Refined Modern Tech");
+  expect(page.querySelector('meta[name="robots"]')?.getAttribute("content")).toBe("noindex");
+  expect(page.querySelector('link[rel="canonical"]')).toBeNull();
+  expect(page.querySelectorAll("main")).toHaveLength(1);
+  expect(page.querySelector('main a[href="/"]')).toBeTruthy();
+});
