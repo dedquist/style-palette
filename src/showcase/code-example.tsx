@@ -1,5 +1,5 @@
 import { Check, ChevronDown, Copy } from "lucide-react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { Button } from "../design-system/components/button";
 import { useCopyText } from "./use-copy-text";
 
@@ -28,15 +28,22 @@ export function ExampleSection({
   );
 }
 
-function CodeExample({ name, code }: { name: string; code: string }) {
-  const { state, copy } = useCopyText(code);
-  const status = useRef<HTMLParagraphElement>(null);
+type Sample = { name: string; code: string };
+
+function CodeExample({ name, code }: Sample) {
+  const [open, setOpen] = useState(false);
+  const details = useRef<HTMLDetailsElement>(null);
   useEffect(() => {
-    if (state === "failed") status.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
-  }, [state]);
+    // A reader can expand native details before hydration has attached onToggle.
+    if (details.current?.open) setOpen(true);
+  }, []);
 
   return (
-    <details className="group mt-6 border-t border-border pt-4">
+    <details
+      ref={details}
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+      className="group mt-6 border-t border-border pt-4"
+    >
       <summary className="flex cursor-pointer list-none items-center gap-2 text-xs font-medium text-muted-foreground hover:text-foreground">
         View code<span className="sr-only"> for {name}</span>
         <ChevronDown
@@ -52,29 +59,41 @@ function CodeExample({ name, code }: { name: string; code: string }) {
       >
         <code>{code}</code>
       </pre>
-      <div className="mt-2 flex flex-wrap items-center gap-2">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          aria-busy={state === "pending"}
-          onClick={copy}
-        >
-          {state === "copied" ? (
-            <Check aria-hidden="true" className="size-4" />
-          ) : (
-            <Copy aria-hidden="true" className="size-4" />
-          )}
-          Copy example<span className="sr-only"> for {name}</span>
-        </Button>
-        <p ref={status} role="status" className="text-sm text-muted-foreground">
-          {state === "failed"
-            ? "Clipboard unavailable. Select the code above to copy it manually."
-            : state === "copied"
-              ? "Copied"
-              : null}
-        </p>
-      </div>
+      {open && <CopySample name={name} code={code} />}
     </details>
+  );
+}
+
+function CopySample({ name, code }: Sample) {
+  const { state, copy } = useCopyText(code);
+  const status = useRef<HTMLParagraphElement>(null);
+  useEffect(() => {
+    if (state === "failed") status.current?.scrollIntoView({ block: "nearest", inline: "nearest" });
+  }, [state]);
+
+  return (
+    <div className="mt-2 flex flex-wrap items-center gap-2">
+      <Button
+        type="button"
+        variant="outline"
+        size="sm"
+        aria-busy={state === "pending"}
+        onClick={copy}
+      >
+        {state === "copied" ? (
+          <Check aria-hidden="true" className="size-4" />
+        ) : (
+          <Copy aria-hidden="true" className="size-4" />
+        )}
+        Copy example<span className="sr-only"> for {name}</span>
+      </Button>
+      <p ref={status} role="status" className="text-sm text-muted-foreground">
+        {state === "failed"
+          ? "Clipboard unavailable. Select the code above to copy it manually."
+          : state === "copied"
+            ? "Copied"
+            : null}
+      </p>
+    </div>
   );
 }

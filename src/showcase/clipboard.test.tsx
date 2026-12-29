@@ -1,4 +1,7 @@
-import { render, screen, within } from "@testing-library/react";
+import { hydrateRoot } from "react-dom/client";
+import { renderToString } from "react-dom/server";
+import { ExampleSection } from "./code-example";
+import { act, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { expect, it, vi } from "vitest";
 import { Route } from "../routes/components";
@@ -37,7 +40,7 @@ it("keeps copy feedback local and allows retry without losing keyboard focus", a
   const code = target.getByRole("region", { name: /Button code/ });
   expect(code).toHaveAttribute("tabindex", "0");
   expect(write).not.toHaveBeenCalled();
-  const trigger = target.getByRole("button", { name: "Copy example for Button" });
+  const trigger = await target.findByRole("button", { name: "Copy example for Button" });
   trigger.focus();
   await user.keyboard("{Enter}");
   expect(await target.findByText(/Clipboard unavailable/)).toBeVisible();
@@ -65,4 +68,34 @@ it("selects only the theme CSS after a denied write, including keyboard select-a
   expect(selection.toString()).toBe(css.textContent);
   expect(write).toHaveBeenCalledOnce();
   selection.removeAllRanges();
+});
+
+it("serves the code immediately and attaches copy only for open examples, even before hydration", async () => {
+  const sample = (
+    <ExampleSection name="Button" description="Example" code="<Button />">
+      Demo
+    </ExampleSection>
+  );
+  const root = document.createElement("div");
+  root.innerHTML = renderToString(sample);
+  const details = root.querySelector("details")!;
+  expect(details.querySelector("pre code")?.textContent).toBe("<Button />");
+  expect(details.querySelector("button")).toBeNull();
+  details.open = true;
+  let app: ReturnType<typeof hydrateRoot> | undefined;
+  try {
+    await act(async () => {
+      app = hydrateRoot(root, sample);
+    });
+    expect(details.open).toBe(true);
+    expect(details.querySelector("button")?.textContent).toContain("Copy example");
+    await act(async () => {
+      details.open = false;
+      details.dispatchEvent(new Event("toggle"));
+    });
+    expect(details.querySelector("button")).toBeNull();
+    expect(details.querySelector("pre code")?.textContent).toBe("<Button />");
+  } finally {
+    await act(async () => app?.unmount());
+  }
 });
