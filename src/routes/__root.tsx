@@ -1,12 +1,11 @@
 import { ShowcaseLayout } from "../showcase/layout";
-import { Button, buttonStyles } from "../design-system/components/button";
+import { Button } from "../design-system/components/button";
 import { ButtonLink } from "../design-system/components/button-link";
 import { Toaster } from "../design-system/components/toast";
 import { TooltipProvider } from "../design-system/components/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
-  Link,
   createRootRouteWithContext,
   useRouter,
   HeadContent,
@@ -30,9 +29,8 @@ function NotFoundComponent() {
           The page you're looking for doesn't exist or has been moved.
         </p>
         <div className="mt-6">
-          <Link to="/" className={buttonStyles()}>
-            Go home
-          </Link>
+          {/* Keep Forward working even when the 404 reloads before hydration. */}
+          <ButtonLink href="/">Go home</ButtonLink>
         </div>
       </div>
     </div>
@@ -74,12 +72,13 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  // The homepage has its own index route. Only an unmatched path stops at the root.
-  head: ({ matches }) => ({
+  // A missing child can still have a matched parent. Use the same boundary
+  // flag that TanStack Router uses to render the root not-found outlet.
+  head: ({ match }) => ({
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      ...(matches.length === 1
+      ...(match._notFound
         ? [
             { title: "Page not found — Refined Modern Tech" },
             { name: "robots", content: "noindex" },
