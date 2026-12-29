@@ -87,6 +87,7 @@ export function MultiSelect({
   className,
   ...aria
 }: MultiSelectProps) {
+  const trigger = useRef<HTMLButtonElement>(null);
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const byValue = useMemo(
@@ -150,6 +151,10 @@ export function MultiSelect({
                 disabled={disabled || option.disabled}
                 onClick={(event) => {
                   event.stopPropagation();
+                  // The chip disappears when removed. Keep keyboard focus in this field.
+                  if (event.currentTarget === event.currentTarget.ownerDocument.activeElement) {
+                    trigger.current?.focus();
+                  }
                   toggle(option);
                 }}
                 aria-label={formatRemoveLabel(option.label)}
@@ -179,6 +184,7 @@ export function MultiSelect({
         />
         <PopoverTrigger asChild>
           <button
+            ref={trigger}
             type="button"
             id={aria.id}
             disabled={disabled}

@@ -61,8 +61,8 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
       >
         Skip to content
       </a>
-      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xl">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-5 px-5 md:px-10">
+      <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xl [@media(scripting:none)]:static">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-5 px-5 md:px-10 [@media(scripting:none)]:h-auto [@media(scripting:none)]:flex-wrap [@media(scripting:none)]:gap-2 [@media(scripting:none)]:py-2">
           <Link
             to="/"
             className="flex shrink-0 items-center gap-3 font-display text-lg font-semibold text-foreground"
@@ -78,10 +78,13 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
             </span>
           </Link>
           <div className="hidden h-5 w-px bg-border xl:block" />
-          <NavMenu className="hidden xl:flex" aria-label="Main navigation">
+          <NavMenu
+            className="hidden xl:flex [@media(scripting:none)]:flex [@media(scripting:none)]:flex-wrap [@media(scripting:none)]:overflow-visible"
+            aria-label="Main navigation"
+          >
             {navigation}
           </NavMenu>
-          <div className="ml-auto flex items-center gap-2">
+          <div className="ml-auto flex items-center gap-2 [@media(scripting:none)]:hidden">
             <div className="relative">
               <select
                 aria-label="Color palette"

@@ -123,3 +123,18 @@ it("preserves the tested solid button surfaces on hover for actions and links", 
     expect(control.className).toContain("hover:shadow-");
   }
 });
+
+it("keeps all four page destinations in a single initial navigation without scripts", async () => {
+  const page = await renderPage("/colors");
+  const nav = page.querySelector('header [aria-label="Main navigation"]')!;
+  expect([...nav.querySelectorAll("a")].map((link) => link.getAttribute("href"))).toEqual([
+    "/",
+    "/colors",
+    "/typography",
+    "/components",
+  ]);
+  expect(nav.classList.contains("[@media(scripting:none)]:flex")).toBe(true);
+  for (const control of page.querySelectorAll("header button, header select")) {
+    expect(control.closest('[class~="[@media(scripting:none)]:hidden"]')).toBeTruthy();
+  }
+});

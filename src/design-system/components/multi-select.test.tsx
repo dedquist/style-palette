@@ -126,3 +126,16 @@ it("announces the initial result and keeps the active option valid while navigat
   fireEvent.change(search, { target: { value: "Design" } });
   active("Design");
 });
+
+it("keeps keyboard focus in the field after removing a selected chip", async () => {
+  const { user, trigger, onChange } = setup(["design", "build"]);
+  const remove = screen.getByRole("button", { name: "Remove Design" });
+  remove.focus();
+  await user.keyboard("{Enter}");
+  expect(onChange).toHaveBeenLastCalledWith(["build"]);
+  expect(remove).not.toBeInTheDocument();
+  expect(trigger).toHaveFocus();
+  expect(trigger).toHaveAttribute("aria-expanded", "false");
+  await user.keyboard("{Enter}");
+  expect(screen.getByRole("combobox")).toHaveFocus();
+});
