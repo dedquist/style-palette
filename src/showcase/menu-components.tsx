@@ -9,9 +9,11 @@ import { Lightbox, type LightboxImage } from '../design-system/components/lightb
 import { Checkbox } from '../design-system/components/checkbox';
 import { MultiSelect, type MultiSelectOption } from '../design-system/components/multi-select';
 import { NavItem, NavMenu } from '../design-system/components/nav-menu';
+import { NavBar, NavIconButton, NavIconGroup, NavIcons, type NavBarSize, type NavIconName } from '../design-system/components/nav-icon';
 import { Select, SelectContent, SelectGroup, SelectItem, SelectLabel, SelectSeparator, SelectTrigger, SelectValue } from '../design-system/components/select';
 import { Table, TableBody, TableCaption, TableCell, TableEmptyState, TableHead, TableHeader, TableRow } from '../design-system/components/table';
 import { ToggleGroup, ToggleGroupItem } from '../design-system/components/toggle-group';
+import { ExtraComponents } from './extra-components';
 
 const lightboxImages: (LightboxImage & { width: number; height: number })[] = [
   {
@@ -60,6 +62,17 @@ const lightboxImages: (LightboxImage & { width: number; height: number })[] = [
     caption: "Tall, 3:8",
   },
 ];
+function NavIconsDemo() {
+  const [size, setSize] = useState<NavBarSize>('md');
+  const [picked, setPicked] = useState<NavIconName>('screen');
+  return <div className="grid min-w-0 gap-4">
+    <ToggleGroup type="single" value={size} onValueChange={v => v && setSize(v as NavBarSize)} aria-label="Bar size"><ToggleGroupItem value="sm">Small</ToggleGroupItem><ToggleGroupItem value="md">Medium</ToggleGroupItem><ToggleGroupItem value="lg">Large</ToggleGroupItem></ToggleGroup>
+    <NavBar as="section" aria-label="Navigation icon preview" size={size} className="h-auto min-h-[var(--nav-bar-height)] rounded-lg border"><NavIconGroup aria-label="All icons" className="ml-auto flex-wrap">{(Object.keys(NavIcons) as NavIconName[]).map(name => <NavIconButton key={name} label={name} icon={name} active={picked === name} badge={name === 'notifications'} onClick={() => setPicked(name)} />)}</NavIconGroup></NavBar>
+    <Specimen label="account: icon, initials, photo, Pro ring"><div className="flex flex-wrap items-center gap-3"><NavIconButton label="Log in" icon="logIn" /><NavIconButton label="Account" shape="circle" icon="user" /><NavIconButton label="Account, Anna Lind" shape="circle" initials="AL" /><NavIconButton label="Account, Pro" shape="circle" avatarUrl="/showcase/orbit.svg" ring="pro" /><NavIconButton label="Account, accent" shape="circle" initials="AL" ring="accent" /><NavIconButton label="Menu" icon="menu" /></div></Specimen>
+    <Specimen label="notifications: with and without the red dot"><div className="flex flex-wrap items-center gap-8"><div className="flex items-center gap-3"><NavIconButton label="Notifications, unread" icon="notifications" badge /><span className="text-xs text-muted-foreground">badge — something new</span></div><div className="flex items-center gap-3"><NavIconButton label="Notifications" icon="notifications" /><span className="text-xs text-muted-foreground">no badge — nothing new</span></div></div></Specimen>
+  </div>;
+}
+
 function LightboxDemo() {
   const [open, setOpen] = useState(false);
   const [index, setIndex] = useState(0);
@@ -67,7 +80,7 @@ function LightboxDemo() {
 }
 
 function Specimen({ label, children }: { label: string; children: React.ReactNode }) {
-  return <div className="flex min-h-24 flex-col justify-between gap-4 rounded-md border border-border bg-card p-4"><p className="text-xs text-muted-foreground">{label}</p><div className="flex min-h-10 items-center">{children}</div></div>;
+  return <div className="flex min-w-0 flex-col gap-2 rounded-md border border-border bg-card p-3"><p className="text-xs text-muted-foreground">{label}</p><div className="flex min-h-9 min-w-0 flex-wrap items-center gap-y-2 [&>*]:min-w-0">{children}</div></div>;
 }
 
 const areas: MultiSelectOption[] = [
@@ -129,7 +142,7 @@ export function MenuComponents() {
   const toggleSort = (key: SortKey) => { if (sortKey === key) setSortDir(sortDir === 'asc' ? 'desc' : 'asc'); else { setSortKey(key); setSortDir('asc'); } };
   const headDirection = (key: SortKey) => (sortKey === key ? sortDir : 'none');
 
-  return <>
+  return <><ExtraComponents />
     <Section name="Select" description="One value out of a list, with keyboard search, grouping, and the same sizes as a text field." code={'import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem } from "@/design-system/refined-modern-tech";\n<Select value={sort} onValueChange={setSort}>\n  <SelectTrigger aria-label="Sort by"><SelectValue placeholder="Sort" /></SelectTrigger>\n  <SelectContent>\n    <SelectItem value="recent">Most recent</SelectItem>\n  </SelectContent>\n</Select>'}>
       <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
         <Specimen label="with a placeholder"><Select onValueChange={value => setSort(value)}><SelectTrigger aria-label="Sort items" className="w-full"><SelectValue placeholder="Sort by" /></SelectTrigger><SelectContent><SelectItem value="name">Name</SelectItem><SelectItem value="recent">Most recent</SelectItem><SelectItem value="a-z">Title A–Z</SelectItem></SelectContent></Select></Specimen>
@@ -194,6 +207,9 @@ export function MenuComponents() {
         <Specimen label="scrolls when space is tight"><div className="w-full max-w-56"><NavMenu aria-label="Scrolling demo">{['Overview', 'Activity', 'Members', 'Settings', 'Billing', 'History'].map((label, index) => <NavItem key={label} size="sm" active={index === 0} href="#">{label}</NavItem>)}</NavMenu></div></Specimen>
         <Specimen label="search field beside the menu"><div className="flex w-full items-center gap-3"><NavMenu aria-label="Pages demo"><NavItem size="sm" active href="#">Pages</NavItem><NavItem size="sm" href="#">Files</NavItem></NavMenu><div className="relative ml-auto min-w-0 flex-1"><Search className="pointer-events-none absolute left-2.5 top-2 size-3.5 text-muted-foreground" aria-hidden="true" /><input aria-label="Find in project" placeholder="Find" className="motion-content h-8 w-full rounded-md border border-input bg-card pl-8 pr-3 text-xs outline-none focus-visible:ring-2 focus-visible:ring-ring" /></div></div></Specimen>
       </div>
+    </Section>
+    <Section name="Nav icons" description="Standard square icon buttons for the top bar. One size on NavBar scales the bar and every icon together; each icon can also take its own size. Notifications come in two variants: with the red dot when something is new, without it when nothing is." code={'<NavBar size="md">\n  <NavMenu aria-label="Main">…</NavMenu>\n  <NavIconGroup className="ml-auto" aria-label="Tools">\n    <NavIconButton label="Search" icon="search" />\n    <NavIconButton label="Notifications" icon="notifications" badge />\n    <NavIconButton label="Settings" icon="settings" asChild><Link to="/settings" /></NavIconButton>\n  </NavIconGroup>\n</NavBar>'}>
+      <NavIconsDemo />
     </Section>
     <Section name="Choice dialog" description="A focused dialog for choosing one or several options and confirming. All copy is passed in as props." code={`<ChoiceDialog\n  title="Choose a view"\n  options={[{ value: 'list', label: 'List' }, { value: 'board', label: 'Board' }]}\n  defaultValue={[view]}\n  onConfirm={([next]) => setView(next)}\n  trigger={<Button variant="outline">Change view</Button>}\n/>`}>
       <ChoiceDialogDemo />

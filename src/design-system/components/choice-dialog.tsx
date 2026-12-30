@@ -52,7 +52,7 @@ export function ChoiceDialog({ trigger, open: openProp, onOpenChange, title, des
     {trigger && <DialogTrigger asChild>{trigger}</DialogTrigger>}
     <DialogContent className={cn(layout === 'grid' && 'max-w-2xl', className)}>
       <DialogHeader><DialogTitle>{title}</DialogTitle>{description && <DialogDescription>{description}</DialogDescription>}</DialogHeader>
-      <form onSubmit={(event) => { event.preventDefault(); if (!canConfirm) return; onConfirm(selected); setOpen(false); }} className="grid gap-5">
+      <form onSubmit={(event) => { event.preventDefault(); if (!canConfirm) return; onConfirm(selected); setOpen(false); }} className="grid gap-4">
         <fieldset className={cn('grid max-h-[60vh] gap-2 overflow-y-auto', layout === 'grid' && 'sm:grid-cols-2')}>
           <legend className="sr-only">{title}</legend>
           {options.map((option) => {
@@ -60,7 +60,7 @@ export function ChoiceDialog({ trigger, open: openProp, onOpenChange, title, des
             return <label key={option.value} className={cn('motion-content group relative flex cursor-pointer items-start gap-3 rounded-md border border-border bg-card p-3 hover:bg-muted has-[:focus-visible]:ring-2 has-[:focus-visible]:ring-ring has-[:focus-visible]:ring-offset-2 has-[:focus-visible]:ring-offset-card', checked && 'border-primary bg-primary/5 hover:bg-primary/10', option.disabled && 'cursor-not-allowed opacity-50 hover:bg-card')}>
               <input type={type === 'single' ? 'radio' : 'checkbox'} name={name} value={option.value} checked={checked} disabled={option.disabled} onChange={() => toggle(option.value)} className="peer sr-only" />
               {option.icon && <span className="mt-0.5 text-muted-foreground group-has-[:checked]:text-primary" aria-hidden="true">{option.icon}</span>}
-              <span className="grid flex-1 gap-0.5"><span className="text-sm font-medium text-foreground">{option.label}</span>{option.description && <span className="text-xs leading-relaxed text-muted-foreground">{option.description}</span>}</span>
+              <span className="grid min-w-0 flex-1 gap-0.5 break-words"><span className="text-sm font-medium text-foreground">{option.label}</span>{option.description && <span className="text-xs leading-relaxed text-muted-foreground">{option.description}</span>}</span>
               <span className={cn('motion-fast mt-0.5 flex size-4 shrink-0 items-center justify-center border border-input', type === 'single' ? 'rounded-full' : 'rounded-sm', checked && 'border-primary bg-primary text-primary-foreground')} aria-hidden="true">{checked && <Check className="size-3" />}</span>
             </label>;
           })}

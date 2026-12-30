@@ -4,6 +4,7 @@
 <!-- LOVABLE:END -->
 
 - Keep consumer primitives, shared helpers, and the canonical Tailwind v4 theme under `src/design-system/`; attach copies this self-contained source tree.
+- Keep document base styles and the dark variant in the canonical theme so attached projects inherit the complete visual foundation with one import.
 - Keep preview-only routes and their data outside the consumer barrel; they demonstrate the library without shipping showcase chrome to attached projects.
 - Share Button's CVA styles with ButtonLink so navigation and actions retain identical variants across consumer projects.
 - Use the motion tokens and utilities from the canonical theme; never introduce local durations or easing curves in consumer components.
@@ -16,3 +17,5 @@
 - Keep every user-visible string in a new component a prop with a neutral English default so no project language is baked into the library.
 - Wire every Checkbox to a real label or an accessible name, and use `indeterminate` for a group where only some members are selected.
 - Use ChoiceDialog for a focused pick-and-confirm step (single or multiple); keep inline filters in Select, MultiSelect or ToggleGroup. Why: one confirm pattern across projects.
+- Keep the unread state on NavIconButton as the `badge` boolean — two variants, dot shown only when there is new activity; never a separate component or a hardcoded dot.
+- Let icon rows and specimen content wrap onto new lines instead of overflowing their container; NavBar grows taller via min-height rather than clipping. Why: narrow phone screens must never clip the top bar.

@@ -19,7 +19,7 @@ export const SheetOverlay = forwardRef<ComponentRef<typeof DialogPrimitive.Overl
   return <DialogPrimitive.Overlay ref={ref} className={cn('motion-overlay fixed inset-0 z-50 bg-foreground/40', className)} {...props} />;
 });
 
-const sheetStyles = cva('motion-sheet fixed z-50 flex flex-col gap-5 border-border bg-card p-6 text-card-foreground shadow-soft outline-none', {
+const sheetStyles = cva('motion-sheet fixed z-50 flex flex-col gap-4 border-border bg-card p-4 sm:p-6 text-card-foreground shadow-soft outline-none', {
   variants: {
     side: {
       top: 'inset-x-0 top-0 max-h-[85vh] border-b',
@@ -33,7 +33,7 @@ const sheetStyles = cva('motion-sheet fixed z-50 flex flex-col gap-5 border-bord
 
 export interface SheetContentProps extends ComponentPropsWithoutRef<typeof DialogPrimitive.Content>, VariantProps<typeof sheetStyles> { hideClose?: boolean }
 export const SheetContent = forwardRef<ComponentRef<typeof DialogPrimitive.Content>, SheetContentProps>(function SheetContent({ side = 'right', className, children, hideClose = false, ...props }, ref) {
-  return <DialogPrimitive.Portal><SheetOverlay /><DialogPrimitive.Content ref={ref} data-side={side} className={cn(sheetStyles({ side }), className)} {...props}>{children}{!hideClose && <DialogPrimitive.Close className="motion-content absolute right-4 top-4 inline-flex size-8 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card" aria-label="Close panel"><X className="size-4" aria-hidden="true" /></DialogPrimitive.Close>}</DialogPrimitive.Content></DialogPrimitive.Portal>;
+  return <DialogPrimitive.Portal><SheetOverlay /><DialogPrimitive.Content ref={ref} data-side={side} className={cn(sheetStyles({ side }), className)} {...props}>{children}{!hideClose && <DialogPrimitive.Close className="motion-content absolute right-3 top-3 inline-flex size-11 items-center justify-center rounded-sm text-muted-foreground hover:bg-muted hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-card" aria-label="Close panel"><X className="size-4" aria-hidden="true" /></DialogPrimitive.Close>}</DialogPrimitive.Content></DialogPrimitive.Portal>;
 });
 
 export interface SheetHeaderProps extends HTMLAttributes<HTMLDivElement> {}

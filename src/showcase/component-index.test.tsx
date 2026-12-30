@@ -22,7 +22,7 @@ it("filters the component links, announces the result and restores the list on E
   const navigation = aside.getByRole("navigation", { name: "Components" });
   const links = within(navigation);
   const count = links.getAllByRole("link").length;
-  expect(count).toBe(26);
+  expect(count).toBe(31);
   await user.type(input, "  MuLti  Select ");
   expect(links.getAllByRole("link")).toHaveLength(1);
   expect(links.getByRole("link", { name: "Multi-select" })).toHaveAttribute(
@@ -31,7 +31,7 @@ it("filters the component links, announces the result and restores the list on E
   );
   const status = aside.getByRole("status");
   expect(input).toHaveAttribute("aria-controls", navigation.id);
-  expect(status).toHaveTextContent("1 of 26");
+  expect(status).toHaveTextContent("1 of 31");
   await user.type(input, "z");
   expect(links.queryByRole("link")).toBeNull();
   expect(status).toHaveTextContent("No matches");
@@ -39,7 +39,7 @@ it("filters the component links, announces the result and restores the list on E
   expect(input).toHaveValue("");
   expect(input).toHaveFocus();
   expect(links.getAllByRole("link")).toHaveLength(count);
-  expect(status).toHaveTextContent("26");
+  expect(status).toHaveTextContent("31");
   await user.tab();
   expect(links.getByRole("link", { name: "Button" })).toHaveFocus();
 });
@@ -92,9 +92,9 @@ it("applies a search entered while the server-rendered index is waiting for Java
     expect(input).toHaveFocus();
     expect(input).toHaveValue("button link");
     expect(within(host).getAllByRole("link")).toHaveLength(1);
-    expect(within(host).getByRole("status")).toHaveTextContent("1 of 26");
+    expect(within(host).getByRole("status")).toHaveTextContent("1 of 31");
     await userEvent.keyboard("{Escape}");
-    expect(within(host).getAllByRole("link")).toHaveLength(26);
+    expect(within(host).getAllByRole("link")).toHaveLength(31);
     expect(input).toHaveValue("");
   } finally {
     await act(async () => root?.unmount());

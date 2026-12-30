@@ -3,7 +3,7 @@ import { Slot } from '@radix-ui/react-slot';
 import { cva } from 'class-variance-authority';
 import { cn } from '../lib';
 
-const itemStyles = cva('motion-content inline-flex shrink-0 items-center gap-2 whitespace-nowrap rounded-md font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background', {
+const itemStyles = cva('motion-content inline-flex shrink-0 select-none items-center gap-2 whitespace-nowrap rounded-md font-medium outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background', {
   variants: { active: { true: 'bg-secondary text-foreground', false: 'text-muted-foreground hover:bg-muted hover:text-foreground' }, size: { sm: 'px-2.5 py-1.5 text-xs', md: 'px-3 py-2 text-sm' } },
   defaultVariants: { active: false, size: 'md' },
 });

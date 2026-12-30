@@ -1,8 +1,8 @@
 {
   "meta": {
     "name": "Style Palette",
-    "package": "@ws-0c85c6ec0d681ca902ae/808b6dd1-c31e-4eb1-acb2-ee755afb07f1",
-    "version": "1.7.1",
+    "package": "@ws-630ca587982e6ac79d0b/808b6dd1-c31e-4eb1-acb2-ee755afb07f1",
+    "version": "3.5.0",
     "framework": "react",
     "css_framework": "tailwind",
     "starter_template": "custom_design_system",
@@ -11,28 +11,29 @@
     ],
     "source_type": "local",
     "source_manifest": {
-      "#enrichment": "fd0c0b12c5579bb2de0b35ed45d3e3219b696456c984ad3962615702ebedc0f6",
+      "#enrichment": "46ab0e99fd41d01c3d30ca19975a2585953daed9cd1e822f8793269dcd21c8d0",
       ".dsignore": "2c7d76468c15bc0f1499420154f01ae3",
       ".gitignore": "6d9e901a692b46a83707c245fb03bc91",
       ".lovable/meta.yaml": "8794970d6049858cc148d2b86f7a2b22",
+      ".lovable/plan/button-och-buttonlink-stöd-för-aschild-snabb-navigering-i-ap-2026-10-04.md": "3e56b9d7e93a8882bbfbf104ff91dad9",
       ".lovable/plan/generic-controls-choose-one-searchable-multi-choice-checkbox-2026-09-28.md": "e718351bd0746908dfb88907e3323077",
       ".lovable/plan/kontrastkontroll-för-färgpaletterna-2026-09-28.md": "b9ac0789846efc93ed57b48440359a33",
       ".lovable/plan/plan-rörelsesystem-och-animerade-standardkomponenter-2026-09-28.md": "3ddfda047dcbf530e98555e7947f4273",
       ".lovable/project.json": "51a90576cd97762828b128ea584e5780",
       ".lovable/sources.yaml": "1b62005cb01c2413aacc02b0f9500c65",
-      ".lovable/system.md": "72d48c67880c18f805b2e03b93db472c",
+      ".lovable/system.md": "3d4144c1759fc980f54d31858b789715",
       ".prettierignore": "7279a476f196a2da5f7edd18db568dc6",
       ".prettierrc": "185ef0234746ab738ac1ab6cec5e2bd9",
-      "AGENTS.md": "a0683817e1d0e4dd61553768dec59187",
+      "AGENTS.md": "1bd57d61146d9e53eec14819d84d9e19",
       "README.md": "9651f45364ac3524097a14081cd3a7bc",
       "bunfig.toml": "89115995d9de72fdfc894e16b1e75297",
       "components.json": "30d3d035361ce807021f5c54620962e9",
       "eslint.config.js": "345bdd57e188e0e4525edcd00e5003f5",
       "lovable.toml": "9636c1bf32f9901bfba4eabb92981217",
-      "package.json": "f2d7957b6b7d52090616356c2e3f190a",
+      "package.json": "a864909596bf08394d55cf8dbf4a9a35",
       "public/favicon.ico": "9f504444f85a5af2eef9264b02ae40be",
       "public/robots.txt": "f9dff89adf98833e676de2205921996a",
-      "roadmap.md": "1abf611559b264d729af6cf30010f7ad",
+      "roadmap.md": "dc68d7534f850dcd10830f44aab8e564",
       "src/design-system/assets/fonts/figtree-400.ttf": "6cd7caa972f68304833cd966b9a6e09e",
       "src/design-system/assets/fonts/figtree-500.ttf": "9ea5c3347152a5e77a47c2099174d340",
       "src/design-system/assets/fonts/figtree-600.ttf": "92a7ce5893918522b927b670dc368120",
@@ -41,37 +42,42 @@
       "src/design-system/assets/fonts/outfit-600.ttf": "5d10e86057713398adb241ac22568b12",
       "src/design-system/assets/fonts/outfit-700.ttf": "4fa2a7180a009d0a93eaa11d736aed50",
       "src/design-system/components/accordion.tsx": "6d28df0b36c068056893a9ce17819b55",
-      "src/design-system/components/badge.tsx": "27e7dd75fdf8853854889f55d4f2ad83",
-      "src/design-system/components/button-link.tsx": "43a6e937b884c94dace6e2730bb4cbf3",
-      "src/design-system/components/button.tsx": "5f0ccf53b51d9cb7070e7c3b8e077858",
-      "src/design-system/components/card.tsx": "fe7e1baa2d9f11e9ff9c5c4adf125bb5",
-      "src/design-system/components/checkbox.tsx": "b52ba53f0c002dae06cfbc26cca9cdf1",
+      "src/design-system/components/alert-dialog.tsx": "e3dd8205bfc90842dd11172c6cdc69bf",
+      "src/design-system/components/badge.tsx": "1108d74fe0b57ea334d063c2b02deef3",
+      "src/design-system/components/button-link.tsx": "16ecb631d9d8f227cc0b9bef52ceafcd",
+      "src/design-system/components/button.test.tsx": "7fa21931a7d635a937a9fac2ae77ad45",
+      "src/design-system/components/button.tsx": "d8789d1e8b327d1d8eedddc6f85423c0",
+      "src/design-system/components/card.tsx": "1c19d07a21c02725b6bbeb940ad1848a",
+      "src/design-system/components/checkbox.tsx": "4ff6b9b96e5abd50f93c17cec78230e7",
       "src/design-system/components/choice-dialog.test.tsx": "86a35bd1faa9fb50c428e5bb08beffb0",
-      "src/design-system/components/choice-dialog.tsx": "ebc1aac714ad5d00d179e7049aa6066a",
+      "src/design-system/components/choice-dialog.tsx": "1b8df25cc0ccf9177270d212cc29a98c",
       "src/design-system/components/collapsible.tsx": "3044e7ea91d963490c34634914214f6f",
+      "src/design-system/components/command.tsx": "c54cf7fddc4d0f2f081e50525ebd1ad2",
       "src/design-system/components/dialog.test.tsx": "e08943c22fea078d1f4209a7a4c6d6f5",
-      "src/design-system/components/dialog.tsx": "b09afada7e15bf56e663fda01f985caa",
-      "src/design-system/components/dropdown-menu.tsx": "fdbd3e25adf68358ed62854eaa5e82be",
-      "src/design-system/components/input.tsx": "f27ef4db19cb0d83964ac56f2fcac57a",
+      "src/design-system/components/dialog.tsx": "398d9139814a3bd1b7995cc9606741d1",
+      "src/design-system/components/dropdown-menu.tsx": "14ad0ac70db2be887518ade3cd210baa",
+      "src/design-system/components/input.tsx": "4935876ce837074d4cabbd394c2833dc",
       "src/design-system/components/lightbox.tsx": "a20d26cbf67b0aa2068580c682a60741",
-      "src/design-system/components/multi-select.tsx": "b8ca4209ddebfb4ee7840466e7d6c9be",
-      "src/design-system/components/nav-menu.tsx": "183c54bbd9173d4e41e2cfa7bcf96f07",
-      "src/design-system/components/popover.tsx": "dfbb4b262bf63d1cc5998cbabf78d024",
+      "src/design-system/components/multi-select.tsx": "e2082bef6839b99466fca62a0f1aaf31",
+      "src/design-system/components/nav-icon.test.tsx": "ac404f450dadad99fda4e7769a558851",
+      "src/design-system/components/nav-icon.tsx": "eae37a0bb248bf9f1bfda3882f956483",
+      "src/design-system/components/nav-menu.tsx": "774aa8795f0dd5843ad6bbd76ae92827",
+      "src/design-system/components/popover.tsx": "1f1c506478d9e8b67d14037effc2d589",
       "src/design-system/components/progress.tsx": "a35180316abe999fe513bcebfda5515f",
-      "src/design-system/components/select.tsx": "6a926d369a3aa491b23feeb684514f07",
-      "src/design-system/components/sheet.tsx": "c5fb171d51980fd2197493fadf163d83",
+      "src/design-system/components/select.tsx": "73ba7c15b51c9088a0a569798f6a5f47",
+      "src/design-system/components/sheet.tsx": "14809f352c96a20ddbf3bba4f7a7232f",
       "src/design-system/components/skeleton.tsx": "6adc5949d9b8020fe5cc57a7177fddf5",
-      "src/design-system/components/switch.tsx": "abc4409f50700102691a2261894ee36d",
+      "src/design-system/components/switch.tsx": "47a834252ffa7aacb7be873756b7d47d",
       "src/design-system/components/table.tsx": "6632bbe38304865e97303b4ddb7053e8",
       "src/design-system/components/tabs.tsx": "b1f34e86135be8d1ccd33f58fb574ead",
-      "src/design-system/components/textarea.tsx": "7d5eb52b980e532a5e7e34a6c1dbcd95",
+      "src/design-system/components/textarea.tsx": "a9b7b10552b98abe94cac1c295add9b5",
       "src/design-system/components/toast.tsx": "0c5ecd03147625db7e9fe914a35e5dfc",
-      "src/design-system/components/toggle-group.tsx": "1e1a69628bd420a2be36a6cae366ca31",
-      "src/design-system/components/tooltip.tsx": "ad2603b70ad17eddb72bb8e5f3cb52b1",
+      "src/design-system/components/toggle-group.tsx": "0145a107418fa2cd945159ea9559ca8a",
+      "src/design-system/components/tooltip.tsx": "a466d949d5e52b233d49bbaa02dd8fdb",
       "src/design-system/lib.ts": "68b1b903329d1d880bf000551a84bc6f",
-      "src/design-system/styles/theme.css": "f263e1c0ec0ad0a4a87c38b0e6e81dd5",
+      "src/design-system/styles/theme.css": "cad05fd2bde851f55e7ec62765b806da",
       "src/hooks/use-mobile.tsx": "c0a0bdd4638c391a1dd06ac82074e60b",
-      "src/index.ts": "0a156a3da03dd7dd1084760016efb320",
+      "src/index.ts": "57575847c6497302d03544e84ac30426",
       "src/lib/error-capture.ts": "f630d9686a9a989170f22eff4de7b30d",
       "src/lib/error-page.ts": "8da0ddd7569bac2676b9a5c8edff8a36",
       "src/lib/lovable-error-reporting.ts": "0367e03b7d71917510e4dc1cdae172ec",
@@ -79,18 +85,19 @@
       "src/routeTree.gen.ts": "2dc5e557d4680374df7a86d2e2bb05a7",
       "src/router.tsx": "8f905e713b0eba7fa8148b7995a708c9",
       "src/routes/README.md": "b3a2f259b66fd1a11f54b6d5ac83bf57",
-      "src/routes/__root.tsx": "185221750d8f1f40d7d142d1ccacfd34",
-      "src/routes/colors.tsx": "07c4b45a4736b2b897c306d4374de4d8",
-      "src/routes/components.tsx": "2d8389a3b0933584a8c72fd32d3a9887",
-      "src/routes/index.tsx": "33ac4142215d36c748a1ab1a230f5875",
-      "src/routes/typography.tsx": "d4065f467dee05ab5c124d515787a8eb",
+      "src/routes/__root.tsx": "03156086f11b7799d2d0dda21b073d21",
+      "src/routes/colors.tsx": "08289f8176878cea7f09c86837287289",
+      "src/routes/components.tsx": "b380dc71171e4305e4eb9bec9daee47b",
+      "src/routes/index.tsx": "9054a31b415b48df613d8d6de8985208",
+      "src/routes/typography.tsx": "7bc8eca2ba8ecdc91cd6fba37756ad81",
       "src/server.ts": "c7bbc49bb70e318af618d92775ee0f27",
-      "src/showcase/layout.tsx": "0dbe4885d076191afdaea5a8811a9b77",
-      "src/showcase/menu-components.tsx": "bbf30ddaa2fe4263fff4a6a580497665",
+      "src/showcase/extra-components.tsx": "f834222c9de04b348cc119f4fedb4767",
+      "src/showcase/layout.tsx": "338cbf7ff6ee67c4d253fe70287a86e5",
+      "src/showcase/menu-components.tsx": "4695bec2017eca3f82e2f192bf551ee5",
       "src/showcase/motion-components.tsx": "4f2e69d64bbc4fa032e78c2c64e35bf1",
-      "src/showcase/palettes.ts": "a3965ebc78ce4336d26e54dfb3235a0b",
+      "src/showcase/palettes.ts": "c6fbc76b568d6aba939b4ff648ced190",
       "src/start.ts": "0502f82c58afce5012b4c102e6fe2437",
-      "src/styles.css": "a36a36b6e13d9681c3f3e9915f212e69",
+      "src/styles.css": "16b2925dcd824aea56b281b0d624bcd5",
       "tsconfig.json": "e84e5c7fe88e3c5a4d54f55a816d42c1",
       "vite.config.ts": "d67e8217e5f31b87c276b6357c9aedcf",
       "vitest.config.ts": "3879c01b20aa390dff2df19741c470de",
@@ -186,6 +193,16 @@
         "source": "src/design-system/styles/theme.css"
       },
       {
+        "name": "--pro",
+        "raw": "oklch(0.7 0.13 75)",
+        "source": "src/design-system/styles/theme.css"
+      },
+      {
+        "name": "--pro-foreground",
+        "raw": "oklch(0.2 0.03 70)",
+        "source": "src/design-system/styles/theme.css"
+      },
+      {
         "name": "--palette-cobalt",
         "raw": "oklch(0.54 0.16 259)",
         "source": "src/design-system/styles/theme.css"
@@ -203,6 +220,41 @@
       {
         "name": "--palette-violet",
         "raw": "oklch(0.56 0.15 298)",
+        "source": "src/design-system/styles/theme.css"
+      },
+      {
+        "name": "--palette-porter",
+        "raw": "#7d5a3c",
+        "source": "src/design-system/styles/theme.css"
+      },
+      {
+        "name": "--palette-fjord",
+        "raw": "#2F6468",
+        "source": "src/design-system/styles/theme.css"
+      },
+      {
+        "name": "--palette-mulberry",
+        "raw": "#713D57",
+        "source": "src/design-system/styles/theme.css"
+      },
+      {
+        "name": "--palette-kiln",
+        "raw": "#984F43",
+        "source": "src/design-system/styles/theme.css"
+      },
+      {
+        "name": "--palette-olive",
+        "raw": "#596344",
+        "source": "src/design-system/styles/theme.css"
+      },
+      {
+        "name": "--palette-graphite",
+        "raw": "#42484D",
+        "source": "src/design-system/styles/theme.css"
+      },
+      {
+        "name": "--palette-rose",
+        "raw": "#955A70",
         "source": "src/design-system/styles/theme.css"
       }
     ],
@@ -285,12 +337,12 @@
       },
       {
         "name": "--motion-ease-enter",
-        "raw": "cubic-bezier(0, 0, 0.2, 1)",
+        "raw": "cubic-bezier(0.16, 1, 0.3, 1)",
         "source": "src/design-system/styles/theme.css"
       },
       {
         "name": "--motion-ease-exit",
-        "raw": "cubic-bezier(0.4, 0, 1, 1)",
+        "raw": "cubic-bezier(0.7, 0, 0.84, 0)",
         "source": "src/design-system/styles/theme.css"
       },
       {
@@ -345,9 +397,16 @@
             "sm",
             "md",
             "lg",
-            "icon"
+            "icon",
+            "touch",
+            "icon-touch"
           ],
           "default": "md"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false"
         },
         {
           "name": "loading",
@@ -369,6 +428,13 @@
       "name": "ButtonLink",
       "file": "src/design-system/components/button-link",
       "import_path": "",
+      "props": [
+        {
+          "name": "asChild",
+          "type": "boolean",
+          "default": "false"
+        }
+      ],
       "usage": "Use for navigation that needs button emphasis.",
       "examples": [
         {
@@ -843,6 +909,21 @@
       "antipatterns": [
         "Do not remove semantic behavior, keyboard access, or visible focus."
       ]
+    },
+    {
+      "name": "DropdownMenuRadioGroup",
+      "file": "src/design-system/components/dropdown-menu",
+      "import_path": ""
+    },
+    {
+      "name": "DropdownMenuRadioItem",
+      "file": "src/design-system/components/dropdown-menu",
+      "import_path": ""
+    },
+    {
+      "name": "DropdownMenuItemIndicator",
+      "file": "src/design-system/components/dropdown-menu",
+      "import_path": ""
     },
     {
       "name": "DropdownMenuLabel",
@@ -1730,6 +1811,148 @@
       ]
     },
     {
+      "name": "NavBar",
+      "file": "src/design-system/components/nav-icon",
+      "import_path": "",
+      "props": [
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        }
+      ],
+      "usage": "The top bar itself. One size sets the bar height and the icon box for every NavIconButton inside it.",
+      "examples": [
+        {
+          "label": "Top bar with links and icons",
+          "code": "\u003cNavBar size=\"md\"\u003e\n  \u003cNavMenu aria-label=\"Main\"\u003e…\u003c/NavMenu\u003e\n  \u003cNavIconGroup className=\"ml-auto\" aria-label=\"Tools\"\u003e\n    \u003cNavIconButton label=\"Search\" icon=\"search\" /\u003e\n    \u003cNavIconButton label=\"Notifications\" icon=\"notifications\" badge /\u003e\n  \u003c/NavIconGroup\u003e\n\u003c/NavBar\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not set heights on the icons yourself; pick a size on NavBar.",
+        "Do not put page text links in NavIconGroup; use NavMenu for those."
+      ]
+    },
+    {
+      "name": "NavIconGroup",
+      "file": "src/design-system/components/nav-icon",
+      "import_path": "",
+      "usage": "A row of icon buttons with even spacing, usually pushed to the right of the bar.",
+      "examples": [
+        {
+          "label": "Tools on the right",
+          "code": "\u003cNavIconGroup className=\"ml-auto\" aria-label=\"Tools\"\u003e\n  \u003cNavIconButton label=\"Settings\" icon=\"settings\" /\u003e\n\u003c/NavIconGroup\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not leave out aria-label; screen readers announce the region.",
+        "Do not mix text links into the group; use NavMenu."
+      ]
+    },
+    {
+      "name": "NavIconButton",
+      "file": "src/design-system/components/nav-icon",
+      "import_path": "",
+      "props": [
+        {
+          "name": "label",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "icon",
+          "type": "enum",
+          "values": [
+            "search",
+            "screen",
+            "message",
+            "logIn",
+            "logOut",
+            "user",
+            "settings",
+            "notifications",
+            "home",
+            "help",
+            "lightMode",
+            "darkMode",
+            "menu"
+          ]
+        },
+        {
+          "name": "active",
+          "type": "boolean"
+        },
+        {
+          "name": "size",
+          "type": "enum",
+          "values": [
+            "sm",
+            "md",
+            "lg"
+          ],
+          "default": "md"
+        },
+        {
+          "name": "badge",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "asChild",
+          "type": "boolean"
+        },
+        {
+          "name": "shape",
+          "type": "enum",
+          "values": [
+            "square",
+            "circle"
+          ],
+          "default": "square"
+        },
+        {
+          "name": "avatarUrl",
+          "type": "string"
+        },
+        {
+          "name": "initials",
+          "type": "string",
+          "default": "true"
+        },
+        {
+          "name": "ring",
+          "type": "any",
+          "default": "pro"
+        }
+      ],
+      "usage": "A square icon-only control for the top bar. Notifications have two variants: badge for new activity, no badge when there is nothing new.",
+      "examples": [
+        {
+          "label": "Notifications, both variants",
+          "code": "\u003cNavIconButton label=\"Notifications, unread\" icon=\"notifications\" badge /\u003e\n\u003cNavIconButton label=\"Notifications\" icon=\"notifications\" /\u003e"
+        },
+        {
+          "label": "As a link",
+          "code": "\u003cNavIconButton label=\"Settings\" icon=\"settings\" asChild\u003e\n  \u003cLink to=\"/settings\" /\u003e\n\u003c/NavIconButton\u003e"
+        }
+      ],
+      "antipatterns": [
+        "Do not put text inside the button; use NavItem for text links.",
+        "Do not leave out label; an icon-only control needs an accessible name.",
+        "Do not show the dot when nothing is new; it must mean unread activity."
+      ]
+    },
+    {
+      "name": "NavIcons",
+      "file": "src/design-system/components/nav-icon",
+      "import_path": ""
+    },
+    {
       "name": "ChoiceDialog",
       "file": "src/design-system/components/choice-dialog",
       "import_path": "",
@@ -1805,7 +2028,7 @@
         {
           "name": "className",
           "type": "string",
-          "default": "grid gap-5"
+          "default": "grid gap-4"
         }
       ]
     },
@@ -1899,6 +2122,200 @@
         "Do not use for a single decorative image.",
         "Do not add borders or frames around the image.",
         "Do not use as an inline carousel on the page."
+      ]
+    },
+    {
+      "name": "AlertDialog",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogTrigger",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogContent",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogHeader",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogFooter",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogTitle",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogDescription",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "AlertDialogAction",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": "",
+      "props": [
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "primary",
+            "destructive"
+          ],
+          "default": "destructive"
+        }
+      ]
+    },
+    {
+      "name": "AlertDialogCancel",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": ""
+    },
+    {
+      "name": "ConfirmDialog",
+      "file": "src/design-system/components/alert-dialog",
+      "import_path": "",
+      "props": [
+        {
+          "name": "trigger",
+          "type": "any"
+        },
+        {
+          "name": "open",
+          "type": "boolean"
+        },
+        {
+          "name": "onOpenChange",
+          "type": "function"
+        },
+        {
+          "name": "title",
+          "type": "any",
+          "required": true
+        },
+        {
+          "name": "description",
+          "type": "any"
+        },
+        {
+          "name": "confirmLabel",
+          "type": "string",
+          "default": "Confirm"
+        },
+        {
+          "name": "cancelLabel",
+          "type": "string",
+          "default": "Cancel"
+        },
+        {
+          "name": "confirmWord",
+          "type": "string"
+        },
+        {
+          "name": "confirmWordLabel",
+          "type": "function"
+        },
+        {
+          "name": "variant",
+          "type": "enum",
+          "values": [
+            "primary",
+            "destructive"
+          ],
+          "default": "destructive"
+        },
+        {
+          "name": "onConfirm",
+          "type": "function",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "Command",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandInput",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandList",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandEmpty",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandGroup",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandItem",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandSeparator",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandShortcut",
+      "file": "src/design-system/components/command",
+      "import_path": ""
+    },
+    {
+      "name": "CommandDialog",
+      "file": "src/design-system/components/command",
+      "import_path": "",
+      "props": [
+        {
+          "name": "open",
+          "type": "boolean",
+          "required": true
+        },
+        {
+          "name": "onOpenChange",
+          "type": "function",
+          "required": true
+        },
+        {
+          "name": "title",
+          "type": "string",
+          "default": "Search commands"
+        },
+        {
+          "name": "shortcut",
+          "type": "boolean",
+          "default": "true"
+        },
+        {
+          "name": "children",
+          "type": "any",
+          "default": "No results.",
+          "required": true
+        },
+        {
+          "name": "className",
+          "type": "string",
+          "default": "flex items-center gap-2 border-b border-border px-3"
+        }
       ]
     }
   ]

@@ -1,17 +1,17 @@
 import './design-system/styles/theme.css';
 
 export { cn } from './design-system/lib';
-export { Button, type ButtonProps } from './design-system/components/button';
+export { Button, buttonStyles, type ButtonProps } from './design-system/components/button';
 export { ButtonLink, type ButtonLinkProps } from './design-system/components/button-link';
 export { Input, type InputProps } from './design-system/components/input';
-export { Badge, type BadgeProps } from './design-system/components/badge';
-export { Card, type CardProps } from './design-system/components/card';
+export { Badge, badgeStyles, type BadgeProps } from './design-system/components/badge';
+export { Card, cardStyles, type CardProps } from './design-system/components/card';
 export { Switch, type SwitchProps } from './design-system/components/switch';
 export { Textarea, type TextareaProps } from './design-system/components/textarea';
 export { Accordion, AccordionItem, AccordionTrigger, AccordionContent, type AccordionProps, type AccordionItemProps, type AccordionTriggerProps, type AccordionContentProps } from './design-system/components/accordion';
 export { Collapsible, CollapsibleTrigger, CollapsibleContent, type CollapsibleProps, type CollapsibleTriggerProps, type CollapsibleContentProps } from './design-system/components/collapsible';
 export { Dialog, DialogTrigger, DialogClose, DialogOverlay, DialogContent, DialogHeader, DialogFooter, DialogTitle, DialogDescription, type DialogProps, type DialogTriggerProps, type DialogCloseProps, type DialogOverlayProps, type DialogContentProps, type DialogHeaderProps, type DialogFooterProps, type DialogTitleProps, type DialogDescriptionProps } from './design-system/components/dialog';
-export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, type DropdownMenuProps, type DropdownMenuTriggerProps, type DropdownMenuContentProps, type DropdownMenuItemProps, type DropdownMenuCheckboxItemProps, type DropdownMenuLabelProps, type DropdownMenuSeparatorProps, type DropdownMenuSubProps, type DropdownMenuSubTriggerProps, type DropdownMenuSubContentProps } from './design-system/components/dropdown-menu';
+export { DropdownMenu, DropdownMenuTrigger, DropdownMenuContent, DropdownMenuItem, DropdownMenuCheckboxItem, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuItemIndicator, type DropdownMenuRadioGroupProps, type DropdownMenuRadioItemProps, DropdownMenuLabel, DropdownMenuSeparator, DropdownMenuSub, DropdownMenuSubTrigger, DropdownMenuSubContent, type DropdownMenuProps, type DropdownMenuTriggerProps, type DropdownMenuContentProps, type DropdownMenuItemProps, type DropdownMenuCheckboxItemProps, type DropdownMenuLabelProps, type DropdownMenuSeparatorProps, type DropdownMenuSubProps, type DropdownMenuSubTriggerProps, type DropdownMenuSubContentProps } from './design-system/components/dropdown-menu';
 export { Popover, PopoverTrigger, PopoverAnchor, PopoverContent, type PopoverProps, type PopoverTriggerProps, type PopoverAnchorProps, type PopoverContentProps } from './design-system/components/popover';
 export { Progress, type ProgressProps } from './design-system/components/progress';
 export { Sheet, SheetTrigger, SheetClose, SheetOverlay, SheetContent, SheetHeader, SheetFooter, SheetTitle, SheetDescription, type SheetProps, type SheetTriggerProps, type SheetCloseProps, type SheetOverlayProps, type SheetContentProps, type SheetHeaderProps, type SheetFooterProps, type SheetTitleProps, type SheetDescriptionProps } from './design-system/components/sheet';
@@ -25,5 +25,8 @@ export { Checkbox, type CheckboxProps } from './design-system/components/checkbo
 export { Table, TableHeader, TableBody, TableFooter, TableRow, TableHead, TableCell, TableCaption, TableEmptyState, type TableProps, type TableHeaderProps, type TableBodyProps, type TableFooterProps, type TableRowProps, type TableHeadProps, type TableCellProps, type TableCaptionProps, type TableEmptyStateProps, type TableDensity } from './design-system/components/table';
 export { ToggleGroup, ToggleGroupItem, type ToggleGroupProps, type ToggleGroupItemProps } from './design-system/components/toggle-group';
 export { NavMenu, NavItem, navItemStyles, type NavMenuProps, type NavItemProps } from './design-system/components/nav-menu';
+export { NavBar, NavIconGroup, NavIconButton, NavIcons, type NavBarProps, type NavIconGroupProps, type NavIconButtonProps, type NavIconName, type NavBarSize } from './design-system/components/nav-icon';
 export { ChoiceDialog, type ChoiceDialogProps, type ChoiceDialogOption } from './design-system/components/choice-dialog';
 export { Lightbox, type LightboxProps, type LightboxImage } from './design-system/components/lightbox';
+export { AlertDialog, AlertDialogTrigger, AlertDialogContent, AlertDialogHeader, AlertDialogFooter, AlertDialogTitle, AlertDialogDescription, AlertDialogAction, AlertDialogCancel, ConfirmDialog, type AlertDialogProps, type AlertDialogTriggerProps, type AlertDialogContentProps, type AlertDialogHeaderProps, type AlertDialogFooterProps, type AlertDialogTitleProps, type AlertDialogDescriptionProps, type AlertDialogActionProps, type AlertDialogCancelProps, type ConfirmDialogProps } from './design-system/components/alert-dialog';
+export { Command, CommandInput, CommandList, CommandEmpty, CommandGroup, CommandItem, CommandSeparator, CommandShortcut, CommandDialog, type CommandProps, type CommandInputProps, type CommandListProps, type CommandEmptyProps, type CommandGroupProps, type CommandItemProps, type CommandSeparatorProps, type CommandShortcutProps, type CommandDialogProps } from './design-system/components/command';

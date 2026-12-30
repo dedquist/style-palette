@@ -25,10 +25,19 @@ Apply with any color utility: `bg-<name>`, `text-<name>`, `border-<name>`, `ring
 | `destructive-foreground` | `--destructive-foreground` |
 | `border` | `--border` |
 | `input` | `--input` |
+| `pro` | `--pro` |
+| `pro-foreground` | `--pro-foreground` |
 | `palette-cobalt` | `--palette-cobalt` |
 | `palette-emerald` | `--palette-emerald` |
 | `palette-amber` | `--palette-amber` |
 | `palette-violet` | `--palette-violet` |
+| `palette-porter` | `--palette-porter` |
+| `palette-fjord` | `--palette-fjord` |
+| `palette-mulberry` | `--palette-mulberry` |
+| `palette-kiln` | `--palette-kiln` |
+| `palette-olive` | `--palette-olive` |
+| `palette-graphite` | `--palette-graphite` |
+| `palette-rose` | `--palette-rose` |
 
 ## Typography
 

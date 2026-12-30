@@ -237,7 +237,7 @@ export function MultiSelect({
               placeholder={searchPlaceholder}
               value={query}
               onValueChange={setQuery}
-              className="motion-fast h-9 w-full bg-transparent pl-9 pr-3 text-sm outline-none focus-visible:outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/60"
+              className="motion-fast h-9 w-full bg-transparent pl-9 pr-3 text-base md:text-sm outline-none focus-visible:outline-none focus-visible:inset-ring-2 focus-visible:inset-ring-ring/60"
             />
           </div>
           <CommandList

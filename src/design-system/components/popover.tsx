@@ -33,10 +33,12 @@ export const PopoverContent = forwardRef<
     <PopoverPrimitive.Portal>
       <PopoverPrimitive.Content
         ref={ref}
+        collisionPadding={8}
+        hideWhenDetached
         align={align}
         sideOffset={sideOffset}
         className={cn(
-          "motion-popover z-50 w-72 rounded-md border border-border bg-card p-4 text-card-foreground shadow-soft outline-none",
+          "motion-popover z-50 w-72 max-w-[var(--radix-popover-content-available-width)] rounded-md border border-border bg-card p-4 text-card-foreground shadow-soft outline-none",
           className,
         )}
         {...props}

@@ -1,8 +1,22 @@
 import { useState } from "react";
 import { fireEvent, render, screen, within } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-import { expect, it, vi } from "vitest";
+import { afterEach, expect, it, vi } from "vitest";
 import { MultiSelect, type MultiSelectProps } from "./multi-select";
+
+afterEach(() => vi.restoreAllMocks());
+
+// Radix hides a detached popover. jsdom has no layout, so supply a visible trigger.
+function visibleTrigger() {
+  vi.spyOn(document.documentElement, "clientWidth", "get").mockReturnValue(390);
+  vi.spyOn(document.documentElement, "clientHeight", "get").mockReturnValue(844);
+  const trigger = screen.getByRole("button", { name: "Teams" });
+  vi.spyOn(trigger, "getBoundingClientRect").mockReturnValue({
+    x: 24, y: 100, left: 24, top: 100, width: 240, height: 44, right: 264, bottom: 144,
+    toJSON: () => ({}),
+  });
+  return trigger;
+}
 
 function setup(initial: string[], props: Partial<MultiSelectProps> = {}) {
   const onChange = vi.fn();
@@ -32,7 +46,7 @@ function setup(initial: string[], props: Partial<MultiSelectProps> = {}) {
     );
   }
   render(<Field />);
-  return { user, onChange, trigger: screen.getByRole("button", { name: "Teams" }) };
+  return { user, onChange, trigger: visibleTrigger() };
 }
 
 it("links the label and validation state to the trigger and names the search controls", async () => {
@@ -208,7 +222,7 @@ it("hides stale options during refresh, retaining the search and previous chips"
   );
   const ui = render(picker(true));
   expect(screen.getByRole("button", { name: "Remove Design" })).toBeVisible();
-  await user.click(screen.getByRole("button", { name: "Teams" }));
+  await user.click(visibleTrigger());
   const search = screen.getByRole("combobox");
   await user.type(search, "dev");
   expect(screen.queryByRole("option")).toBeNull();
