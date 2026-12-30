@@ -5,7 +5,7 @@ import { Check, ChevronDown, ChevronUp } from 'lucide-react';
 import { cn } from '../lib';
 
 const triggerStyles = cva('motion-content inline-flex w-full items-center justify-between gap-2 whitespace-nowrap rounded-md border border-input bg-card px-3 text-left text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:cursor-not-allowed disabled:opacity-40 data-[placeholder]:text-muted-foreground', {
-  variants: { size: { sm: 'h-8 px-2.5 text-xs', md: 'h-10 px-3 text-sm', lg: 'h-12 px-4 text-base' } },
+  variants: { size: { sm: 'h-8 px-2.5 text-xs', md: 'h-10 px-3 text-base md:text-sm', lg: 'h-12 px-4 text-base' } },
   defaultVariants: { size: 'md' },
 });
 
@@ -25,7 +25,7 @@ export const SelectValue = forwardRef<ComponentRef<typeof SelectPrimitive.Value>
 
 export interface SelectContentProps extends ComponentPropsWithoutRef<typeof SelectPrimitive.Content> {}
 export const SelectContent = forwardRef<ComponentRef<typeof SelectPrimitive.Content>, SelectContentProps>(function SelectContent({ className, children, position = 'popper', ...props }, ref) {
-  return <SelectPrimitive.Portal><SelectPrimitive.Content ref={ref} position={position} className={cn('motion-popover relative z-50 max-h-72 min-w-[8rem] overflow-hidden rounded-md border border-border bg-card text-card-foreground shadow-soft outline-none', className)} {...props}>
+  return <SelectPrimitive.Portal><SelectPrimitive.Content ref={ref} position={position} collisionPadding={8} hideWhenDetached={position === 'popper'} className={cn('motion-popover relative z-50 max-h-72 min-w-[8rem] overflow-hidden rounded-md border border-border bg-card text-card-foreground shadow-soft outline-none', className)} {...props}>
     <SelectPrimitive.ScrollUpButton className="flex h-6 items-center justify-center text-muted-foreground disabled:hidden"><ChevronUp className="size-3.5" /></SelectPrimitive.ScrollUpButton>
     <SelectPrimitive.Viewport className={cn('p-1', position === 'popper' && 'w-full min-w-[var(--radix-select-trigger-width)]')}>{children}</SelectPrimitive.Viewport>
     <SelectPrimitive.ScrollDownButton className="flex h-6 items-center justify-center text-muted-foreground disabled:hidden"><ChevronDown className="size-3.5" /></SelectPrimitive.ScrollDownButton>

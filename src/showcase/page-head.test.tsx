@@ -59,7 +59,8 @@ it("uses single navigation links and labels the scrollable table and upload mete
 it("serves local lightbox examples and explains form behavior where visitors type", async () => {
   const page = await renderPage("/components");
   const images = [...page.querySelectorAll('img[src^="/showcase/"]')];
-  expect(images).toHaveLength(5);
+  expect(images).toHaveLength(6);
+  expect(page.querySelector("[data-nav-avatar]")?.getAttribute("src")).toBe("/showcase/orbit.svg");
   for (const image of images) {
     expect(Number(image.getAttribute("width"))).toBeGreaterThan(0);
     expect(Number(image.getAttribute("height"))).toBeGreaterThan(0);
@@ -96,10 +97,10 @@ it("keeps the compact sample navigation keyboard-scrollable", async () => {
   expect(page.querySelector('[aria-label="Views demo"][tabindex="0"]')).toBeTruthy();
 });
 
-it("keeps one scroll offset for keyboard focus and all 26 server-rendered component targets", async () => {
+it("keeps one scroll offset for keyboard focus and all 31 server-rendered component targets", async () => {
   const page = await renderPage("/components");
   const links = page.querySelectorAll('nav[aria-label="Components"] a[href^="#"]');
-  expect(links).toHaveLength(26);
+  expect(links).toHaveLength(31);
   expect(new Set([...links].map((link) => link.getAttribute("href"))).size).toBe(links.length);
   for (const link of links) {
     const targets = page.querySelectorAll(link.getAttribute("href")!);

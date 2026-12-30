@@ -14,5 +14,5 @@ export const TooltipTrigger = forwardRef<ComponentRef<typeof TooltipPrimitive.Tr
 
 export interface TooltipContentProps extends ComponentPropsWithoutRef<typeof TooltipPrimitive.Content> {}
 export const TooltipContent = forwardRef<ComponentRef<typeof TooltipPrimitive.Content>, TooltipContentProps>(function TooltipContent({ className, sideOffset = 6, ...props }, ref) {
-  return <TooltipPrimitive.Portal><TooltipPrimitive.Content ref={ref} sideOffset={sideOffset} className={cn('motion-popover z-50 max-w-64 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground shadow-soft outline-none', className)} {...props} /></TooltipPrimitive.Portal>;
+  return <TooltipPrimitive.Portal><TooltipPrimitive.Content ref={ref} collisionPadding={8} hideWhenDetached sideOffset={sideOffset} className={cn('motion-popover z-50 max-w-64 rounded-md bg-primary px-3 py-1.5 text-xs font-medium text-primary-foreground shadow-soft outline-none', className)} {...props} /></TooltipPrimitive.Portal>;
 });

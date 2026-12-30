@@ -54,7 +54,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
     setMenu(false);
   }, [pathname]);
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-dvh bg-background text-foreground">
       <a
         href="#showcase-main"
         className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:rounded-md focus:bg-background focus:px-4 focus:py-2 focus:text-foreground"
@@ -62,7 +62,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
         Skip to content
       </a>
       <header className="sticky top-0 z-30 border-b border-border bg-background/95 backdrop-blur-xl [@media(scripting:none)]:static">
-        <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-5 px-5 md:px-10 [@media(scripting:none)]:h-auto [@media(scripting:none)]:flex-wrap [@media(scripting:none)]:gap-2 [@media(scripting:none)]:py-2">
+        <div className="mx-auto flex h-16 max-w-[1440px] items-center gap-3 px-3 sm:gap-5 sm:px-5 md:px-10 [@media(scripting:none)]:h-auto [@media(scripting:none)]:flex-wrap [@media(scripting:none)]:gap-2 [@media(scripting:none)]:py-2">
           <Link
             to="/"
             className="flex shrink-0 items-center gap-3 font-display text-lg font-semibold text-foreground"
@@ -84,13 +84,13 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
           >
             {navigation}
           </NavMenu>
-          <div className="ml-auto flex items-center gap-2 [@media(scripting:none)]:hidden">
-            <div className="relative">
+          <div className="ml-auto flex min-w-0 items-center gap-1 sm:gap-2 [@media(scripting:none)]:hidden">
+            <div className="relative min-w-0">
               <select
                 aria-label="Color palette"
                 value={palette}
                 onChange={(e) => setPalette(e.target.value as Palette)}
-                className="h-9 appearance-none rounded-md border border-input bg-card pl-3 pr-8 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-9 max-w-full appearance-none rounded-md border border-input bg-card pl-3 pr-8 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 {palettes.map((p) => (
                   <option key={p.id} value={p.id}>
@@ -105,7 +105,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
                 aria-label="Motion level"
                 value={motion}
                 onChange={(e) => setMotion(e.target.value as MotionLevel)}
-                className="h-9 appearance-none rounded-md border border-input bg-card pl-3 pr-8 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-9 max-w-full appearance-none rounded-md border border-input bg-card pl-3 pr-8 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="subtle">Subtle motion</option>
                 <option value="expressive">Expressive motion</option>
@@ -118,7 +118,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
                 aria-label="Motion speed"
                 value={motionSpeed}
                 onChange={(e) => setMotionSpeed(e.target.value as MotionSpeed)}
-                className="h-9 appearance-none rounded-md border border-input bg-card pl-3 pr-8 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="h-9 max-w-full appearance-none rounded-md border border-input bg-card pl-3 pr-8 text-xs font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="slow">Slow</option>
                 <option value="normal">Normal</option>
@@ -211,7 +211,7 @@ export function ShowcaseLayout({ children }: { children: ReactNode }) {
       <main
         id="showcase-main"
         tabIndex={-1}
-        className="mx-auto max-w-[1440px] px-5 pb-24 pt-12 md:px-10 md:pt-16"
+        className="mx-auto max-w-[1440px] px-3 pb-24 pt-12 sm:px-5 md:px-10 md:pt-16"
       >
         {children}
       </main>
