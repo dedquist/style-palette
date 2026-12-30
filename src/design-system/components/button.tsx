@@ -1,4 +1,4 @@
-import { forwardRef, type ButtonHTMLAttributes } from 'react';
+import { cloneElement, forwardRef, isValidElement, type ButtonHTMLAttributes, type HTMLAttributes, type KeyboardEvent, type SyntheticEvent } from 'react';
 import { Slot } from '@radix-ui/react-slot';
 import { cva, type VariantProps } from 'class-variance-authority';
 import { cn } from '../lib';
@@ -13,11 +13,35 @@ export interface ButtonProps extends ButtonHTMLAttributes<HTMLButtonElement>, Va
   asChild?: boolean;
   loading?: boolean;
 }
+function blockActivation(event: SyntheticEvent) {
+  event.preventDefault();
+  event.stopPropagation();
+}
+
+function blockActivationKey(event: KeyboardEvent) {
+  if (event.key === 'Enter' || event.key === ' ') blockActivation(event);
+}
+
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button({ className, variant, size, asChild = false, loading, disabled, children, ...props }, ref) {
   const classes = cn(buttonStyles({ variant, size }), className);
   if (asChild) {
     const inactive = disabled || loading;
-    return <Slot ref={ref} className={classes} aria-busy={loading || undefined} aria-disabled={inactive || undefined} tabIndex={inactive ? -1 : undefined} {...props}>{children}</Slot>;
+    if (inactive && isValidElement<HTMLAttributes<HTMLElement>>(children)) {
+      // Slot gives child props precedence and composes child handlers first.
+      // Guard at capture time, including a link that already has focus.
+      const child = cloneElement(children, {
+        'aria-busy': loading || undefined,
+        'aria-disabled': true,
+        tabIndex: -1,
+        onClickCapture: blockActivation,
+        onAuxClickCapture: blockActivation,
+        onKeyDownCapture: blockActivationKey,
+        onKeyUpCapture: blockActivationKey,
+      });
+      return <Slot ref={ref} className={classes} {...props} onClickCapture={undefined}
+        onAuxClickCapture={undefined} onKeyDownCapture={undefined} onKeyUpCapture={undefined}>{child}</Slot>;
+    }
+    return <Slot ref={ref} className={classes} {...props}>{children}</Slot>;
   }
   return <button ref={ref} className={classes} disabled={disabled || loading} aria-busy={loading || undefined} {...props}>{loading && <span className="motion-spin size-3.5 rounded-full border-2 border-current border-t-transparent" aria-hidden="true" />}{children}</button>;
 });

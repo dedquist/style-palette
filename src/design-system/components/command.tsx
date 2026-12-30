@@ -1,4 +1,4 @@
-import { forwardRef, useEffect, type ComponentPropsWithoutRef, type ComponentRef, type HTMLAttributes } from 'react';
+import { forwardRef, useEffect, useRef, type ComponentPropsWithoutRef, type ComponentRef, type HTMLAttributes } from 'react';
 import { Command as CommandPrimitive } from 'cmdk';
 import * as DialogPrimitive from '@radix-ui/react-dialog';
 import { Search } from 'lucide-react';
@@ -45,6 +45,11 @@ export function CommandShortcut({ className, ...props }: CommandShortcutProps) {
   return <kbd className={cn('ml-auto font-sans text-xs tracking-wide text-muted-foreground', className)} {...props} />;
 }
 
+function activeControl() {
+  const current = document.activeElement;
+  return current instanceof HTMLElement ? current : null;
+}
+
 /** Command palette in a dialog. Opens with Ctrl+K / Cmd+K when `shortcut` is true (default). */
 export interface CommandDialogProps {
   open: boolean;
@@ -55,11 +60,28 @@ export interface CommandDialogProps {
   className?: string;
 }
 export function CommandDialog({ open, onOpenChange, title = 'Search commands', shortcut = true, children, className }: CommandDialogProps) {
+  const returnFocus = useRef<HTMLElement | null>(null);
   useEffect(() => {
     if (!shortcut) return;
-    const onKey = (e: KeyboardEvent) => { if (e.key.toLowerCase() === 'k' && (e.metaKey || e.ctrlKey)) { e.preventDefault(); onOpenChange(!open); } };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key.toLowerCase() !== 'k' || !(e.metaKey || e.ctrlKey)) return;
+      e.preventDefault();
+      // cmdk can move focus from another command input before Radix mounts.
+      if (!open) returnFocus.current = activeControl();
+      onOpenChange(!open);
+    };
     window.addEventListener('keydown', onKey);
     return () => window.removeEventListener('keydown', onKey);
   }, [open, onOpenChange, shortcut]);
-  return <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}><DialogPrimitive.Portal><DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-foreground/40" /><DialogPrimitive.Content aria-describedby={undefined} className={cn('fixed left-1/2 top-[15vh] z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border border-border bg-card shadow-soft outline-none', className)}><DialogPrimitive.Title className="sr-only">{title}</DialogPrimitive.Title><Command>{children}</Command></DialogPrimitive.Content></DialogPrimitive.Portal></DialogPrimitive.Root>;
+  return <DialogPrimitive.Root open={open} onOpenChange={onOpenChange}><DialogPrimitive.Portal><DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-foreground/40" /><DialogPrimitive.Content
+    aria-describedby={undefined}
+    onOpenAutoFocus={() => { returnFocus.current = activeControl(); }}
+    onCloseAutoFocus={(event) => {
+      event.preventDefault();
+      const target = returnFocus.current;
+      returnFocus.current = null;
+      // A command may already have moved focus to a new view or dialog.
+      if (document.activeElement === document.body && target?.isConnected) target.focus({ preventScroll: true });
+    }}
+    className={cn('fixed left-1/2 top-[15vh] z-50 w-[calc(100vw-2rem)] max-w-lg -translate-x-1/2 overflow-hidden rounded-lg border border-border bg-card shadow-soft outline-none', className)}><DialogPrimitive.Title className="sr-only">{title}</DialogPrimitive.Title><Command>{children}</Command></DialogPrimitive.Content></DialogPrimitive.Portal></DialogPrimitive.Root>;
 }

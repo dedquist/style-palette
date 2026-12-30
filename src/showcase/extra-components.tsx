@@ -24,7 +24,7 @@ export function ExtraComponents() {
       <DropdownMenu><DropdownMenuTrigger asChild><Button variant="outline" size="touch"><Icon className="size-4" />Theme</Button></DropdownMenuTrigger><DropdownMenuContent><DropdownMenuLabel>Appearance</DropdownMenuLabel><DropdownMenuRadioGroup value={mode} onValueChange={setMode}><DropdownMenuRadioItem value="light">Light</DropdownMenuRadioItem><DropdownMenuRadioItem value="dark">Dark</DropdownMenuRadioItem><DropdownMenuRadioItem value="system">Follow system</DropdownMenuRadioItem></DropdownMenuRadioGroup></DropdownMenuContent></DropdownMenu>
     </Box>
     <Box id="command" name="Command" description="Keyboard-driven quick search. Press Ctrl+K / Cmd+K. Results update instantly, without animation.">
-      <Button variant="outline" size="touch" onClick={() => setOpen(true)}>Open quick search <kbd className="text-xs text-muted-foreground">Ctrl K</kbd></Button>
+      <Button variant="outline" size="touch" onClick={(event) => { event.currentTarget.focus({ preventScroll: true }); setOpen(true); }}>Open quick search <kbd className="text-xs text-muted-foreground">Ctrl K</kbd></Button>
       {picked && <p role="status" className="self-center text-sm text-muted-foreground">Picked: {picked}</p>}
       <CommandDialog open={open} onOpenChange={setOpen}><Items onPick={(v) => { setPicked(v); setOpen(false); }} /></CommandDialog>
       <div className="w-full max-w-md rounded-lg border border-border"><Command><Items onPick={setPicked} /></Command></div>

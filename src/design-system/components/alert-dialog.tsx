@@ -1,4 +1,4 @@
-import { forwardRef, useId, useState, type ComponentPropsWithoutRef, type ComponentRef, type HTMLAttributes, type ReactNode } from 'react';
+import { forwardRef, useEffect, useId, useState, type ComponentPropsWithoutRef, type ComponentRef, type HTMLAttributes, type ReactNode } from 'react';
 import * as AlertPrimitive from '@radix-ui/react-alert-dialog';
 import { cn } from '../lib';
 import { buttonStyles } from './button';
@@ -50,6 +50,10 @@ export interface ConfirmDialogProps {
 }
 export function ConfirmDialog({ trigger, open, onOpenChange, title, description, confirmLabel = 'Confirm', cancelLabel = 'Cancel', confirmWord, confirmWordLabel = (w) => <>Type <strong className="font-semibold text-foreground">{w}</strong> to confirm</>, variant = 'destructive', onConfirm }: ConfirmDialogProps) {
   const [typed, setTyped] = useState('');
+  // Radix does not emit onOpenChange when a controlled parent closes us.
+  useEffect(() => {
+    if (open === false) setTyped('');
+  }, [open]);
   const id = useId();
   const locked = !!confirmWord && typed.trim() !== confirmWord;
   return <AlertDialog {...(open !== undefined ? { open } : {})} onOpenChange={(o) => { if (!o) setTyped(''); onOpenChange?.(o); }}>
