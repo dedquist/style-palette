@@ -64,6 +64,22 @@ it("links the label and validation state to the trigger and names the search con
   expect(trigger).toHaveFocus();
 });
 
+it("bounds the popup to the space on its side of the trigger and scrolls only the results", async () => {
+  const { user, trigger, onChange } = setup([], {
+    options: Array.from({ length: 20 }, (_, n) => ({ value: String(n), label: `Team ${n}` })),
+  });
+  await user.click(trigger);
+  const popup = screen.getByRole("dialog", { name: "Teams" });
+  // jsdom has no layout. Check the contract with Radix's collision measurements here.
+  expect(popup).toHaveClass("max-h-[var(--radix-popover-content-available-height)]");
+  const results = within(popup).getByRole("listbox");
+  expect(results).toHaveClass("overflow-y-auto");
+  expect(results).not.toContainElement(within(popup).getByRole("combobox"));
+  expect(results).not.toContainElement(within(popup).getByRole("button", { name: "Select all" }));
+  await user.keyboard("{End}{Enter}");
+  expect(onChange).toHaveBeenLastCalledWith(["19"]);
+});
+
 it("keeps checked values independent from the highlighted search result", async () => {
   const { user, onChange, trigger } = setup(["design"]);
   await user.click(trigger);

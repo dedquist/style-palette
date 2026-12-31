@@ -13,6 +13,26 @@ function Items({ onPick }: { onPick: (v: string) => void }) {
   return <><CommandInput placeholder="Search…" /><CommandList><CommandEmpty /><CommandGroup heading="Pages"><CommandItem onSelect={() => onPick('Documents')}><FileText />Documents</CommandItem><CommandItem onSelect={() => onPick('Settings')}><Settings />Settings<CommandShortcut>⌘,</CommandShortcut></CommandItem></CommandGroup><CommandSeparator /><CommandGroup heading="Theme"><CommandItem onSelect={() => onPick('Light')}><Sun />Light mode</CommandItem><CommandItem onSelect={() => onPick('Dark')}><Moon />Dark mode</CommandItem></CommandGroup></CommandList></>;
 }
 
+function InlineCommands({ onPick }: { onPick: (v: string) => void }) {
+  // cmdk scrolls the highlighted row into view on mount. Leave this demo idle
+  // until someone uses it, so hydration cannot pull another example offscreen.
+  const [highlight, setHighlight] = useState<string>();
+  return (
+    <Command
+      label="Quick search"
+      value={highlight ?? "__idle__"}
+      onValueChange={setHighlight}
+      onFocus={() => setHighlight((current) => current ?? "Documents")}
+      onKeyDown={(event) => {
+        // The dialog owns Ctrl+K here. Do not also move the inline selection up.
+        if (event.ctrlKey && event.key.toLowerCase() === "k") event.preventDefault();
+      }}
+    >
+      <Items onPick={onPick} />
+    </Command>
+  );
+}
+
 export function ExtraComponents() {
   const [mode, setMode] = useState('system');
   const [open, setOpen] = useState(false);
@@ -27,7 +47,9 @@ export function ExtraComponents() {
       <Button variant="outline" size="touch" onClick={(event) => { event.currentTarget.focus({ preventScroll: true }); setOpen(true); }}>Open quick search <kbd className="text-xs text-muted-foreground">Ctrl K</kbd></Button>
       {picked && <p role="status" className="self-center text-sm text-muted-foreground">Picked: {picked}</p>}
       <CommandDialog open={open} onOpenChange={setOpen}><Items onPick={(v) => { setPicked(v); setOpen(false); }} /></CommandDialog>
-      <div className="w-full max-w-md rounded-lg border border-border"><Command><Items onPick={setPicked} /></Command></div>
+        <div className="w-full max-w-md rounded-lg border border-border">
+          <InlineCommands onPick={setPicked} />
+        </div>
     </Box>
     <Box id="alert-dialog" name="Alert dialog" description="Confirm sensitive actions. Can require typing a word before the destructive button unlocks.">
       <ConfirmDialog trigger={<Button variant="outline" size="touch">Reset settings</Button>} title="Reset all settings?" description="Your preferences return to their defaults." confirmLabel="Reset" onConfirm={() => setDone('Settings reset')} />
