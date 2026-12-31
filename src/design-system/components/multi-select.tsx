@@ -1,19 +1,11 @@
-import { useLayoutEffect, useMemo, useRef, useState } from "react";
-import {
-  Command,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  defaultFilter,
-  useCommandState,
-} from "cmdk";
+import { useMemo, useRef, useState } from "react";
+import { Command, CommandEmpty, CommandGroup, CommandItem, CommandList, defaultFilter } from "cmdk";
 import { Check, ChevronDown, Search, X } from "lucide-react";
 import { cn } from "../lib";
 import { Popover, PopoverContent, PopoverTrigger } from "./popover";
 import { Badge } from "./badge";
 import { Button } from "./button";
+import { CommandSearchInput } from "./command-search-input";
 import { Skeleton } from "./skeleton";
 
 export interface MultiSelectOption {
@@ -52,29 +44,6 @@ export interface MultiSelectProps {
 
 const defaultRemoveLabel = (label: string) => `Remove ${label}`;
 const defaultOverflow = (count: number) => `+${count} more`;
-
-// cmdk can look up the first highlighted item's ID before React mounts it.
-// Resolve it from this input's own list once the options are in the DOM.
-function SearchInput({
-  inputRef: ref,
-  ...props
-}: React.ComponentProps<typeof CommandInput> & {
-  inputRef: React.RefObject<HTMLInputElement | null>;
-}) {
-  const highlighted = useCommandState((state) => state.value);
-  const reportedId = useCommandState((state) => state.selectedItemId);
-  useLayoutEffect(() => {
-    const input = ref.current;
-    const listId = input?.getAttribute("aria-controls");
-    if (!input || !listId) return;
-    const list = input.ownerDocument.getElementById(listId);
-    const active = list?.querySelector('[role="option"][aria-selected="true"]');
-    if (active?.id === input.getAttribute("aria-activedescendant")) return;
-    if (active?.id) input.setAttribute("aria-activedescendant", active.id);
-    else input.removeAttribute("aria-activedescendant");
-  }, [ref, highlighted, reportedId, props.value]);
-  return <CommandInput {...props} ref={ref} />;
-}
 
 export function MultiSelect({
   options,
@@ -220,20 +189,20 @@ export function MultiSelect({
         aria-label={fieldLabel}
         aria-labelledby={aria["aria-labelledby"]}
         align="start"
-        className="w-[min(20rem,calc(100vw-2rem))] p-0"
+        className="flex max-h-[var(--radix-popover-content-available-height)] w-[min(20rem,calc(100vw-2rem))] flex-col p-0"
       >
         <Command
           label={searchPlaceholder}
           shouldFilter={false}
-          className="flex max-h-[min(24rem,calc(100vh-8rem))] flex-col overflow-hidden text-sm"
+          className="flex max-h-96 min-h-0 flex-col overflow-hidden text-sm"
         >
           <div className="relative flex items-center border-b border-border">
             <Search
               className="pointer-events-none absolute left-3 size-3.5 text-muted-foreground"
               aria-hidden="true"
             />
-            <SearchInput
-              inputRef={search}
+            <CommandSearchInput
+              ref={search}
               placeholder={searchPlaceholder}
               value={query}
               onValueChange={setQuery}
